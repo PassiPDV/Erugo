@@ -1089,7 +1089,9 @@
       "title": "Unterbrochener Upload erkannt",
       "total_size": "Gesamtgröße"
     },
+    "password_cancel": "Abbrechen",
     "password_confirmation_required": "Passwortbestätigung erforderlich",
+    "password_mandatory": "Jede Freigabe benötigt ein Passwort. Bitte legen Sie vor dem Hochladen eines fest.",
     "password_mismatch": "Passwörter stimmen nicht überein",
     "password_required": "Zum Schutz der Freigabe ist ein Passwort erforderlich",
     "time_remaining_suffix": "s",

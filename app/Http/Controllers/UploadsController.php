@@ -83,7 +83,10 @@ class UploadsController extends Controller
       'description' => ['max:500'],
       'uploadIds' => ['required', 'array'],
       'uploadIds.*' => ['required', 'string'],
-      'expiry_date' => ['required', 'date']
+      'expiry_date' => ['required', 'date'],
+      // Every share must be password protected
+      'password' => ['required', 'string'],
+      'password_confirm' => ['required', 'string', 'same:password']
     ]);
 
     if ($validator->fails()) {

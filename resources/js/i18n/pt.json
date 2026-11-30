@@ -1055,7 +1055,9 @@
       "title": "Upload interrompido detectado",
       "total_size": "Tamanho Total"
     },
+    "password_cancel": "Cancelar",
     "password_confirmation_required": "Confirmação da palavra-passe necessária",
+    "password_mandatory": "Cada partilha precisa de uma palavra-passe. Defina uma antes de carregar.",
     "password_mismatch": "As palavras-passe não coincidem",
     "password_required": "É necessária uma palavra-passe para proteger a partilha",
     "time_remaining_suffix": "s",

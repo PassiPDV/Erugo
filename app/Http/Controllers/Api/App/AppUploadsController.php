@@ -97,7 +97,8 @@ class AppUploadsController extends Controller
             'name' => ['nullable', 'string', 'max:255'],
             'description' => ['nullable', 'max:500'],
             'expiry_days' => ['nullable', 'integer', 'min:1'],
-            'password' => ['nullable', 'string'],
+            // Every share must be password protected
+            'password' => ['required', 'string'],
             'download_limit' => ['nullable', 'integer', 'min:1'],
             'recipients' => ['nullable', 'array'],
             'recipients.*.name' => ['required_with:recipients', 'string'],
