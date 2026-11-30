@@ -1089,7 +1089,9 @@
       "title": "Téléchargement interrompu détecté",
       "total_size": "Taille totale"
     },
+    "password_cancel": "Annuler",
     "password_confirmation_required": "Confirmation du mot de passe requise",
+    "password_mandatory": "Chaque partage nécessite un mot de passe. Veuillez en définir un avant l'envoi.",
     "password_mismatch": "Les mots de passe ne correspondent pas",
     "password_required": "Un mot de passe est nécessaire pour protéger le partage",
     "time_remaining_suffix": "s",

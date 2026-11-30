@@ -344,6 +344,14 @@ const totalSize = computed(() => {
 })
 
 const uploadFiles = async () => {
+  // A password is mandatory for every share: ask for it before anything is uploaded
+  if (!passwordProtected.value) {
+    uploadPendingPassword.value = true
+    showPasswordForm.value = true
+    toast.error(t.value('uploader.password_mandatory'))
+    return
+  }
+
   const uploadId = simpleUUID()
   currentlyUploading.value = true
   isPaused.value = false
@@ -472,6 +480,7 @@ const doTusUpload = async (uploadId) => {
         uploadBasket.value = []
         shareName.value = ''
         shareDescription.value = ''
+        clearPassword()
         currentlyUploading.value = false
         resetUploadState()
       },
@@ -677,9 +686,11 @@ const canExpireInYears = computed(() => {
 })
 
 const showPasswordForm = ref(false)
+// Set when the user clicked "Upload" without a password; the upload starts once one is set
+const uploadPendingPassword = ref(false)
 const passwordFormClickOutside = (e) => {
   if (!e.target.closest('.user-form')) {
-    showPasswordForm.value = false
+    closePasswordForm()
   }
 }
 
@@ -713,16 +724,27 @@ const setPassword = () => {
   sharePassword.value = shareFormPassword.value
   sharePasswordConfirm.value = shareFormPasswordConfirm.value
   showPasswordForm.value = false
+
+  if (uploadPendingPassword.value) {
+    uploadPendingPassword.value = false
+    uploadFiles()
+  }
 }
 
-const removePassword = () => {
-  sharePassword.value = ''
-  sharePasswordConfirm.value = ''
+const closePasswordForm = () => {
   passwordFormErrors.value.password = null
   passwordFormErrors.value.passwordConfirm = null
+  uploadPendingPassword.value = false
+  showPasswordForm.value = false
+}
+
+const clearPassword = () => {
+  sharePassword.value = ''
+  sharePasswordConfirm.value = ''
   shareFormPassword.value = ''
   shareFormPasswordConfirm.value = ''
-  showPasswordForm.value = false
+  passwordFormErrors.value.password = null
+  passwordFormErrors.value.passwordConfirm = null
 }
 
 const passwordInput = ref(null)
@@ -991,7 +1013,11 @@ const filesByDirectory = computed(() => {
         </div>
 
         <div class="ps-0 col-auto">
-          <button class="icon-only secondary" @click="showPasswordForm = !showPasswordForm">
+          <button
+            class="icon-only secondary"
+            :title="$t('settings.title.share.password_protect')"
+            @click="showPasswordForm = !showPasswordForm"
+          >
             <Lock v-if="passwordProtected" />
             <LockOpen v-else />
           </button>
@@ -1032,6 +1058,7 @@ const filesByDirectory = computed(() => {
         {{ $t('settings.title.share.password_protect') }}
       </h2>
       <p>{{ $t('settings.share.password_protect_description') }}</p>
+      <p v-if="!passwordProtected" class="error-message">{{ $t('uploader.password_mandatory') }}</p>
       <div class="input-container">
         <label for="edit_share_password">{{ $t('settings.share.password') }}</label>
         <input
@@ -1071,9 +1098,9 @@ const filesByDirectory = computed(() => {
           <Lock />
           {{ $t('button.share.password_protect') }}
         </button>
-        <button class="secondary close-button" @click="removePassword">
-          <LockOpen />
-          {{ $t('settings.share.remove_password') }}
+        <button class="secondary close-button" @click="closePasswordForm">
+          <X />
+          {{ $t('uploader.password_cancel') }}
         </button>
       </div>
     </div>

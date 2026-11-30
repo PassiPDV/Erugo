@@ -1089,7 +1089,9 @@
       "title": "Onderbroken upload gedetecteerd",
       "total_size": "Totale grootte"
     },
+    "password_cancel": "Annuleren",
     "password_confirmation_required": "Wachtwoordbevestiging vereist",
+    "password_mandatory": "Elke share heeft een wachtwoord nodig. Stel er een in voordat je uploadt.",
     "password_mismatch": "Wachtwoorden komen niet overeen",
     "password_required": "Wachtwoord is nodig om delen te beveiligen",
     "time_remaining_suffix": "s",
