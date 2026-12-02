@@ -1081,7 +1081,6 @@
       "online": "Online",
       "offline": "Offline",
       "last_active": "Last active",
-      "last_login": "Last sign-in",
       "never": "never",
       "online_count": "{online} of {total} users online",
       "online_explanation": "(active in the last {minutes} minutes)",

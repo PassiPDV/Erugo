@@ -2,6 +2,10 @@
 
 namespace Tests\Feature;
 
+use Illuminate\Support\Facades\DB;
+
+use Illuminate\Support\Facades\Schema;
+
 use App\Models\User;
 use Carbon\Carbon;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -92,9 +96,50 @@ class UserActivityTest extends TestCase
         $bob = $this->find($this->usersAsAdmin($adminToken), 'bob@example.com');
 
         $this->assertTrue($bob['is_online']);
-        $this->assertNotNull($bob['last_login_at']);
         $this->assertNotNull($bob['last_activity_at']);
-        $this->assertSame('203.0.113.7', $bob['last_login_ip']);
+    }
+
+    public function test_no_sign_in_history_or_ip_address_is_stored(): void
+    {
+        $this->makeUser('admin@example.com', true);
+        $this->makeUser('bob@example.com');
+
+        $adminToken = $this->login('admin@example.com')->json('data.access_token');
+        $this->login('bob@example.com');
+
+        // Not in what admins see ...
+        $users = $this->usersAsAdmin($adminToken);
+        $bob = $this->find($users, 'bob@example.com');
+        $this->assertArrayNotHasKey('last_login_at', $bob);
+        $this->assertArrayNotHasKey('last_login_ip', $bob);
+        $this->assertStringNotContainsString('203.0.113.7', json_encode($users));
+
+        // ... and not in the database at all
+        $this->assertFalse(Schema::hasColumn('users', 'last_login_at'));
+        $this->assertFalse(Schema::hasColumn('users', 'last_login_ip'));
+        $row = (array) DB::table('users')->where('email', 'bob@example.com')->first();
+        $this->assertStringNotContainsString('203.0.113.7', json_encode($row));
+    }
+
+    public function test_upgrade_removes_previously_stored_sign_in_data(): void
+    {
+        // An install that ran an earlier build of this change has the columns
+        Schema::table('users', function ($table) {
+            $table->timestamp('last_login_at')->nullable();
+            $table->string('last_login_ip', 45)->nullable();
+        });
+        $bob = $this->makeUser('bob@example.com');
+        DB::table('users')->where('id', $bob->id)->update(['last_login_at' => now(), 'last_login_ip' => '203.0.113.7']);
+
+        $migration = require database_path('migrations/2026_12_02_000000_drop_login_tracking_from_users_table.php');
+        $migration->up();
+
+        $this->assertFalse(Schema::hasColumn('users', 'last_login_at'));
+        $this->assertFalse(Schema::hasColumn('users', 'last_login_ip'));
+        $this->assertStringNotContainsString('203.0.113.7', json_encode((array) DB::table('users')->where('id', $bob->id)->first()));
+
+        // Running it again (fresh installs never had the columns) is harmless
+        $migration->up();
     }
 
     public function test_user_who_never_signed_in_is_offline(): void
@@ -106,7 +151,7 @@ class UserActivityTest extends TestCase
         $carol = $this->find($this->usersAsAdmin($adminToken), 'carol@example.com');
 
         $this->assertFalse($carol['is_online']);
-        $this->assertNull($carol['last_login_at']);
+        $this->assertNull($carol['last_activity_at']);
     }
 
     public function test_user_goes_offline_after_five_quiet_minutes(): void
@@ -137,14 +182,14 @@ class UserActivityTest extends TestCase
         $bob = $this->find($this->usersAsAdmin($adminToken), 'bob@example.com');
 
         $this->assertFalse($bob['is_online']);
-        $this->assertNotNull($bob['last_login_at']);
+        $this->assertNotNull($bob['last_activity_at']);
     }
 
     public function test_token_refresh_is_not_a_new_sign_in(): void
     {
         $bob = $this->makeUser('bob@example.com');
         $this->login('bob@example.com');
-        $firstLogin = $bob->fresh()->last_login_at;
+        $firstActivity = $bob->fresh()->last_activity_at;
 
         // A token refresh signs the user in again internally (Auth::login),
         // which must not count as a new sign-in.
@@ -156,7 +201,7 @@ class UserActivityTest extends TestCase
 
         event(new Login('api', $bob->fresh(), false));
 
-        $this->assertTrue($firstLogin->equalTo($bob->fresh()->last_login_at));
+        $this->assertTrue($firstActivity->equalTo($bob->fresh()->last_activity_at));
     }
 
     public function test_activity_is_only_for_admins(): void
@@ -168,7 +213,6 @@ class UserActivityTest extends TestCase
 
         $this->freshAuth();
         $profile = $this->withHeader('Authorization', 'Bearer ' . $bobToken)->getJson('/api/users/me')->assertOk()->json();
-        $this->assertStringNotContainsString('last_login_ip', json_encode($profile));
         $this->assertStringNotContainsString('203.0.113.7', json_encode($profile));
     }
 

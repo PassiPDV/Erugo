@@ -164,8 +164,6 @@ class UsersController extends Controller
   public function index()
   {
     $users = User::where('is_guest', false)->get()->map(function (User $user) {
-      // Activity details are hidden everywhere else; admins see them here
-      $user->makeVisible(['last_login_ip']);
       $user->setAttribute('is_online', UserActivity::isOnline($user));
       return $user;
     });

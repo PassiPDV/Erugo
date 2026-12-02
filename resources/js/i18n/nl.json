@@ -11,13 +11,13 @@
   "Powered by": "Aangedreven door",
   "Processing uploaded files": "Verwerken van geüploade bestanden",
   "Reverse Share": "Omgekeerd delen",
-  "Reverse Share Invite": "Omgekeerde aandelenuitnodiging",
+  "Reverse Share Invite": "Bestandsverzoek",
   "Share Created": "Deel Gemaakt",
   "Share Deleted Warning": "Deel Verwijderde Waarschuwing",
   "Share Deletion Warning": "Waarschuwing voor schrapping",
   "Share Downloaded": "Gedownload aandeel",
   "Share Expired Warning": "Deel Waarschuwing verlopen",
-  "Share Expiry Warning": "Waarschuwing voor verlopen aandelen",
+  "Share Expiry Warning": "Waarschuwing: deling verloopt",
   "Share Name": "Naam",
   "Share URL": "Gedeelde link",
   "We'll provide you with a link instead": {
@@ -245,7 +245,7 @@
       "description": "Erugo Connect geeft uw zelf gehoste instantie binnen enkele seconden een publieke URL.\nGeen port forwarding, geen reverse proxies, geen DNS hoofdpijn, gewoon moeiteloos delen.",
       "description_2": "Erugo Connect creëert een veilige tunnel tussen uw Erugo instantie en ons netwerk routing systeem. Wanneer een gebruiker uw erugo.cloud domein benadert, sturen wij het verzoek veilig door deze tunnel naar de webserver in uw instantie. Hierdoor kunt u uw instantie online beschikbaar maken zonder dat u zich bezig hoeft te houden met port-forwarding, reverse proxies, DNS of SSL-configuratie - wij regelen het allemaal voor u.",
       "description_2.1": "Erugo Connect gebruikt WireGuard onder de motorkap - een zeer gerespecteerde, open-source VPN-technologie die veel gebruikt wordt door de self-hosting gemeenschap. U kunt meer te weten komen over Wireguard",
-      "description_3": "Erugo is opgericht om de controle over uw gegevens terug te leggen in uw handen. Wij geloven sterk in dit basisprincipe en Erugo Connect is ontworpen om uw recht op eigendom van uw gegevens te handhaven. Het verbinden van Uw instantie met ons netwerk geeft ons geen toegang tot Uw gegevens of Uw aandelen. De tunnel wordt geïnitieerd door jouw instantie en wordt volledig door jou beheerd.",
+      "description_3": "Erugo is opgericht om de controle over uw gegevens terug te leggen in uw handen. Wij geloven sterk in dit basisprincipe en Erugo Connect is ontworpen om uw recht op eigendom van uw gegevens te handhaven. Het verbinden van uw instantie met ons netwerk geeft ons geen toegang tot uw gegevens of uw delingen. De tunnel wordt geïnitieerd door jouw instantie en wordt volledig door jou beheerd.",
       "description_4": "Erugo Connect is volledig optioneel. Het is een gemaksfunctie ontworpen om de installatie te vergemakkelijken - geen vereiste om Erugo succesvol te gebruiken.",
       "learnMore": "Meer informatie.",
       "title_2": "Hoe het werkt",
@@ -456,7 +456,7 @@
     "allShares": {
       "allUsers": "Alle gebruikers",
       "filterByUser": "Filter op gebruiker",
-      "noShares": "Er zijn geen aandelen om te laten zien",
+      "noShares": "Er zijn geen delingen om te tonen",
       "owner": "Eigenaar"
     },
     "authProvidersSavedSuccessfully": "Auth providers succesvol opgeslagen",
@@ -536,7 +536,7 @@
       },
       "myShares": {
         "create": "Gedeelde link aanmaken",
-        "pruneExpired": "Vervallen aandelen verwijderen"
+        "pruneExpired": "Verlopen delingen verwijderen"
       },
       "system": {
         "save": "Bewaar systeem instellingen"
@@ -547,12 +547,12 @@
     },
     "close": "Sluit",
     "confirm": {
-      "pruneExpiredShares": "Weet je zeker dat je verlopen aandelen wilt verwijderen? Het is niet mogelijk om deze bewerking ongedaan te maken.",
+      "pruneExpiredShares": "Weet je zeker dat je je verlopen delingen wilt verwijderen? Dit kan niet ongedaan worden gemaakt.",
       "requestDeletion": "Are you sure you want to request deletion of this share? The share link will stop working immediately."
     },
     "description": {
       "about": "Informatie over uw Erugo installatie",
-      "allShares": "Aandelen van alle gebruikers bekijken en beheren",
+      "allShares": "Delingen van alle gebruikers bekijken en beheren",
       "branding": "Pas de UI van je erugo instantie aan en voeg je eigen branding toe.",
       "cloudConnect": "Verbind je instantie met Erugo Cloud voor eenvoudige domeinroutering",
       "emailTemplates": "E-mailsjablonen beheren",
@@ -587,7 +587,7 @@
       "validation_error": "{template}: Verplichte velden ontbreken ({fields})"
     },
     "error": {
-      "pruneExpiredShares": "Kan verwijdering van verlopen aandelen niet plannen!",
+      "pruneExpiredShares": "Kan verwijdering van verlopen delingen niet plannen!",
       "shareExpired": "Delen niet verlopen",
       "shareExtended": "Niet gelukt om aandeel uit te breiden",
       "requestDeletion": "Failed to request share deletion",
@@ -606,8 +606,8 @@
     "invite": {
       "message": "Bericht (optioneel)"
     },
-    "loading": "Aandelen uploaden...",
-    "noShares": "Er zijn geen aandelen. Maak er een!",
+    "loading": "Delingen laden...",
+    "noShares": "Je hebt nog geen delingen. Maak er een!",
     "pendingDeletion": {
       "title": "Verwijdering in behandeling",
       "description": "Voor de volgende shares is verwijdering aangevraagd. U kunt dit ongedaan maken voordat ze permanent worden verwijderd.",
@@ -643,7 +643,7 @@
         "downloads_in_period": "Downloads ({days} dagen)",
         "time_period": "Periode:",
         "title": "Activiteit downloaden",
-        "top_shares": "Meest gedownloade aandelen",
+        "top_shares": "Meest gedownloade delingen",
         "unique_downloaders": "Unieke downloaders"
       },
       "error_loading": "Kan systeemstatistieken niet laden",
@@ -667,17 +667,17 @@
         "categories_title": "Categorieën",
         "disk_usage_description": "Toont het totale gebruik van schijfruimte. Overweeg om oude shares op te ruimen als het gebruik hoog is.",
         "disk_usage_title": "Schijfgebruik",
-        "downloads_description": "Volg de downloadactiviteit van alle aandelen over de door jou geselecteerde periode.",
+        "downloads_description": "Volg de downloadactiviteit van alle delingen over de door jou geselecteerde periode.",
         "downloads_title": "Activiteit downloaden",
         "file_types_description": "Indeling van bestanden per categorie op alle shares.",
         "file_types_title": "Bestandstype Distributie",
         "guest_users_description": "Gebruikers die zijn aangemaakt via omgekeerde uitnodigingen voor delen.",
         "guest_users_title": "Gastgebruikers",
-        "shares_description": "Overzicht van alle aandelen in het systeem, inclusief hun huidige status.",
+        "shares_description": "Overzicht van alle delingen in het systeem, inclusief hun huidige status.",
         "shares_title": "Statistieken delen",
         "storage_description": "Controleer het schijfgebruik van je server en de ruimte die shares innemen.",
         "storage_title": "Overzicht opslag",
-        "unique_downloaders_description": "Aantal unieke IP-adressen die aandelen hebben gedownload.",
+        "unique_downloaders_description": "Aantal unieke IP-adressen die delingen hebben gedownload.",
         "unique_downloaders_title": "Unieke downloaders",
         "users_description": "Overzicht van gebruikersaccounts en hun activiteitsniveaus.",
         "users_title": "Gebruikersstatistieken",
@@ -694,7 +694,7 @@
       },
       "refresh": "Vernieuw",
       "shares": {
-        "active_shares": "Actieve aandelen",
+        "active_shares": "Actieve delingen",
         "deleted": "Verwijderd",
         "expired": "Verlopen",
         "last_7_days": "Laatste 7 dagen",
@@ -702,7 +702,7 @@
         "protected": "Beschermd",
         "title": "Statistieken delen",
         "total_files": "Totaal Bestanden",
-        "total_shares": "Totaal aandelen"
+        "total_shares": "Totaal aantal delingen"
       },
       "storage": {
         "available_space": "Beschikbare ruimte",
@@ -723,15 +723,15 @@
         "active": "Actief",
         "admins": "Admins",
         "guests": "Gasten",
-        "shares": "aandelen",
+        "shares": "delingen",
         "title": "Gebruikersstatistieken",
         "top_users": "Meest actieve gebruikers",
         "total_users": "Totaal gebruikers",
-        "with_shares": "Gebruikers met aandelen"
+        "with_shares": "Gebruikers met delingen"
       }
     },
     "success": {
-      "pruneExpiredShares": "Vervallen aandelen zijn gemarkeerd voor verwijdering en worden op de achtergrond verwerkt.",
+      "pruneExpiredShares": "Verlopen delingen zijn gemarkeerd voor verwijdering en worden op de achtergrond verwerkt.",
       "shareExpired": "Aandeel verlopen",
       "shareExtended": "Aandeel uitgebreid",
       "requestDeletion": "Share deletion requested",
@@ -834,7 +834,7 @@
       "pattern_token_uppercase": "Hoofdletter (A-Z)",
       "provider_trust_warning": "Waarschuwing: Auth Provider Vertrouwen",
       "provider_trust_warning_description": "Zorg ervoor dat je alleen auth providers configureert en inschakelt die je vertrouwt. Authenticatieproviders hebben verhoogde toegangsrechten tot je applicatie en gebruikersgegevens. Het toevoegen van niet-vertrouwde of gecompromitteerde providers kan leiden tot onbevoegde toegang, gegevenslekken of accountovername.",
-      "reverse_shares": "Omgekeerde Aandelen",
+      "reverse_shares": "Bestandsverzoeken",
       "select_auth_provider": "Selecteer een auth provider",
       "self_registration": "Zelfregistratie",
       "self_registration_allow_any_domain": "Registratie vanaf elk e-maildomein toestaan",
@@ -852,7 +852,7 @@
       "share_downloaded_emails_description": "Stel link-eigenaars op de hoogte wanneer hun gedeelde content voor het eerst wordt gedownload. Dit helpt gebruikers bij te houden wanneer ontvangers toegang krijgen tot hun gedeelde bestanden.",
       "share_expired_warning_emails": "\"Waarschuwingsmails \"Delen verlopen",
       "share_expired_warning_emails_description": "Waarschuw gebruikers wanneer hun links de vervaldatum hebben bereikt en niet langer toegankelijk zijn voor ontvangers. Helpt gebruikers zich bewust te blijven van hun deelstatus.",
-      "share_expiry_warning_emails": "\"Waarschuwingsmails \"Vervallen aandelen",
+      "share_expiry_warning_emails": "Waarschuwingsmails \"Deling verloopt\"",
       "share_expiry_warning_emails_description": "Stuur proactieve meldingen naar gebruikers wanneer hun links bijna verlopen. Dit geeft hen de mogelijkheid om de toegang te verlengen als dat nodig is.",
       "share_url_generation": "URL delen genereren",
       "share_url_mode": "Modus URL genereren",
@@ -879,7 +879,7 @@
       "share_url_random_uppercase": "Hoofdletters A-Z",
       "share_url_shortcode_length": "Lengte korte code",
       "shares": "Gedeelde Bestanden",
-      "show_deleted_shares": "Verwijderde aandelen weergeven",
+      "show_deleted_shares": "Verwijderde delingen weergeven",
       "show_language_selector": "Taalkeuze tonen",
       "show_language_selector_description": "Schakel de zichtbaarheid van het taalkeuzemenu in de rechterbovenhoek van de applicatie in. Als deze optie is ingeschakeld, kunnen gebruikers snel schakelen tussen de beschikbare interfacetalen.",
       "trusted_proxies": "Vertrouwde proxies",
@@ -930,7 +930,7 @@
     },
     "title": {
       "about": "Over",
-      "allShares": "Alle Aandelen",
+      "allShares": "Alle delingen",
       "branding": "Branding & UI",
       "cloudConnect": "Erugo aansluiten",
       "emailTemplates": "E-mail sjablonen",
@@ -1002,13 +1002,12 @@
       "user_created_successfully": "Gebruiker succesvol aangemaakt",
       "user_deleted_successfully": "Gebruiker is succesvol verwijderd",
       "user_updated_successfully": "Gebruiker succesvol bijgewerkt",
-      "view_shares": "Aandelen bekijken",
+      "view_shares": "Delingen bekijken",
       "you": "U",
       "status": "Status",
       "online": "Online",
       "offline": "Offline",
       "last_active": "Laatst actief",
-      "last_login": "Laatst ingelogd",
       "never": "nooit",
       "online_count": "{online} van {total} gebruikers online",
       "online_explanation": "(actief in de afgelopen {minutes} minuten)",

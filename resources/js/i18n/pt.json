@@ -11,13 +11,13 @@
   "Powered by": "Powered by",
   "Processing uploaded files": "Processando os ficheiros carregados",
   "Reverse Share": "Pedir Transferência",
-  "Reverse Share Invite": "Convite para a emissão de acções invertidas",
+  "Reverse Share Invite": "Pedido de ficheiros",
   "Share Created": "Partilhar criado",
   "Share Deleted Warning": "Partilhar Aviso apagado",
   "Share Deletion Warning": "Partilhar Aviso de eliminação",
   "Share Downloaded": "Partilhar Descarregado",
   "Share Expired Warning": "Partilhar Aviso de expiração",
-  "Share Expiry Warning": "Aviso de expiração de acções",
+  "Share Expiry Warning": "Aviso de expiração da partilha",
   "Share Name": "Nome de partilha",
   "Share URL": "Endereço de partilha",
   "We'll provide you with a link instead": {
@@ -435,7 +435,7 @@
     "allShares": {
       "allUsers": "Todos os utilizadores",
       "filterByUser": "Filtrar por utilizador",
-      "noShares": "Não há acções para mostrar",
+      "noShares": "Não há partilhas para mostrar",
       "owner": "Proprietário"
     },
     "authProvidersSavedSuccessfully": "Fornecedores de autenticação alterados com sucesso",
@@ -622,7 +622,7 @@
         "downloads_in_period": "Descargas ({days} dias)",
         "time_period": "Período de tempo:",
         "title": "Descarregar atividade",
-        "top_shares": "Acções mais descarregadas",
+        "top_shares": "Partilhas mais descarregadas",
         "unique_downloaders": "Descarregadores únicos"
       },
       "error_loading": "Falha ao carregar as estatísticas do sistema",
@@ -646,13 +646,13 @@
         "categories_title": "Categorias",
         "disk_usage_description": "Mostra a utilização total do espaço em disco. Considere a limpeza de partilhas antigas se a utilização for elevada.",
         "disk_usage_title": "Utilização do disco",
-        "downloads_description": "Acompanhe a atividade de transferência em todas as acções durante o período de tempo selecionado.",
+        "downloads_description": "Acompanhe a atividade de transferência em todas as partilhas durante o período selecionado.",
         "downloads_title": "Descarregar atividade",
         "file_types_description": "Repartição dos ficheiros por categoria em todas as partilhas.",
         "file_types_title": "Distribuição do tipo de ficheiro",
         "guest_users_description": "Utilizadores criados através de convites de partilha inversa.",
         "guest_users_title": "Utilizadores convidados",
-        "shares_description": "Visão geral de todas as acções no sistema, incluindo o seu estado atual.",
+        "shares_description": "Visão geral de todas as partilhas no sistema, incluindo o seu estado atual.",
         "shares_title": "Partilhar estatísticas",
         "storage_description": "Monitorize a utilização do disco do seu servidor e o espaço consumido pelas partilhas.",
         "storage_title": "Visão geral do armazenamento",
@@ -673,15 +673,15 @@
       },
       "refresh": "Atualizar",
       "shares": {
-        "active_shares": "Acções Activas",
+        "active_shares": "Partilhas ativas",
         "deleted": "Eliminado",
         "expired": "Expirado",
         "last_7_days": "Últimos 7 dias",
-        "per_share": "por ação",
+        "per_share": "por partilha",
         "protected": "Protegido",
         "title": "Partilhar estatísticas",
         "total_files": "Total de ficheiros",
-        "total_shares": "Total de acções"
+        "total_shares": "Total de partilhas"
       },
       "storage": {
         "available_space": "Espaço disponível",
@@ -702,11 +702,11 @@
         "active": "Ativar",
         "admins": "Administradores",
         "guests": "Convidados",
-        "shares": "acções",
+        "shares": "partilhas",
         "title": "Estatísticas dos utilizadores",
         "top_users": "Utilizadores mais activos",
         "total_users": "Total de utilizadores",
-        "with_shares": "Utilizadores com acções"
+        "with_shares": "Utilizadores com partilhas"
       }
     },
     "success": {
@@ -813,7 +813,7 @@
       "pattern_token_uppercase": "Letra maiúscula (A-Z)",
       "provider_trust_warning": "Aviso: Confiança no fornecedor de autenticação",
       "provider_trust_warning_description": "Certifique-se de que configura e ativa apenas os fornecedores de autenticação em que confia. Os fornecedores de autenticação têm privilégios de acesso elevados à sua aplicação e aos dados do utilizador. A adição de fornecedores não confiáveis ou comprometidos pode levar a acessos não autorizados, fugas de informação ou aquisição de contas.",
-      "reverse_shares": "Acções reversíveis",
+      "reverse_shares": "Pedidos de ficheiros",
       "select_auth_provider": "Selecionar um fornecedor de autenticação",
       "share_deleted_emails": "E-mails de \"partilha eliminada\"",
       "share_deleted_emails_description": "Notificar os utilizadores quando as suas partilhas forem permanentemente eliminadas do sistema. Isto assegura o ciclo de vida do conteúdo por motivos de segurança e conformidade.",
@@ -896,7 +896,7 @@
     },
     "title": {
       "about": "Sobre",
-      "allShares": "Todas as acções",
+      "allShares": "Todas as partilhas",
       "branding": "Marca & Interface",
       "cloudConnect": "Erugo Connect",
       "emailTemplates": "Modelos de correio eletrónico",
@@ -968,13 +968,12 @@
       "user_created_successfully": "Utilizador criado com sucesso",
       "user_deleted_successfully": "Utilizador eliminado com sucesso",
       "user_updated_successfully": "Utilizador atualizado com sucesso",
-      "view_shares": "Ver acções",
+      "view_shares": "Ver partilhas",
       "you": "Você",
       "status": "Estado",
       "online": "Online",
       "offline": "Offline",
       "last_active": "Última atividade",
-      "last_login": "Último início de sessão",
       "never": "nunca",
       "online_count": "{online} de {total} utilizadores online",
       "online_explanation": "(ativos nos últimos {minutes} minutos)",
@@ -1057,7 +1056,7 @@
       "chunked": "Modo de carregamento por blocos",
       "direct": "Modo de carregamento direto"
     },
-    "expiry_label": "A ação expirará em {value} {unit} (alteração)",
+    "expiry_label": "A partilha expira em {value} {unit} (alterar)",
     "expiry_max_value": "Máximo: {value}",
     "expiry_too_long": "O tempo de expiração que introduziu excede o limite máximo. Ajustámo-lo automaticamente para o período mais longo permitido.",
     "expiry_unit": {

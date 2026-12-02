@@ -106,9 +106,8 @@ final class UserActivity
     {
         $now = Carbon::now();
 
+        // Only that the user is active now: no sign-in history, no IP address
         self::write($user, [
-            'last_login_at' => $now,
-            'last_login_ip' => self::clientIp(),
             'last_activity_at' => $now,
             'last_logout_at' => null,
         ] + self::languageUpdate($user));
@@ -202,12 +201,5 @@ final class UserActivity
         $route = request()->route();
 
         return $route !== null && in_array($route->getName(), self::REFRESH_ROUTES, true);
-    }
-
-    private static function clientIp(): ?string
-    {
-        $ip = request()->ip();
-
-        return $ip ? substr($ip, 0, 45) : null;
     }
 }

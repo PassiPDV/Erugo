@@ -118,8 +118,7 @@ class User extends Authenticatable implements JWTSubject
         'remember_token',
         'email_verification_code',
         'email_verification_code_expires_at',
-        // Activity details are for admins only (UsersController::index)
-        'last_login_ip',
+        // Internal to the online status and admin sign-out
         'last_logout_at',
         'session_version',
     ];
@@ -136,7 +135,6 @@ class User extends Authenticatable implements JWTSubject
             'email_verification_code_expires_at' => 'datetime',
             'password' => 'hashed',
             'last_activity_at' => 'datetime',
-            'last_login_at' => 'datetime',
             'last_logout_at' => 'datetime',
             'session_version' => 'integer',
         ];

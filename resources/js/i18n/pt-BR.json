@@ -45,7 +45,6 @@
       "online": "Online",
       "offline": "Offline",
       "last_active": "Última atividade",
-      "last_login": "Último login",
       "never": "nunca",
       "online_count": "{online} de {total} usuários online",
       "online_explanation": "(ativos nos últimos {minutes} minutos)",

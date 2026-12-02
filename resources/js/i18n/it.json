@@ -1008,7 +1008,6 @@
       "online": "Online",
       "offline": "Offline",
       "last_active": "Ultima attività",
-      "last_login": "Ultimo accesso",
       "never": "mai",
       "online_count": "{online} utenti su {total} online",
       "online_explanation": "(attivi negli ultimi {minutes} minuti)",
@@ -1091,7 +1090,7 @@
       "chunked": "Modalità di caricamento chunked",
       "direct": "Modalità di caricamento diretto"
     },
-    "expiry_label": "L'azione scadrà nel {value} {unit} (modifica)",
+    "expiry_label": "La condivisione scade tra {value} {unit} (modifica)",
     "expiry_max_value": "Max: {value}",
     "expiry_too_long": "Il tempo di scadenza inserito supera il limite massimo. L'abbiamo adattato automaticamente al periodo più lungo consentito.",
     "expiry_unit": {
