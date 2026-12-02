@@ -1,7 +1,7 @@
 <script setup>
 import { ref, computed, onMounted, onUnmounted, defineEmits } from 'vue'
 import { getUsers, createUser, deleteUser, updateUser, forceResetPassword, signOutUser } from '../../api'
-import { UserPen, Trash, UserPlus, CircleX, UserRoundCheck, FolderOpen, KeyRound, LogOut, RefreshCw } from 'lucide-vue-next'
+import { UserPen, Trash, UserPlus, CircleX, UserRoundCheck, FolderOpen, KeyRound, LogOut, RefreshCw, ArrowUp, ArrowDown, ArrowUpDown } from 'lucide-vue-next'
 import { store } from '../../store'
 import { useToast } from 'vue-toastification'
 import { niceDate } from '../../utils'
@@ -48,6 +48,62 @@ const loadUsers = () => {
 }
 
 const onlineCount = computed(() => users.value.filter((user) => user.is_online).length)
+
+// Sorting: by default online users first, the most recently active on top.
+// The choice is remembered in this browser.
+const SORT_STORAGE_KEY = 'erugo_users_sort'
+const SORTABLE = ['id', 'email', 'name', 'status', 'last_login', 'created']
+const readSort = () => {
+  try {
+    const saved = JSON.parse(localStorage.getItem(SORT_STORAGE_KEY) || 'null')
+    if (saved && SORTABLE.includes(saved.key) && ['asc', 'desc'].includes(saved.dir)) return saved
+  } catch (e) {
+    // storage unavailable or unreadable: use the default
+  }
+  return { key: 'status', dir: 'desc' }
+}
+const sort = ref(readSort())
+
+const setSort = (key) => {
+  if (sort.value.key === key) {
+    sort.value = { key, dir: sort.value.dir === 'asc' ? 'desc' : 'asc' }
+  } else {
+    // Text columns start A-Z, activity and dates start with the newest
+    sort.value = { key, dir: ['email', 'name', 'id'].includes(key) ? 'asc' : 'desc' }
+  }
+  try {
+    localStorage.setItem(SORT_STORAGE_KEY, JSON.stringify(sort.value))
+  } catch (e) {
+    // not remembered, that's fine
+  }
+}
+
+const time = (value) => {
+  const ms = value ? new Date(value).getTime() : NaN
+  return Number.isNaN(ms) ? 0 : ms
+}
+const text = (value) => (value || '').toString().toLocaleLowerCase()
+
+const compareBy = {
+  id: (a, b) => a.id - b.id,
+  email: (a, b) => text(a.email).localeCompare(text(b.email)),
+  name: (a, b) => text(a.name).localeCompare(text(b.name)),
+  // online before offline, then by last activity
+  status: (a, b) => Number(!!a.is_online) - Number(!!b.is_online) || time(a.last_activity_at) - time(b.last_activity_at),
+  last_login: (a, b) => time(a.last_login_at) - time(b.last_login_at),
+  created: (a, b) => time(a.created_at) - time(b.created_at)
+}
+
+const sortedUsers = computed(() => {
+  const compare = compareBy[sort.value.key] || compareBy.status
+  const direction = sort.value.dir === 'asc' ? 1 : -1
+  return [...users.value].sort((a, b) => direction * compare(a, b) || a.id - b.id)
+})
+
+const ariaSort = (key) => {
+  if (sort.value.key !== key) return 'none'
+  return sort.value.dir === 'asc' ? 'ascending' : 'descending'
+}
 
 // "5 minutes ago", "yesterday" ... in the language Erugo is shown in
 const relativeTime = (value) => {
@@ -257,18 +313,60 @@ const confirmForceResetPassword = () => {
     <table>
       <thead>
         <tr>
-          <th>{{ $t('settings.users.id') }}</th>
-          <th>{{ $t('settings.users.email') }}</th>
-          <th>{{ $t('settings.users.name') }}</th>
+          <th :aria-sort="ariaSort('id')">
+            <button type="button" class="sort-button" :class="{ active: sort.key === 'id' }" @click="setSort('id')">
+              {{ $t('settings.users.id') }}
+              <ArrowUp v-if="sort.key === 'id' && sort.dir === 'asc'" />
+              <ArrowDown v-else-if="sort.key === 'id'" />
+              <ArrowUpDown v-else />
+            </button>
+          </th>
+          <th :aria-sort="ariaSort('email')">
+            <button type="button" class="sort-button" :class="{ active: sort.key === 'email' }" @click="setSort('email')">
+              {{ $t('settings.users.email') }}
+              <ArrowUp v-if="sort.key === 'email' && sort.dir === 'asc'" />
+              <ArrowDown v-else-if="sort.key === 'email'" />
+              <ArrowUpDown v-else />
+            </button>
+          </th>
+          <th :aria-sort="ariaSort('name')">
+            <button type="button" class="sort-button" :class="{ active: sort.key === 'name' }" @click="setSort('name')">
+              {{ $t('settings.users.name') }}
+              <ArrowUp v-if="sort.key === 'name' && sort.dir === 'asc'" />
+              <ArrowDown v-else-if="sort.key === 'name'" />
+              <ArrowUpDown v-else />
+            </button>
+          </th>
           <th>{{ $t('settings.users.account') }}</th>
-          <th>{{ $t('settings.users.status') }}</th>
-          <th>{{ $t('settings.users.last_login') }}</th>
-          <th>{{ $t('settings.users.created') }}</th>
+          <th :aria-sort="ariaSort('status')">
+            <button type="button" class="sort-button" :class="{ active: sort.key === 'status' }" @click="setSort('status')">
+              {{ $t('settings.users.status') }}
+              <ArrowUp v-if="sort.key === 'status' && sort.dir === 'asc'" />
+              <ArrowDown v-else-if="sort.key === 'status'" />
+              <ArrowUpDown v-else />
+            </button>
+          </th>
+          <th :aria-sort="ariaSort('last_login')">
+            <button type="button" class="sort-button" :class="{ active: sort.key === 'last_login' }" @click="setSort('last_login')">
+              {{ $t('settings.users.last_login') }}
+              <ArrowUp v-if="sort.key === 'last_login' && sort.dir === 'asc'" />
+              <ArrowDown v-else-if="sort.key === 'last_login'" />
+              <ArrowUpDown v-else />
+            </button>
+          </th>
+          <th :aria-sort="ariaSort('created')">
+            <button type="button" class="sort-button" :class="{ active: sort.key === 'created' }" @click="setSort('created')">
+              {{ $t('settings.users.created') }}
+              <ArrowUp v-if="sort.key === 'created' && sort.dir === 'asc'" />
+              <ArrowDown v-else-if="sort.key === 'created'" />
+              <ArrowUpDown v-else />
+            </button>
+          </th>
           <th>{{ $t('settings.users.actions') }}</th>
         </tr>
       </thead>
       <tbody>
-        <tr v-for="user in users" :key="user.id">
+        <tr v-for="user in sortedUsers" :key="user.id">
           <td width="1" style="white-space: nowrap">{{ user.id }}</td>
           <td>
             {{ user.email }}
@@ -482,6 +580,32 @@ const confirmForceResetPassword = () => {
 </template>
 
 <style lang="scss" scoped>
+.sort-button {
+  all: unset;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer;
+  font-weight: inherit;
+  white-space: nowrap;
+
+  svg {
+    width: 14px;
+    height: 14px;
+    opacity: 0.35;
+  }
+
+  &.active svg {
+    opacity: 1;
+  }
+
+  &:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+}
+
 .online-summary {
   display: flex;
   align-items: center;
