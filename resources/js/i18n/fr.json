@@ -1008,7 +1008,6 @@
       "online": "En ligne",
       "offline": "Hors ligne",
       "last_active": "Dernière activité",
-      "last_login": "Dernière connexion",
       "never": "jamais",
       "online_count": "{online} utilisateurs sur {total} en ligne",
       "online_explanation": "(actifs au cours des {minutes} dernières minutes)",

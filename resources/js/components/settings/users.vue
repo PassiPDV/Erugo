@@ -52,7 +52,7 @@ const onlineCount = computed(() => users.value.filter((user) => user.is_online).
 // Sorting: by default online users first, the most recently active on top.
 // The choice is remembered in this browser.
 const SORT_STORAGE_KEY = 'erugo_users_sort'
-const SORTABLE = ['id', 'email', 'name', 'status', 'last_login', 'created']
+const SORTABLE = ['id', 'email', 'name', 'status', 'created']
 const readSort = () => {
   try {
     const saved = JSON.parse(localStorage.getItem(SORT_STORAGE_KEY) || 'null')
@@ -90,7 +90,6 @@ const compareBy = {
   name: (a, b) => text(a.name).localeCompare(text(b.name)),
   // online before offline, then by last activity
   status: (a, b) => Number(!!a.is_online) - Number(!!b.is_online) || time(a.last_activity_at) - time(b.last_activity_at),
-  last_login: (a, b) => time(a.last_login_at) - time(b.last_login_at),
   created: (a, b) => time(a.created_at) - time(b.created_at)
 }
 
@@ -346,14 +345,6 @@ const confirmForceResetPassword = () => {
               <ArrowUpDown v-else />
             </button>
           </th>
-          <th :aria-sort="ariaSort('last_login')">
-            <button type="button" class="sort-button" :class="{ active: sort.key === 'last_login' }" @click="setSort('last_login')">
-              {{ $t('settings.users.last_login') }}
-              <ArrowUp v-if="sort.key === 'last_login' && sort.dir === 'asc'" />
-              <ArrowDown v-else-if="sort.key === 'last_login'" />
-              <ArrowUpDown v-else />
-            </button>
-          </th>
           <th :aria-sort="ariaSort('created')">
             <button type="button" class="sort-button" :class="{ active: sort.key === 'created' }" @click="setSort('created')">
               {{ $t('settings.users.created') }}
@@ -401,13 +392,6 @@ const confirmForceResetPassword = () => {
             <div class="activity-detail" :title="user.last_activity_at ? niceDate(user.last_activity_at) : ''">
               {{ $t('settings.users.last_active') }}: {{ relativeTime(user.last_activity_at) }}
             </div>
-          </td>
-          <td style="white-space: nowrap">
-            <template v-if="user.last_login_at">
-              <span :title="niceDate(user.last_login_at)">{{ relativeTime(user.last_login_at) }}</span>
-              <div class="activity-detail" v-if="user.last_login_ip">{{ user.last_login_ip }}</div>
-            </template>
-            <template v-else>{{ $t('settings.users.never') }}</template>
           </td>
           <td>{{ niceDate(user.created_at) }}</td>
           <td width="1" style="white-space: nowrap">

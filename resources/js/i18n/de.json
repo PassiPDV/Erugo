@@ -4,22 +4,22 @@
   "Add Folders": "Ordner hinzufügen",
   "Add Recipient": "Empfänger hinzufügen",
   "Email Verification": "E-Mail-Überprüfung",
-  "Message to share recipients (optional)": "Nachricht an die gemeinsamen Empfänger (optional)",
+  "Message to share recipients (optional)": "Nachricht an die Empfänger (optional)",
   "No files added yet": "Noch keine Dateien hinzugefügt",
   "No recipients": "Keine Empfänger",
   "Password Reset": "Passwort zurücksetzen",
   "Powered by": "Powered by",
   "Processing uploaded files": "Verarbeitung hochgeladener Dateien",
-  "Reverse Share": "Umgekehrte Aufteilung",
-  "Reverse Share Invite": "Reverse Share Invite",
-  "Share Created": "Teilen Erstellt",
-  "Share Deleted Warning": "Gelöschte Warnung teilen",
-  "Share Deletion Warning": "Warnung vor der Löschung von Aktien",
-  "Share Downloaded": "Heruntergeladene Freigabe",
-  "Share Expired Warning": "Anteil Abgelaufene Warnung",
-  "Share Expiry Warning": "Warnung vor dem Verfall von Aktien",
+  "Reverse Share": "Dateianfrage",
+  "Reverse Share Invite": "Dateianfrage",
+  "Share Created": "Freigabe erstellt",
+  "Share Deleted Warning": "Hinweis: Freigabe gelöscht",
+  "Share Deletion Warning": "Warnung: Freigabe wird gelöscht",
+  "Share Downloaded": "Freigabe heruntergeladen",
+  "Share Expired Warning": "Hinweis: Freigabe abgelaufen",
+  "Share Expiry Warning": "Warnung: Freigabe läuft ab",
   "Share Name": "Name der Freigabe",
-  "Share URL": "URL teilen",
+  "Share URL": "Freigabe-Link",
   "We'll provide you with a link instead": {
     "": "Wir stellen Ihnen stattdessen einen Link zur Verfügung"
   },
@@ -42,10 +42,10 @@
     "forgot_password_create_password_description": "Bitte geben Sie Ihr neues Passwort ein. Passwort und Passwortbestätigung müssen übereinstimmen",
     "guest_warning": "Sie sind als Gast eingeloggt. Sie können hier Dateien hochladen, die an die Person weitergeleitet werden, die Ihnen diese Anfrage geschickt hat.",
     "invalid_email_or_password": "Anmeldung fehlgeschlagen",
-    "invite_accepted": "Freigabeeinladung akzeptiert. Sie können jetzt Dateien hochladen.",
+    "invite_accepted": "Dateianfrage angenommen. Sie können jetzt Dateien hochladen.",
     "login": "Anmeldung",
     "login_successful": "Erfolgreich eingeloggt",
-    "login_to_accept_invite": "Bitte melden Sie sich an, um diese Einladung zur umgekehrten Freigabe anzunehmen.",
+    "login_to_accept_invite": "Bitte melden Sie sich an, um diese Dateianfrage anzunehmen.",
     "login_with": "Anmeldung mit",
     "logout": "Abmeldung",
     "name": "Vollständiger Name",
@@ -80,7 +80,7 @@
     "welcome": "Willkommen"
   },
   "button": {
-    "reverse_share_invite": "Erstellen Sie eine umgekehrte Freigabeanforderung",
+    "reverse_share_invite": "Dateianfrage erstellen",
     "reverse_share_invite_send": "Anfrage senden",
     "share": {
       "password_protect": "Passwortschutz"
@@ -413,8 +413,8 @@
   },
   "processing_uploaded_files": "Verarbeitung hochgeladener Dateien",
   "reverse_invite_send": {
-    "error": "Reverse Share-Einladung kann nicht gesendet werden",
-    "success": "Einladung zur umgekehrten Freigabe gesendet!"
+    "error": "Die Dateianfrage konnte nicht gesendet werden",
+    "success": "Dateianfrage gesendet!"
   },
   "settings": {
     "about": {
@@ -456,7 +456,7 @@
     "allShares": {
       "allUsers": "Alle Benutzer",
       "filterByUser": "Filter nach Benutzer",
-      "noShares": "Es gibt keine Aktien zu zeigen",
+      "noShares": "Keine Freigaben vorhanden",
       "owner": "Eigentümer"
     },
     "authProvidersSavedSuccessfully": "Auth-Provider erfolgreich gespeichert",
@@ -535,8 +535,8 @@
         "save": "Profiländerungen speichern"
       },
       "myShares": {
-        "create": "Dateien teilen",
-        "pruneExpired": "Abgelaufene geteilte Dateien löschen"
+        "create": "Freigabe erstellen",
+        "pruneExpired": "Abgelaufene Freigaben löschen"
       },
       "system": {
         "save": "Systemeinstellungen speichern"
@@ -547,17 +547,17 @@
     },
     "close": "Schließen",
     "confirm": {
-      "pruneExpiredShares": "Sind Sie sicher, dass Sie Ihre abgelaufenen geteilten Dateien löschen wollen? Dies kann nicht rückgängig gemacht werden.",
-      "requestDeletion": "Are you sure you want to request deletion of this share? The share link will stop working immediately."
+      "pruneExpiredShares": "Möchten Sie Ihre abgelaufenen Freigaben wirklich löschen? Dies kann nicht rückgängig gemacht werden.",
+      "requestDeletion": "Möchten Sie die Löschung dieser Freigabe wirklich beantragen? Der Freigabe-Link funktioniert dann sofort nicht mehr."
     },
     "description": {
       "about": "Informationen über Ihre Erugo-Installation",
-      "allShares": "Anzeigen und Verwalten von Freigaben durch alle Benutzer",
+      "allShares": "Freigaben aller Benutzer ansehen und verwalten",
       "branding": "Passen Sie die Benutzeroberfläche Ihrer Erugo-Instanz an und fügen Sie Ihre eigenen Branding-Anpassungen hinzu.",
       "cloudConnect": "Verbinden Sie Ihre Instanz mit der Erugo Cloud für einfaches Domain-Routing",
       "emailTemplates": "Verwalten von E-Mail-Vorlagen",
       "myProfile": "Verwalten Sie Ihr Konto.",
-      "myShares": "Verwalten Sie Ihre geteilten Dateien.",
+      "myShares": "Verwalten Sie Ihre Freigaben.",
       "stats": "Ihr Erugo-System auf einen Blick",
       "system": "Verwalten Sie das Verhalten Ihrer Erugo-Instanz.",
       "users": "Verwalten Sie Ihre Benutzer."
@@ -587,11 +587,11 @@
       "validation_error": "{template}: Fehlende Pflichtfelder ({fields})"
     },
     "error": {
-      "pruneExpiredShares": "Abgelaufene geteilte Dateien konnten nicht zur Löschung eingeplant werden!",
-      "shareExpired": "Geteilte Dateien konnten nicht auf \"abgelaufen\" gesetzt werden",
-      "shareExtended": "Geteilte Dateien konnten nicht auf \"verlängern\" gesetzt werden",
-      "requestDeletion": "Failed to request share deletion",
-      "undoDeletion": "Failed to undo share deletion request"
+      "pruneExpiredShares": "Abgelaufene Freigaben konnten nicht zum Löschen vorgemerkt werden!",
+      "shareExpired": "Die Freigabe konnte nicht beendet werden",
+      "shareExtended": "Die Freigabe konnte nicht verlängert werden",
+      "requestDeletion": "Die Löschung der Freigabe konnte nicht beantragt werden",
+      "undoDeletion": "Der Löschantrag konnte nicht zurückgenommen werden"
     },
     "help": {
       "auth_provider": {
@@ -606,19 +606,19 @@
     "invite": {
       "message": "Nachricht (fakultativ)"
     },
-    "loading": "Geteilte Dateien laden...",
-    "noShares": "Sie haben keine geteilten Dateien. Warum nicht eine anlegen?",
+    "loading": "Freigaben werden geladen …",
+    "noShares": "Sie haben noch keine Freigaben. Erstellen Sie doch eine!",
     "pendingDeletion": {
       "title": "Löschung ausstehend",
-      "description": "Für die folgenden Shares wurde eine Löschung beantragt. Sie können dies rückgängig machen, bevor sie dauerhaft entfernt werden.",
+      "description": "Für die folgenden Freigaben wurde die Löschung beantragt. Sie können das rückgängig machen, bevor sie endgültig entfernt werden.",
       "requestedOn": "Beantragt am",
       "deleteAll": "Alle dauerhaft löschen",
-      "confirmPrompt": "Geben Sie DELETE (Großbuchstaben) ein, um alle ausstehenden Shares und ihre Dateien dauerhaft zu entfernen. Dies kann nicht rückgängig gemacht werden.",
+      "confirmPrompt": "Geben Sie DELETE (in Großbuchstaben) ein, um alle vorgemerkten Freigaben und ihre Dateien endgültig zu entfernen. Dies kann nicht rückgängig gemacht werden.",
       "confirmMismatch": "Bestätigung stimmte nicht überein — Sie müssen DELETE in Großbuchstaben eingeben."
     },
     "expiredShares": {
-      "title": "{count, plural, one {1 abgelaufener Share} other {# abgelaufene Shares}}",
-      "notice": "Diese Shares sind abgelaufen und die Dateien sind noch auf dem Datenträger gespeichert. Um sie zu entfernen, wählen Sie im Aktionsmenü des Shares 'Löschung beantragen'."
+      "title": "{count, plural, one {1 abgelaufene Freigabe} other {# abgelaufene Freigaben}}",
+      "notice": "Diese Freigaben sind abgelaufen, ihre Dateien liegen aber noch auf dem Server. Um sie zu entfernen, wählen Sie im Aktionsmenü der Freigabe „Löschung beantragen“."
     },
     "provider": {
       "edit": "Bearbeiten",
@@ -629,8 +629,8 @@
     },
     "settingsSavedSuccessfully": "Einstellungen erfolgreich gespeichert",
     "share": {
-      "password": "Passwort teilen",
-      "password_confirm": "Freigabepasswort bestätigen",
+      "password": "Freigabe-Passwort",
+      "password_confirm": "Freigabe-Passwort bestätigen",
       "password_protect_description": "Erstellen Sie ein Passwort für Ihre Freigabe. Jeder, der diese Freigabe herunterlädt, benötigt dieses Passwort, um darauf zuzugreifen. Bitte beachten Sie: Nach der Erstellung wird dieses Kennwort verschlüsselt und wir können es nicht für Sie abrufen. Speichern Sie es daher an einem sicheren Ort.",
       "remove_password": "Passwort entfernen"
     },
@@ -643,7 +643,7 @@
         "downloads_in_period": "Downloads ({days} Tage)",
         "time_period": "Zeitspanne:",
         "title": "Aktivität herunterladen",
-        "top_shares": "Meist heruntergeladene Aktien",
+        "top_shares": "Am häufigsten heruntergeladene Freigaben",
         "unique_downloaders": "Einzigartige Downloader"
       },
       "error_loading": "Systemstatistiken konnten nicht geladen werden",
@@ -671,38 +671,38 @@
         "downloads_title": "Aktivität herunterladen",
         "file_types_description": "Aufschlüsselung der Dateien nach Kategorie über alle Freigaben hinweg.",
         "file_types_title": "Dateityp Verteilung",
-        "guest_users_description": "Benutzer, die über umgekehrte Einladungen zur gemeinsamen Nutzung erstellt wurden.",
+        "guest_users_description": "Benutzer, die über Dateianfragen angelegt wurden.",
         "guest_users_title": "Gast-Benutzer",
-        "shares_description": "Übersicht über alle Aktien im System, einschließlich ihres aktuellen Status.",
-        "shares_title": "Statistik teilen",
+        "shares_description": "Übersicht über alle Freigaben im System mit ihrem aktuellen Status.",
+        "shares_title": "Freigabe-Statistik",
         "storage_description": "Überwachen Sie die Festplattennutzung Ihres Servers und den von den Freigaben verbrauchten Speicherplatz.",
         "storage_title": "Überblick über die Speicherung",
-        "unique_downloaders_description": "Anzahl der eindeutigen IP-Adressen, die Aktien heruntergeladen haben.",
+        "unique_downloaders_description": "Anzahl der unterschiedlichen IP-Adressen, die Freigaben heruntergeladen haben.",
         "unique_downloaders_title": "Einzigartige Downloader",
         "users_description": "Überblick über die Benutzerkonten und deren Aktivitätsniveau.",
         "users_title": "Benutzer-Statistik",
         "physical_storage_title": "Physical vs Logical Storage",
-        "physical_storage_description": "Physical storage counts each unique file once, even when cloned via hard links. Logical storage is the sum of all share sizes."
+        "physical_storage_description": "Der physische Speicher zählt jede Datei nur einmal, auch wenn sie über Hardlinks geklont wurde. Der logische Speicher ist die Summe aller Freigabegrößen."
       },
       "loading": "Laden der Statistiken...",
       "nav": {
         "downloads": "Herunterladen",
         "file_types": "Datei-Typen",
-        "shares": "Geteilte Dateien",
+        "shares": "Freigaben",
         "storage": "Lagerung",
         "users": "Benutzer"
       },
       "refresh": "Auffrischen",
       "shares": {
-        "active_shares": "Aktive Aktien",
+        "active_shares": "Aktive Freigaben",
         "deleted": "Gelöscht",
         "expired": "Abgelaufen",
         "last_7_days": "Letzte 7 Tage",
-        "per_share": "pro Aktie",
+        "per_share": "pro Freigabe",
         "protected": "Geschützt",
-        "title": "Statistik teilen",
+        "title": "Freigabe-Statistik",
         "total_files": "Dateien insgesamt",
-        "total_shares": "Anteile insgesamt"
+        "total_shares": "Freigaben insgesamt"
       },
       "storage": {
         "available_space": "Verfügbarer Platz",
@@ -710,7 +710,7 @@
         "free": "kostenlos",
         "of": "von",
         "of_disk": "der Scheibe",
-        "share_storage": "Speicher teilen",
+        "share_storage": "Speicher der Freigaben",
         "title": "Überblick über die Speicherung",
         "used": "gebraucht",
         "logical_storage": "Logical Storage",
@@ -723,19 +723,19 @@
         "active": "Aktiv",
         "admins": "Admins",
         "guests": "Gäste",
-        "shares": "Aktien",
+        "shares": "Freigaben",
         "title": "Benutzer-Statistik",
         "top_users": "Aktivste Benutzer",
         "total_users": "Benutzer insgesamt",
-        "with_shares": "Benutzer mit Anteilen"
+        "with_shares": "Benutzer mit Freigaben"
       }
     },
     "success": {
-      "pruneExpiredShares": "Abgelaufene geteilten Dateien sind zur Löschung vorgesehen und werden im Hintergrund verarbeitet.",
-      "shareExpired": "Der Zeitraum zum Download der geteilten Dateien ist abgelaufen",
-      "shareExtended": "Der Zeitraum zum Download der geteilten Dateien wurde verlängert",
-      "requestDeletion": "Share deletion requested",
-      "undoDeletion": "Share deletion request cancelled"
+      "pruneExpiredShares": "Abgelaufene Freigaben wurden zum Löschen vorgemerkt und werden im Hintergrund entfernt.",
+      "shareExpired": "Freigabe beendet",
+      "shareExtended": "Freigabe verlängert",
+      "requestDeletion": "Löschung der Freigabe beantragt",
+      "undoDeletion": "Löschantrag zurückgenommen"
     },
     "system": {
       "allow_chunked_uploads": "Chunked-Upload-Modus zulassen",
@@ -744,8 +744,8 @@
       "allow_direct_uploads_description": "Beim direkten Upload werden die Dateien in einer einzigen, ununterbrochenen Anfrage übertragen. Während diese Methode für die meisten Dateien die schnellsten Übertragungsgeschwindigkeiten bietet, kann es bei extrem großen Dateien zu Stabilitätsproblemen oder Timeouts kommen. Für eine optimale Leistung bei Dateien, die größer als 100 MB sind, ist der Upload in Teilen die bessere Option.",
       "allow_file_replacement": "Dateiersetzung erlauben",
       "allow_file_replacement_description": "Wenn aktiviert, können Benutzer die Datei in einer Einzeldatei-Freigabe ersetzen, ohne eine neue Freigabe zu erstellen. Deaktivieren Sie dies für Audit-Szenarien, bei denen Dateien nach der Freigabe nicht geändert werden dürfen.",
-      "allow_reverse_shares": "Umgekehrtes Teilen zulassen",
-      "allow_reverse_shares_description": "Legt fest, ob Ihre registrierten Benutzer die Erlaubnis haben sollen, umgekehrte Freigabeanforderungen zu senden. Diese Anfragen geben externen Personen einen einmaligen Upload-Pass, der es ihnen ermöglicht, Dateien direkt an den registrierten Benutzer zu liefern, der die Anfrage initiiert hat.\n\n\n\n\n",
+      "allow_reverse_shares": "Dateianfragen erlauben",
+      "allow_reverse_shares_description": "Legt fest, ob registrierte Benutzer Dateianfragen versenden dürfen. Eine Dateianfrage gibt einer externen Person einen einmaligen Upload-Zugang, mit dem sie Dateien direkt an den Benutzer schicken kann, der die Anfrage erstellt hat.",
       "application_name": "Name der Anwendung",
       "application_name_description": "Passen Sie den Anzeigenamen der Anwendung an, der in der Titelleiste, in Dialogfeldern und anderen Oberflächenelementen erscheint. Dies trägt dazu bei, ein konsistentes Branding während der gesamten Benutzererfahrung zu erhalten.",
       "application_url": "URL der Anwendung",
@@ -792,7 +792,7 @@
       "chunked": "In Teilen",
       "chunked_uploads_disabled_but_default": "Sie haben den Standard-Upload-Modus auf \"in Teilen\" eingestellt, aber Uploads \"in Teilen\" sind deaktiviert!",
       "clean_files_after": "Dateien bereinigen nach",
-      "clean_files_after_description": "Zeitraum zwischen dem Ablauf der geteilten Dateien bis zum Löschen dieser Dateien aus dem System",
+      "clean_files_after_description": "Wie lange nach dem Ablauf einer Freigabe ihre Dateien vom Server gelöscht werden.",
       "days": "Tage",
       "default_expiry_time": "Standard-Verfallszeit",
       "default_language": "Standardsprache",
@@ -804,11 +804,11 @@
       "direct_uploads_disabled_but_default": "Sie haben den Standard-Upload-Modus auf direkt eingestellt, aber direkte Uploads sind deaktiviert!",
       "disabled": "Deaktiviert",
       "emails": "Benachrichtigungen",
-      "enable_share_deleted_emails": "Aktiviere die E-Mail-Benachrichtigung, wenn geteilte Dateien gelöscht wurden",
-      "enable_share_deletion_warning_emails": "Aktiviere die E-Mail-Benachrichtigung, wenn geteilte Dateien bald gelöscht werden",
-      "enable_share_downloaded_emails": "Aktiviere die E-Mail-Benachrichtigung, wenn geteilte Dateien heruntergeladen wurden",
-      "enable_share_expired_warning_emails": "Aktiviere die E-Mail-Benachrichtigung, wenn geteilte Dateien abglaufen sind",
-      "enable_share_expiry_warning_emails": "Aktiviere die E-Mail-Benachrichtigung, wenn geteilte Dateien bald ablaufen werden",
+      "enable_share_deleted_emails": "E-Mail senden, wenn eine Freigabe gelöscht wurde",
+      "enable_share_deletion_warning_emails": "E-Mail senden, bevor eine Freigabe gelöscht wird",
+      "enable_share_downloaded_emails": "E-Mail senden, wenn eine Freigabe heruntergeladen wurde",
+      "enable_share_expired_warning_emails": "E-Mail senden, wenn eine Freigabe abgelaufen ist",
+      "enable_share_expiry_warning_emails": "E-Mail senden, bevor eine Freigabe abläuft",
       "enabled": "Aktiviert",
       "general": "Allgemein",
       "languages": {
@@ -823,8 +823,8 @@
       "login_message_description": "Fügen Sie eine benutzerdefinierte Nachricht oder Ankündigung hinzu, die auf dem Anmeldebildschirm angezeigt werden soll. Dies kann für Willkommensnachrichten, wichtige Benachrichtigungen oder temporäre Ankündigungen verwendet werden.",
       "max_expiry_time": "Maximale Verfallszeit",
       "max_expiry_time_description": "Legen Sie die maximale Anzahl von Tagen fest, die ein Benutzer bei der Erstellung einer Freigabe für deren Ablauf auswählen kann. Leeren Sie den Wert, um eine unbegrenzte Verfallszeit zuzulassen.",
-      "max_share_size": "Maximale Größe der geteilten Dateien",
-      "max_share_size_description": "Legen Sie die maximale Größe von geteilten Dateien fest, die ein Benutzer erstellen kann. Der Wert wird in Megabyte oder Gigabyte angegeben.",
+      "max_share_size": "Maximale Größe einer Freigabe",
+      "max_share_size_description": "Legen Sie fest, wie groß eine Freigabe höchstens sein darf. Der Wert wird in Megabyte oder Gigabyte angegeben.",
       "pattern_token_alphanumeric": "Alphanumerisch (0-9, A-Z, a-z)",
       "pattern_token_digit": "Ziffer (0-9)",
       "pattern_token_escape": "Buchstäbliches Zeichen (Escape)",
@@ -834,7 +834,7 @@
       "pattern_token_uppercase": "Großbuchstabe (A-Z)",
       "provider_trust_warning": "Warnung: Vertrauen in Auth Provider ",
       "provider_trust_warning_description": "Stellen Sie sicher, dass Sie nur Authentifizierungsanbieter konfigurieren und aktivieren, denen Sie vertrauen. Authentifizierungsanbieter verfügen über erweiterte Zugriffsrechte auf Ihre Anwendungs- und Benutzerdaten. Das Hinzufügen von nicht vertrauenswürdigen oder gefährdeten Anbietern kann zu unbefugtem Zugriff, Datenverletzungen oder Kontoübernahmen führen.",
-      "reverse_shares": "Reverse-Aktien",
+      "reverse_shares": "Dateianfragen",
       "select_auth_provider": "Wählen Sie einen Autorisierungsanbieter",
       "self_registration": "Selbstregistrierung",
       "self_registration_allow_any_domain": "Registrierung von jeder E-Mail-Domäne aus zulassen",
@@ -844,17 +844,17 @@
       "self_registration_allowed_domains_placeholder": "beispiel.com, unternehmen.org",
       "self_registration_description": "Erlauben Sie Benutzern, ihre eigenen Konten zu erstellen. Wenn diese Option aktiviert ist, wird auf der Anmeldeseite die Option \"Konto erstellen\" angezeigt. Die Benutzer müssen ihre E-Mail-Adresse verifizieren, bevor sie sich anmelden können.",
       "self_registration_enabled": "Aktivierung der Selbstregistrierung",
-      "share_deleted_emails": "E-Mails bei gelöschten Dateien",
+      "share_deleted_emails": "E-Mails bei gelöschten Freigaben",
       "share_deleted_emails_description": "Benachrichtigung der Benutzer, wenn ihre Freigaben endgültig aus dem System gelöscht wurden. Dies bestätigt den Abschluss des Lebenszyklus von Inhalten aus Sicherheits- und Compliance-Gründen.",
-      "share_deletion_warning_emails": "Warn-E-Mails bei anstehenden Löschungen von Dateien",
+      "share_deletion_warning_emails": "Warn-E-Mails vor dem Löschen von Freigaben",
       "share_deletion_warning_emails_description": "Informieren Sie die Nutzer im Voraus, wenn ihre abgelaufenen Freigaben endgültig gelöscht werden sollen. Dies gibt ihnen eine letzte Gelegenheit, wichtige Inhalte zu speichern.",
-      "share_downloaded_emails": "E-Mails bei heruntergeladenen Dateien",
+      "share_downloaded_emails": "E-Mails bei heruntergeladenen Freigaben",
       "share_downloaded_emails_description": "Benachrichtigen Sie die Besitzer von Freigaben, wenn ihre freigegebenen Inhalte zum ersten Mal heruntergeladen werden. So können Benutzer verfolgen, wann Empfänger auf ihre freigegebenen Dateien zugreifen.",
       "share_expired_warning_emails": "E-Mails bei abgelaufenen Freigaben",
       "share_expired_warning_emails_description": "Benachrichtigung der Nutzer, wenn ihre Freigaben ihr Verfallsdatum erreicht haben und für die Empfänger nicht mehr zugänglich sind. Hilft den Benutzern, ihren Freigabestatus im Auge zu behalten.",
       "share_expiry_warning_emails": "Warn-E-Mails bei bald ablaufenden Freigaben",
-      "share_expiry_warning_emails_description": "Senden Sie proaktive Benachrichtigungen an Nutzer, wenn ihre geteilten Dateien bald ablaufen. Dies gibt ihnen die Möglichkeit, den Zugang bei Bedarf zu verlängern.",
-      "share_url_generation": "URL-Generierung freigeben",
+      "share_expiry_warning_emails_description": "Benachrichtigt Benutzer, wenn ihre Freigaben bald ablaufen. So können sie den Zugang bei Bedarf verlängern.",
+      "share_url_generation": "Erzeugung der Freigabe-Links",
       "share_url_mode": "URL-Erzeugungsmodus",
       "share_url_mode_description": "Wählen Sie, wie Freigabe-URLs generiert werden. Haiku erstellt einprägsame Wortkombinationen (z. B. \"Herbst-Brise-Stille-Mond\"). Im Mustermodus können Sie ein benutzerdefiniertes Format mit der Erugo-Mustersyntax definieren.",
       "share_url_mode_haiku": "Klassischer Haiku-Stil",
@@ -878,7 +878,7 @@
       "share_url_random_special": "Besondere Zeichen",
       "share_url_random_uppercase": "Großbuchstaben A-Z",
       "share_url_shortcode_length": "Länge des Kurzcodes",
-      "shares": "Geteilte Dateien",
+      "shares": "Freigaben",
       "show_deleted_shares": "Zeige gelöschte Freigaben",
       "show_language_selector": "Sprachauswahl anzeigen",
       "show_language_selector_description": "Schalten Sie die Sichtbarkeit des Sprachauswahl-Dropdowns in der oberen rechten Ecke der Anwendung um. Wenn es aktiviert ist, können Benutzer schnell zwischen den verfügbaren Sprachen der Benutzeroberfläche wechseln.",
@@ -930,7 +930,7 @@
     },
     "title": {
       "about": "Über",
-      "allShares": "Alle Aktien",
+      "allShares": "Alle Freigaben",
       "branding": "Branding & Benutzeroberfläche",
       "cloudConnect": "Erugo Verbinden",
       "emailTemplates": "E-Mail-Vorlagen",
@@ -938,7 +938,7 @@
       "manage": "Verwalten Sie",
       "myProfile": "Mein Konto",
       "myShares": "Meine Freigaben",
-      "reverse_invite": "Umgekehrte Freigabeanforderung erstellen",
+      "reverse_invite": "Dateianfrage erstellen",
       "share": {
         "password_protect": "Freigabe mit Passwort schützen"
       },
@@ -1002,13 +1002,12 @@
       "user_created_successfully": "Benutzer erfolgreich angelegt",
       "user_deleted_successfully": "Benutzer wurde erfolgreich gelöscht",
       "user_updated_successfully": "Benutzer erfolgreich aktualisiert",
-      "view_shares": "Aktien ansehen",
+      "view_shares": "Freigaben ansehen",
       "you": "Sie",
       "status": "Status",
       "online": "Online",
       "offline": "Offline",
       "last_active": "Zuletzt aktiv",
-      "last_login": "Letzte Anmeldung",
       "never": "noch nie",
       "online_count": "{online} von {total} Benutzern online",
       "online_explanation": "(aktiv in den letzten {minutes} Minuten)",
@@ -1074,7 +1073,7 @@
       "count": "{value, plural, one {{count} Datei} other {{count} Dateien}}",
       "including": "einschließlich:"
     },
-    "not_found": "Die von Ihnen gesuchte Aktie wurde nicht gefunden. Möglicherweise müssen Sie sich anmelden, um sie zu sehen.",
+    "not_found": "Die gesuchte Freigabe wurde nicht gefunden. Möglicherweise müssen Sie sich anmelden, um sie zu sehen.",
     "passwordNotProtected": "Öffnen Sie",
     "passwordProtected": "Passwort geschützt",
     "status": {
@@ -1091,7 +1090,7 @@
       "chunked": "Chunked-Loading-Modus",
       "direct": "Direkter Upload-Modus"
     },
-    "expiry_label": "Die Aktie verfällt am {value} {unit} (Änderung)",
+    "expiry_label": "Freigabe läuft in {value} {unit} ab (ändern)",
     "expiry_max_value": "Max: {value}",
     "expiry_too_long": "Die von Ihnen eingegebene Verfallszeit überschreitet die Höchstgrenze. Wir haben sie automatisch auf den längsten zulässigen Zeitraum angepasst.",
     "expiry_unit": {
