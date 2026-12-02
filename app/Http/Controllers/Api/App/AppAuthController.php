@@ -156,6 +156,8 @@ class AppAuthController extends Controller
     public function logout(Request $request): JsonResponse
     {
         try {
+            // Load the user first, so the logout event knows who signed out
+            Auth::user();
             Auth::logout();
             
             return response()->json([

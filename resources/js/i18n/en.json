@@ -979,7 +979,17 @@
       "smtp_username_description": "The username required to authenticate with your SMTP server. This is typically the email address or account name associated with your email service.",
       "upload_modes": "Upload modes",
       "your_auth_providers": "Your Auth Providers",
-      "file_replacement": "File Replacement"
+      "file_replacement": "File Replacement",
+      "detect_browser_language": "Detect browser language",
+      "detect_browser_language_description": "Show Erugo in the visitor's browser language when it's available. A language picked in the language selector always wins; otherwise the default language is used.",
+      "share_password_rules": "Share password rules",
+      "share_password_rules_description": "Every share needs a password. These rules apply to new shares, including uploads through reverse share requests and the app. Existing shares keep their password.",
+      "share_password_min_length": "Minimum length",
+      "share_password_min_length_invalid": "The minimum password length must be between 4 and 128.",
+      "share_password_require_uppercase": "Require an uppercase letter",
+      "share_password_require_lowercase": "Require a lowercase letter",
+      "share_password_require_number": "Require a number",
+      "share_password_require_symbol": "Require a special character"
     },
     "system_auth_provider_info_link": "About {name}",
     "table": {
@@ -1066,7 +1076,22 @@
       "user_deleted_successfully": "User was deleted successfully",
       "user_updated_successfully": "User updated successfully",
       "view_shares": "View shares",
-      "you": "You"
+      "you": "You",
+      "status": "Status",
+      "online": "Online",
+      "offline": "Offline",
+      "last_active": "Last active",
+      "last_login": "Last sign-in",
+      "never": "never",
+      "online_count": "{online} of {total} users online",
+      "online_explanation": "(active in the last {minutes} minutes)",
+      "refresh": "Refresh",
+      "sign_out": "Sign out",
+      "sign_out_confirm_title": "Sign out user",
+      "sign_out_confirm": "Sign {name} out on every device? Uploads in progress stop, and they have to sign in again.",
+      "signed_out_success": "{name} has been signed out.",
+      "sign_out_failed": "Couldn't sign the user out.",
+      "cannot_sign_out_yourself": "Use the normal sign-out to end your own session."
     }
   },
   "setup": {
@@ -1179,7 +1204,16 @@
     "password_required": "Password is required to protect share",
     "time_remaining_suffix": "s",
     "time_remaining_text": "remaining",
-    "upload_mode_swapped": "Upload mode changed to {value}"
+    "upload_mode_swapped": "Upload mode changed to {value}",
+    "password_rules_title": "Password rules",
+    "password_rules_not_met": "The password doesn't meet all the rules yet.",
+    "password_rule": {
+      "min_length": "At least {value} characters",
+      "uppercase": "An uppercase letter",
+      "lowercase": "A lowercase letter",
+      "number": "A number",
+      "symbol": "A special character"
+    }
   },
   "uploading": {
     "files": "{value, plural, one {Uploading # file} other {Uploading # files}}"

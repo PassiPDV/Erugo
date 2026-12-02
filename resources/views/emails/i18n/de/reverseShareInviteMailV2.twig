@@ -1,0 +1,24 @@
+{% extends 'emails/layout' %}
+
+{% block header %}Sie haben eine neue Dateianfrage
+{% endblock %}
+
+{% block content %}
+<h2>Hallo {{ recipient_name }},</h2>
+
+<p>{{ sender_name }} bittet Sie um Dateien.</p>
+{% if isExistingUser %}
+<p>Klicken Sie auf die Schaltfläche unten, um sich anzumelden und Dateien für {{ sender_name }} hochzuladen.</p>
+{% else %}
+<p>Klicken Sie auf die Schaltfläche unten, um die Anfrage anzunehmen und Dateien für {{ sender_name }} hochzuladen.</p>
+{% endif %}
+
+{% if invite.message %}
+  <hr>
+  <p>Nachricht: {{ invite.message }}</p>
+  <hr>
+{% endif %}
+{% endblock %}
+
+{% block action_url %}{% if isExistingUser %}{{ settings.application_url }}/?invite_id={{ invite.id }}{% else %}{{ settings.application_url }}/?invite_token={{ token }}{% endif %}{% endblock %}
+{% block action_text %}{% if isExistingUser %}Anmelden & hochladen{% else %}Anfrage annehmen{% endif %}{% endblock %}

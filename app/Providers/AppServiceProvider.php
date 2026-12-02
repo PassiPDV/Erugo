@@ -8,6 +8,12 @@ use Illuminate\Support\Facades\View;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\RateLimiter;
+use Illuminate\Support\Facades\Event;
+use Illuminate\Auth\Events\Authenticated;
+use Illuminate\Auth\Events\Login;
+use Illuminate\Auth\Events\Logout;
+use App\Support\UserActivity;
+use App\Support\MailText;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -33,6 +39,8 @@ class AppServiceProvider extends ServiceProvider
             try {
                 $settingsService = app(SettingsService::class);
                 $settings = $settingsService->getGlobalViewData();
+                // The shipped fallback text follows the mail's language
+                $settings['email_template_fallback_text'] = MailText::fallbackText($settings['email_template_fallback_text'] ?? null);
                 $view->with('settings', $settings);
             } catch (\Exception $e) {
                 // If settings can't be loaded, provide empty defaults
@@ -41,6 +49,11 @@ class AppServiceProvider extends ServiceProvider
         });
 
         View::prependLocation(storage_path('templates'));
+
+        // Who is online: last activity, sign-in and sign-out per user
+        Event::listen(Authenticated::class, [UserActivity::class, 'onAuthenticated']);
+        Event::listen(Login::class, [UserActivity::class, 'onLogin']);
+        Event::listen(Logout::class, [UserActivity::class, 'onLogout']);
     }
 
     /**

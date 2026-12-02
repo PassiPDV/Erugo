@@ -908,7 +908,17 @@
       "smtp_username": "SMTP Gebruikersnaam",
       "smtp_username_description": "De gebruikersnaam die nodig is om te verifiëren met je SMTP-server. Dit is meestal het e-mailadres of de accountnaam die is gekoppeld aan uw e-mailservice.",
       "upload_modes": "Upload opties",
-      "your_auth_providers": "Uw autorisatoren"
+      "your_auth_providers": "Uw autorisatoren",
+      "detect_browser_language": "Browsertaal automatisch herkennen",
+      "detect_browser_language_description": "Toont Erugo in de browsertaal van de bezoeker als die beschikbaar is. Een taal die in de taalkeuze is gekozen gaat altijd voor; anders wordt de standaardtaal gebruikt.",
+      "share_password_rules": "Regels voor sharewachtwoorden",
+      "share_password_rules_description": "Elke share heeft een wachtwoord nodig. Deze regels gelden voor nieuwe shares, ook voor uploads via bestandsverzoeken en de app. Bestaande shares houden hun wachtwoord.",
+      "share_password_min_length": "Minimale lengte",
+      "share_password_min_length_invalid": "De minimale lengte moet tussen 4 en 128 liggen.",
+      "share_password_require_uppercase": "Hoofdletter verplicht",
+      "share_password_require_lowercase": "Kleine letter verplicht",
+      "share_password_require_number": "Cijfer verplicht",
+      "share_password_require_symbol": "Speciaal teken verplicht"
     },
     "system_auth_provider_info_link": "Over {name}",
     "table": {
@@ -993,7 +1003,22 @@
       "user_deleted_successfully": "Gebruiker is succesvol verwijderd",
       "user_updated_successfully": "Gebruiker succesvol bijgewerkt",
       "view_shares": "Aandelen bekijken",
-      "you": "U"
+      "you": "U",
+      "status": "Status",
+      "online": "Online",
+      "offline": "Offline",
+      "last_active": "Laatst actief",
+      "last_login": "Laatst ingelogd",
+      "never": "nooit",
+      "online_count": "{online} van {total} gebruikers online",
+      "online_explanation": "(actief in de afgelopen {minutes} minuten)",
+      "refresh": "Vernieuwen",
+      "sign_out": "Afmelden",
+      "sign_out_confirm_title": "Gebruiker afmelden",
+      "sign_out_confirm": "{name} op alle apparaten afmelden? Lopende uploads stoppen en opnieuw aanmelden is nodig.",
+      "signed_out_success": "{name} is afgemeld.",
+      "sign_out_failed": "Kon de gebruiker niet afmelden.",
+      "cannot_sign_out_yourself": "Gebruik de gewone afmeldknop om je eigen sessie te beëindigen."
     }
   },
   "setup": {
@@ -1096,7 +1121,16 @@
     "password_required": "Wachtwoord is nodig om delen te beveiligen",
     "time_remaining_suffix": "s",
     "time_remaining_text": "overgebleven",
-    "upload_mode_swapped": "Uploadmodus gewijzigd in {value}"
+    "upload_mode_swapped": "Uploadmodus gewijzigd in {value}",
+    "password_rules_title": "Wachtwoordregels",
+    "password_rules_not_met": "Het wachtwoord voldoet nog niet aan alle regels.",
+    "password_rule": {
+      "min_length": "Minstens {value} tekens",
+      "uppercase": "Een hoofdletter",
+      "lowercase": "Een kleine letter",
+      "number": "Een cijfer",
+      "symbol": "Een speciaal teken"
+    }
   },
   "uploading": {
     "files": "{value, plural, one {# bestand uploaden} other {# bestanden uploaden}}"

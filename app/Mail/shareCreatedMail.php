@@ -2,6 +2,7 @@
 
 namespace App\Mail;
 
+use App\Support\MailText;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Mail\Mailable;
@@ -39,7 +40,7 @@ class shareCreatedMail extends Mailable
     public function envelope(): Envelope
     {
         return new Envelope(
-            subject: Setting::where('key', 'email_subject_shareCreatedMail.twig')->first()->value,
+            subject: MailText::subject('shareCreatedMail.twig'),
         );
     }
 
@@ -49,7 +50,7 @@ class shareCreatedMail extends Mailable
     public function content(): Content
     {
         return new Content(
-            view: 'emails.shareCreatedMail',
+            view: MailText::view('shareCreatedMail'),
         );
     }
 

@@ -118,6 +118,10 @@ class User extends Authenticatable implements JWTSubject
         'remember_token',
         'email_verification_code',
         'email_verification_code_expires_at',
+        // Activity details are for admins only (UsersController::index)
+        'last_login_ip',
+        'last_logout_at',
+        'session_version',
     ];
 
     /**
@@ -131,6 +135,10 @@ class User extends Authenticatable implements JWTSubject
             'email_verified_at' => 'datetime',
             'email_verification_code_expires_at' => 'datetime',
             'password' => 'hashed',
+            'last_activity_at' => 'datetime',
+            'last_login_at' => 'datetime',
+            'last_logout_at' => 'datetime',
+            'session_version' => 'integer',
         ];
     }
 
@@ -146,7 +154,9 @@ class User extends Authenticatable implements JWTSubject
             'active' => $this->active,
             'must_change_password' => $this->must_change_password,
             'guest' => $this->is_guest == 1 ? true : false,
-            'restricted' => $this->is_restricted ? true : false
+            'restricted' => $this->is_restricted ? true : false,
+            // Raised when an admin signs the user out: older tokens stop working
+            'sv' => (int) ($this->session_version ?? 0),
         ];
     }
 

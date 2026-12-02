@@ -37,6 +37,7 @@ final class SettingAccess
         'application_url' => SettingVisibility::Admin,
         'default_language' => SettingVisibility::Public,
         'show_language_selector' => SettingVisibility::Public,
+        'detect_browser_language' => SettingVisibility::Public,
         'trusted_proxies' => SettingVisibility::Admin,
 
         // system.shares
@@ -55,6 +56,12 @@ final class SettingAccess
         'allow_file_replacement' => SettingVisibility::Public,
         'share_url_mode' => SettingVisibility::Admin,
         'share_url_pattern' => SettingVisibility::Admin,
+        // The uploader shows these rules to everyone who sets a share password
+        'share_password_min_length' => SettingVisibility::Public,
+        'share_password_require_uppercase' => SettingVisibility::Public,
+        'share_password_require_lowercase' => SettingVisibility::Public,
+        'share_password_require_number' => SettingVisibility::Public,
+        'share_password_require_symbol' => SettingVisibility::Public,
 
         // system.smtp. Only the password is Secret: the rest has to show in the
         // admin form so people can see how mail is set up.

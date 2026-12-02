@@ -1,0 +1,15 @@
+{% extends 'emails/layout' %}
+
+{% block header %}Partilha transferida
+{% endblock %}
+
+{% block content %}
+<h2>Olá {{ share.user.name }},</h2>
+<p>A sua partilha "{{ share.name }}" foi transferida.</p>
+<p>
+	<small>Só enviamos esta mensagem na primeira transferência de uma partilha.</small>
+</p>
+{% endblock %}
+
+{% block action_url %}{{ settings.application_url }}/shares/{{ share.long_id }}{% endblock %}
+{% block action_text %}Ver partilha{% endblock %}

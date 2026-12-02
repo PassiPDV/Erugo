@@ -101,6 +101,10 @@ class AuthController extends Controller
     //logout the user
     public function logout()
     {
+        // Load the user first, so the logout event knows who signed out
+        // (admins see it in the users list)
+        Auth::user();
+
         //invalidate the token
         Auth::logout();
 

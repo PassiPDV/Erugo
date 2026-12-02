@@ -2,6 +2,7 @@
 
 namespace App\Mail;
 
+use App\Support\MailText;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Mail\Mailable;
@@ -44,7 +45,7 @@ class reverseShareInviteMail extends Mailable
     public function envelope(): Envelope
     {
         return new Envelope(
-            subject: Setting::where('key', 'email_subject_reverseShareInviteMail.twig')->first()->value,
+            subject: MailText::subject('reverseShareInviteMail.twig'),
         );
     }
 
@@ -54,7 +55,7 @@ class reverseShareInviteMail extends Mailable
     public function content(): Content
     {
         return new Content(
-            view: 'emails.reverseShareInviteMailV2',
+            view: MailText::view('reverseShareInviteMailV2'),
         );
     }
 

@@ -1,0 +1,24 @@
+{% extends 'emails/layout' %}
+
+{% block header %}Je hebt een nieuw bestandsverzoek
+{% endblock %}
+
+{% block content %}
+<h2>Hallo {{ recipient_name }},</h2>
+
+<p>{{ sender_name }} vraagt je om bestanden.</p>
+{% if isExistingUser %}
+<p>Klik op de knop hieronder om in te loggen en bestanden te uploaden voor {{ sender_name }}.</p>
+{% else %}
+<p>Klik op de knop hieronder om het verzoek te accepteren en bestanden te uploaden voor {{ sender_name }}.</p>
+{% endif %}
+
+{% if invite.message %}
+  <hr>
+  <p>Bericht: {{ invite.message }}</p>
+  <hr>
+{% endif %}
+{% endblock %}
+
+{% block action_url %}{% if isExistingUser %}{{ settings.application_url }}/?invite_id={{ invite.id }}{% else %}{{ settings.application_url }}/?invite_token={{ token }}{% endif %}{% endblock %}
+{% block action_text %}{% if isExistingUser %}Inloggen & uploaden{% else %}Verzoek accepteren{% endif %}{% endblock %}

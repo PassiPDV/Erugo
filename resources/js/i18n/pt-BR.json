@@ -5,7 +5,17 @@
       "allow_file_replacement_description": "Quando ativado, os usuários podem substituir o arquivo em um compartilhamento de arquivo único sem criar um novo compartilhamento. Desativar para cenários de auditoria onde os arquivos não devem ser alterados após o compartilhamento.",
       "auth_providers_description_localhost": "A configuração de autenticação externa não está disponível no localhost. Os provedores OAuth exigem um nome de domínio totalmente qualificado (FQDN) para funcionar corretamente. Aceda ao Erugo através de um domínio registado para configurar estas definições.",
       "callback_url": "URL de chamada de retorno",
-      "callback_url_description": "Utilize o URL de retorno de chamada fornecido na configuração do seu fornecedor de identidade."
+      "callback_url_description": "Utilize o URL de retorno de chamada fornecido na configuração do seu fornecedor de identidade.",
+      "detect_browser_language": "Detectar o idioma do navegador",
+      "detect_browser_language_description": "Mostra o Erugo no idioma do navegador do visitante, quando disponível. Um idioma escolhido no seletor sempre tem prioridade; caso contrário, é usado o idioma padrão.",
+      "share_password_rules": "Regras das senhas de compartilhamento",
+      "share_password_rules_description": "Todo compartilhamento precisa de uma senha. Estas regras valem para novos compartilhamentos, inclusive envios por solicitações de arquivos e pelo aplicativo. Compartilhamentos existentes mantêm a senha.",
+      "share_password_min_length": "Tamanho mínimo",
+      "share_password_min_length_invalid": "O tamanho mínimo deve estar entre 4 e 128.",
+      "share_password_require_uppercase": "Exigir uma letra maiúscula",
+      "share_password_require_lowercase": "Exigir uma letra minúscula",
+      "share_password_require_number": "Exigir um número",
+      "share_password_require_symbol": "Exigir um caractere especial"
     },
     "pendingDeletion": {
       "title": "Exclusão pendente",
@@ -29,11 +39,39 @@
     "success": {
       "requestDeletion": "Share deletion requested",
       "undoDeletion": "Share deletion request cancelled"
+    },
+    "users": {
+      "status": "Status",
+      "online": "Online",
+      "offline": "Offline",
+      "last_active": "Última atividade",
+      "last_login": "Último login",
+      "never": "nunca",
+      "online_count": "{online} de {total} usuários online",
+      "online_explanation": "(ativos nos últimos {minutes} minutos)",
+      "refresh": "Atualizar",
+      "sign_out": "Desconectar",
+      "sign_out_confirm_title": "Desconectar usuário",
+      "sign_out_confirm": "Desconectar {name} de todos os dispositivos? Os envios em andamento param e será preciso entrar novamente.",
+      "signed_out_success": "{name} foi desconectado.",
+      "sign_out_failed": "Não foi possível desconectar o usuário.",
+      "cannot_sign_out_yourself": "Use a opção normal de sair para encerrar sua própria sessão."
     }
   },
   "share": {
     "status": {
       "pendingDeletion": "Pending Deletion"
+    }
+  },
+  "uploader": {
+    "password_rules_title": "Regras da senha",
+    "password_rules_not_met": "A senha ainda não atende a todas as regras.",
+    "password_rule": {
+      "min_length": "Pelo menos {value} caracteres",
+      "uppercase": "Uma letra maiúscula",
+      "lowercase": "Uma letra minúscula",
+      "number": "Um número",
+      "symbol": "Um caractere especial"
     }
   }
 }

@@ -908,7 +908,17 @@
       "smtp_username": "SMTP-Benutzername",
       "smtp_username_description": "Der Benutzername, der für die Authentifizierung bei Ihrem SMTP-Server erforderlich ist. Dies ist normalerweise die E-Mail-Adresse oder der Kontoname, der mit Ihrem E-Mail-Dienst verbunden ist.",
       "upload_modes": "Upload-Modi",
-      "your_auth_providers": "Ihre Auth-Provider"
+      "your_auth_providers": "Ihre Auth-Provider",
+      "detect_browser_language": "Browsersprache automatisch erkennen",
+      "detect_browser_language_description": "Zeigt Erugo in der Sprache des Browsers an, sofern verfügbar. Eine in der Sprachauswahl gewählte Sprache hat immer Vorrang; sonst gilt die Standardsprache.",
+      "share_password_rules": "Regeln für Freigabe-Passwörter",
+      "share_password_rules_description": "Jede Freigabe braucht ein Passwort. Diese Regeln gelten für neue Freigaben, auch für Uploads über Anfrage-Links und die App. Bestehende Freigaben behalten ihr Passwort.",
+      "share_password_min_length": "Mindestlänge",
+      "share_password_min_length_invalid": "Die Mindestlänge für Passwörter muss zwischen 4 und 128 liegen.",
+      "share_password_require_uppercase": "Großbuchstabe erforderlich",
+      "share_password_require_lowercase": "Kleinbuchstabe erforderlich",
+      "share_password_require_number": "Zahl erforderlich",
+      "share_password_require_symbol": "Sonderzeichen erforderlich"
     },
     "system_auth_provider_info_link": "Über {name}",
     "table": {
@@ -993,7 +1003,22 @@
       "user_deleted_successfully": "Benutzer wurde erfolgreich gelöscht",
       "user_updated_successfully": "Benutzer erfolgreich aktualisiert",
       "view_shares": "Aktien ansehen",
-      "you": "Sie"
+      "you": "Sie",
+      "status": "Status",
+      "online": "Online",
+      "offline": "Offline",
+      "last_active": "Zuletzt aktiv",
+      "last_login": "Letzte Anmeldung",
+      "never": "noch nie",
+      "online_count": "{online} von {total} Benutzern online",
+      "online_explanation": "(aktiv in den letzten {minutes} Minuten)",
+      "refresh": "Aktualisieren",
+      "sign_out": "Abmelden",
+      "sign_out_confirm_title": "Benutzer abmelden",
+      "sign_out_confirm": "{name} auf allen Geräten abmelden? Laufende Uploads brechen ab, und eine erneute Anmeldung ist nötig.",
+      "signed_out_success": "{name} wurde abgemeldet.",
+      "sign_out_failed": "Der Benutzer konnte nicht abgemeldet werden.",
+      "cannot_sign_out_yourself": "Ihre eigene Sitzung beenden Sie über die normale Abmeldung."
     }
   },
   "setup": {
@@ -1096,7 +1121,16 @@
     "password_required": "Zum Schutz der Freigabe ist ein Passwort erforderlich",
     "time_remaining_suffix": "s",
     "time_remaining_text": "verbleibende",
-    "upload_mode_swapped": "Upload-Modus auf {value} geändert"
+    "upload_mode_swapped": "Upload-Modus auf {value} geändert",
+    "password_rules_title": "Passwortregeln",
+    "password_rules_not_met": "Das Passwort erfüllt noch nicht alle Regeln.",
+    "password_rule": {
+      "min_length": "Mindestens {value} Zeichen",
+      "uppercase": "Ein Großbuchstabe",
+      "lowercase": "Ein Kleinbuchstabe",
+      "number": "Eine Zahl",
+      "symbol": "Ein Sonderzeichen"
+    }
   },
   "uploading": {
     "files": "{value, plural, one {Hochladen der Datei #} other {Hochladen von # Dateien}}"

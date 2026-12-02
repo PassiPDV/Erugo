@@ -68,6 +68,12 @@ const settings = ref({
   clean_files_after_days: '',
   share_url_mode: 'haiku',
   share_url_pattern: '******',
+  share_password_min_length: 10,
+  share_password_require_uppercase: true,
+  share_password_require_lowercase: true,
+  share_password_require_number: true,
+  share_password_require_symbol: false,
+  detect_browser_language: true,
   emails_share_downloaded_enabled: '',
   smtp_host: '',
   smtp_port: '',
@@ -466,6 +472,11 @@ const saveSettings = async () => {
 }
 
 const shareSettingsLookOk = () => {
+  const minLength = Number(settings.value.share_password_min_length)
+  if (!Number.isInteger(minLength) || minLength < 4 || minLength > 128) {
+    toast.error(t.value('settings.system.share_password_min_length_invalid'))
+    return false
+  }
   return true
 }
 
@@ -678,6 +689,13 @@ const handleDeleteAuthProvider = async (id) => {
                 </div>
 
                 <div class="setting-group-body-item">
+                  <div class="checkbox-container">
+                    <input type="checkbox" id="detect_browser_language" v-model="settings.detect_browser_language" />
+                    <label for="detect_browser_language">{{ $t('settings.system.detect_browser_language') }}</label>
+                  </div>
+                </div>
+
+                <div class="setting-group-body-item">
                   <label for="trusted_proxies">{{ $t('settings.system.trusted_proxies') }}</label>
                   <input
                     type="text"
@@ -724,6 +742,8 @@ const handleDeleteAuthProvider = async (id) => {
 
               <h6>{{ $t('settings.system.show_language_selector') }}</h6>
               <p>{{ $t('settings.system.show_language_selector_description') }}</p>
+              <h6>{{ $t('settings.system.detect_browser_language') }}</h6>
+              <p>{{ $t('settings.system.detect_browser_language_description') }}</p>
 
               <h6>{{ $t('settings.system.trusted_proxies') }}</h6>
               <p>{{ $t('settings.system.trusted_proxies_description') }}</p>
@@ -794,6 +814,35 @@ const handleDeleteAuthProvider = async (id) => {
                     <label for="allow_file_replacement_checkbox">{{ $t('settings.system.allow_file_replacement') }}</label>
                   </div>
                 </div>
+                <h6 id="share_password_rules" class="mt-3 mb-3">{{ $t('settings.system.share_password_rules') }}</h6>
+                <div class="setting-group-body-item">
+                  <label for="share_password_min_length">{{ $t('settings.system.share_password_min_length') }}</label>
+                  <input
+                    type="number"
+                    id="share_password_min_length"
+                    v-model.number="settings.share_password_min_length"
+                    min="4"
+                    max="128"
+                  />
+                </div>
+                <div class="setting-group-body-item">
+                  <div class="checkbox-container">
+                    <input type="checkbox" id="share_password_require_uppercase" v-model="settings.share_password_require_uppercase" />
+                    <label for="share_password_require_uppercase">{{ $t('settings.system.share_password_require_uppercase') }}</label>
+                  </div>
+                  <div class="checkbox-container">
+                    <input type="checkbox" id="share_password_require_lowercase" v-model="settings.share_password_require_lowercase" />
+                    <label for="share_password_require_lowercase">{{ $t('settings.system.share_password_require_lowercase') }}</label>
+                  </div>
+                  <div class="checkbox-container">
+                    <input type="checkbox" id="share_password_require_number" v-model="settings.share_password_require_number" />
+                    <label for="share_password_require_number">{{ $t('settings.system.share_password_require_number') }}</label>
+                  </div>
+                  <div class="checkbox-container">
+                    <input type="checkbox" id="share_password_require_symbol" v-model="settings.share_password_require_symbol" />
+                    <label for="share_password_require_symbol">{{ $t('settings.system.share_password_require_symbol') }}</label>
+                  </div>
+                </div>
                 <h6 id="reverse_shares" class="mt-3 mb-3">{{ $t('settings.system.reverse_shares') }}</h6>
                 <div class="setting-group-body-item">
                   <div class="checkbox-container">
@@ -853,6 +902,8 @@ const handleDeleteAuthProvider = async (id) => {
               <p>{{ $t('settings.system.clean_files_after_description') }}</p>
               <h6>{{ $t('settings.system.allow_file_replacement') }}</h6>
               <p>{{ $t('settings.system.allow_file_replacement_description') }}</p>
+              <h6>{{ $t('settings.system.share_password_rules') }}</h6>
+              <p>{{ $t('settings.system.share_password_rules_description') }}</p>
               <h6>{{ $t('settings.system.allow_reverse_shares') }}</h6>
               <p>{{ $t('settings.system.allow_reverse_shares_description') }}</p>
               <h6>{{ $t('settings.system.share_url_mode') }}</h6>

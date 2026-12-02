@@ -1,0 +1,15 @@
+{% extends 'emails/layout' %}
+
+{% block header %}Partage téléchargé
+{% endblock %}
+
+{% block content %}
+<h2>Bonjour {{ share.user.name }},</h2>
+<p>Votre partage « {{ share.name }} » a été téléchargé.</p>
+<p>
+	<small>Nous n'envoyons ce message qu'au premier téléchargement d'un partage.</small>
+</p>
+{% endblock %}
+
+{% block action_url %}{{ settings.application_url }}/shares/{{ share.long_id }}{% endblock %}
+{% block action_text %}Voir le partage{% endblock %}

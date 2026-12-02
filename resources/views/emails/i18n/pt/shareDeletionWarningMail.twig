@@ -1,0 +1,20 @@
+{% extends 'emails/layout' %}
+
+{% block header %}A sua partilha será eliminada em breve
+{% endblock %}
+
+{% block content %}
+<h2>Olá {{ share.user.first_name }},</h2>
+<p>A sua partilha ({{ share.name }} / {{ share.long_id }}) será eliminada {{ deletes_in }}.</p>
+
+{% if share.download_count > 0 %}
+	<p>A partilha foi transferida {{ share.download_count }} {{ share.download_count == 1 ? 'vez' : 'vezes' }}.</p>
+{% else %}
+	<p>A partilha não foi transferida.</p>
+{% endif %}
+
+<p>Pode reativá-la em "As minhas partilhas" para evitar que seja eliminada.</p>
+{% endblock %}
+
+{% block action_url %}{{ settings.application_url }}{% endblock %}
+{% block action_text %}Abrir {{ settings.application_name }}{% endblock %}

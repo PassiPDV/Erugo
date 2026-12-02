@@ -874,7 +874,17 @@
       "smtp_username": "Nome de utilizadores de SMTP",
       "smtp_username_description": "O nome de utilizador necessário para autenticação com o seu servidor de SMTP. Este é tipicamente o endereço de e-mail ou nome de conta associada ao seu serviço de e-mail.",
       "upload_modes": "Modos de carregamento",
-      "your_auth_providers": "O seus Fornecedores de Autenticação"
+      "your_auth_providers": "O seus Fornecedores de Autenticação",
+      "detect_browser_language": "Detetar o idioma do navegador",
+      "detect_browser_language_description": "Mostra o Erugo no idioma do navegador do visitante, quando disponível. Um idioma escolhido no seletor tem sempre prioridade; caso contrário, é usado o idioma predefinido.",
+      "share_password_rules": "Regras das palavras-passe de partilha",
+      "share_password_rules_description": "Cada partilha precisa de uma palavra-passe. Estas regras aplicam-se a novas partilhas, incluindo envios através de pedidos de ficheiros e da aplicação. As partilhas existentes mantêm a sua palavra-passe.",
+      "share_password_min_length": "Comprimento mínimo",
+      "share_password_min_length_invalid": "O comprimento mínimo tem de estar entre 4 e 128.",
+      "share_password_require_uppercase": "Exigir uma letra maiúscula",
+      "share_password_require_lowercase": "Exigir uma letra minúscula",
+      "share_password_require_number": "Exigir um número",
+      "share_password_require_symbol": "Exigir um carácter especial"
     },
     "system_auth_provider_info_link": "Sobre {name}",
     "table": {
@@ -959,7 +969,22 @@
       "user_deleted_successfully": "Utilizador eliminado com sucesso",
       "user_updated_successfully": "Utilizador atualizado com sucesso",
       "view_shares": "Ver acções",
-      "you": "Você"
+      "you": "Você",
+      "status": "Estado",
+      "online": "Online",
+      "offline": "Offline",
+      "last_active": "Última atividade",
+      "last_login": "Último início de sessão",
+      "never": "nunca",
+      "online_count": "{online} de {total} utilizadores online",
+      "online_explanation": "(ativos nos últimos {minutes} minutos)",
+      "refresh": "Atualizar",
+      "sign_out": "Terminar sessão",
+      "sign_out_confirm_title": "Terminar sessão do utilizador",
+      "sign_out_confirm": "Terminar a sessão de {name} em todos os dispositivos? Os envios em curso param e será preciso iniciar sessão novamente.",
+      "signed_out_success": "A sessão de {name} foi terminada.",
+      "sign_out_failed": "Não foi possível terminar a sessão do utilizador.",
+      "cannot_sign_out_yourself": "Use a opção normal de terminar sessão para a sua própria sessão."
     }
   },
   "setup": {
@@ -1062,7 +1087,16 @@
     "password_required": "É necessária uma palavra-passe para proteger a partilha",
     "time_remaining_suffix": "s",
     "time_remaining_text": "restantes",
-    "upload_mode_swapped": "Modo de carregamento alterado para {value}"
+    "upload_mode_swapped": "Modo de carregamento alterado para {value}",
+    "password_rules_title": "Regras da palavra-passe",
+    "password_rules_not_met": "A palavra-passe ainda não cumpre todas as regras.",
+    "password_rule": {
+      "min_length": "Pelo menos {value} caracteres",
+      "uppercase": "Uma letra maiúscula",
+      "lowercase": "Uma letra minúscula",
+      "number": "Um número",
+      "symbol": "Um carácter especial"
+    }
   },
   "uploading": {
     "files": "{value, plural, one {Transferindo # ficheiro} other {Transferindo # ficheiros} }"

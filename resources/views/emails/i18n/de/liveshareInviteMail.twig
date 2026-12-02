@@ -1,0 +1,15 @@
+{% extends 'emails/layout' %}
+
+{% block header %}Sie wurden zu einer Liveshare eingeladen
+{% endblock %}
+
+{% block content %}
+<h2>Hallo,</h2>
+
+<p>{{ inviterName }} hat Sie zur Liveshare <strong>{{ liveshareName }}</strong> als <strong>{% if role == 'manager' %}Verwalter/in{% elseif role == 'collaborator' %}Mitarbeiter/in{% elseif role == 'viewer' %}Betrachter/in{% else %}{{ role }}{% endif %}</strong> eingeladen.</p>
+
+<p>Klicken Sie auf die Schaltfläche unten, um die Einladung anzunehmen.</p>
+{% endblock %}
+
+{% block action_url %}{{ inviteUrl }}{% endblock %}
+{% block action_text %}Einladung annehmen{% endblock %}
