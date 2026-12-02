@@ -908,7 +908,17 @@
       "smtp_username": "Nom d'utilisateur SMTP",
       "smtp_username_description": "Le nom d'utilisateur requis pour s'authentifier auprès de votre serveur SMTP. Il s'agit généralement de l'adresse mail ou du nom de compte associé à votre service de messagerie.",
       "upload_modes": "Modes de téléchargement",
-      "your_auth_providers": "Vos fournisseurs d'authentification"
+      "your_auth_providers": "Vos fournisseurs d'authentification",
+      "detect_browser_language": "Détecter la langue du navigateur",
+      "detect_browser_language_description": "Affiche Erugo dans la langue du navigateur du visiteur lorsqu'elle est disponible. Une langue choisie dans le sélecteur reste prioritaire ; sinon, la langue par défaut est utilisée.",
+      "share_password_rules": "Règles des mots de passe de partage",
+      "share_password_rules_description": "Chaque partage nécessite un mot de passe. Ces règles s'appliquent aux nouveaux partages, y compris les envois via les demandes de fichiers et l'application. Les partages existants gardent leur mot de passe.",
+      "share_password_min_length": "Longueur minimale",
+      "share_password_min_length_invalid": "La longueur minimale doit être comprise entre 4 et 128.",
+      "share_password_require_uppercase": "Exiger une majuscule",
+      "share_password_require_lowercase": "Exiger une minuscule",
+      "share_password_require_number": "Exiger un chiffre",
+      "share_password_require_symbol": "Exiger un caractère spécial"
     },
     "system_auth_provider_info_link": "À propos",
     "table": {
@@ -993,7 +1003,22 @@
       "user_deleted_successfully": "L'utilisateur a été supprimé avec succès",
       "user_updated_successfully": "Mise à jour de l'utilisateur réussie",
       "view_shares": "Voir les partages",
-      "you": "Vous"
+      "you": "Vous",
+      "status": "Statut",
+      "online": "En ligne",
+      "offline": "Hors ligne",
+      "last_active": "Dernière activité",
+      "last_login": "Dernière connexion",
+      "never": "jamais",
+      "online_count": "{online} utilisateurs sur {total} en ligne",
+      "online_explanation": "(actifs au cours des {minutes} dernières minutes)",
+      "refresh": "Actualiser",
+      "sign_out": "Déconnecter",
+      "sign_out_confirm_title": "Déconnecter l'utilisateur",
+      "sign_out_confirm": "Déconnecter {name} sur tous ses appareils ? Les envois en cours s'arrêtent et une nouvelle connexion sera nécessaire.",
+      "signed_out_success": "{name} a été déconnecté(e).",
+      "sign_out_failed": "Impossible de déconnecter l'utilisateur.",
+      "cannot_sign_out_yourself": "Utilisez la déconnexion habituelle pour fermer votre propre session."
     }
   },
   "setup": {
@@ -1096,7 +1121,16 @@
     "password_required": "Un mot de passe est nécessaire pour protéger le partage",
     "time_remaining_suffix": "s",
     "time_remaining_text": "restante(s)",
-    "upload_mode_swapped": "Le mode de téléchargement est passé à {value}\n"
+    "upload_mode_swapped": "Le mode de téléchargement est passé à {value}\n",
+    "password_rules_title": "Règles du mot de passe",
+    "password_rules_not_met": "Le mot de passe ne respecte pas encore toutes les règles.",
+    "password_rule": {
+      "min_length": "Au moins {value} caractères",
+      "uppercase": "Une majuscule",
+      "lowercase": "Une minuscule",
+      "number": "Un chiffre",
+      "symbol": "Un caractère spécial"
+    }
   },
   "uploading": {
     "files": "{value, plural, one {Téléchargement du fichier #.} other {Téléchargement des fichiers #.} }"

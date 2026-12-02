@@ -628,6 +628,21 @@ export const forceResetPassword = async (id) => {
   return data
 }
 
+// Sign a user out on every device (admin)
+export const signOutUser = async (id) => {
+  const response = await fetchWithAuth(`${apiUrl}/api/users/${id}/sign-out`, {
+    method: 'POST',
+    headers: {
+      ...addJsonHeader()
+    }
+  })
+  const data = await response.json()
+  if (!response.ok) {
+    return Promise.reject(data)
+  }
+  return data
+}
+
 // Settings Methods
 export const getSettingsByGroup = async (group) => {
   const response = await fetchWithAuth(`${apiUrl}/api/settings/group/${group}`, {

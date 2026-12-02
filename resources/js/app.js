@@ -8,6 +8,7 @@ import App from './App.vue'
 import Toast, { POSITION } from 'vue-toastification'
 import 'vue-toastification/dist/index.css'
 import { domData } from './domData'
+import { detectInitialLanguage, installLocaleHeader } from './lib/locale'
 
 //import languages
 import en from './i18n/en.json'
@@ -109,7 +110,9 @@ const observer = new MutationObserver((mutations) => {
 observer.observe(document.body, { childList: true, subtree: true })
 
 const tolgee = Tolgee().use(DevTools()).use(FormatIcu()).init({
-  language: localStorage.getItem('language') || domData().default_language || 'en',
+  // A language the visitor picked, else the browser's (if the admin allows
+  // it), else the admin's default language
+  language: detectInitialLanguage(domData()),
 
   // for development
   apiUrl:  import.meta.env.VITE_APP_TOLGEE_API_URL,
@@ -126,6 +129,10 @@ const tolgee = Tolgee().use(DevTools()).use(FormatIcu()).init({
   }
 })
 
+
+// Tell the server which language is in use, so emails people trigger go out
+// in that language (app/Support/MailLocale.php)
+installLocaleHeader(() => tolgee.getLanguage(), domData().api_url)
 
 createApp(App)
   .use(Toast, {

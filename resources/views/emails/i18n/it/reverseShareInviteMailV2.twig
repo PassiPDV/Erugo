@@ -1,0 +1,24 @@
+{% extends 'emails/layout' %}
+
+{% block header %}Hai una nuova richiesta di file
+{% endblock %}
+
+{% block content %}
+<h2>Ciao {{ recipient_name }},</h2>
+
+<p>{{ sender_name }} ti chiede di inviare dei file.</p>
+{% if isExistingUser %}
+<p>Fai clic sul pulsante qui sotto per accedere e caricare i file per {{ sender_name }}.</p>
+{% else %}
+<p>Fai clic sul pulsante qui sotto per accettare la richiesta e caricare i file per {{ sender_name }}.</p>
+{% endif %}
+
+{% if invite.message %}
+  <hr>
+  <p>Messaggio: {{ invite.message }}</p>
+  <hr>
+{% endif %}
+{% endblock %}
+
+{% block action_url %}{% if isExistingUser %}{{ settings.application_url }}/?invite_id={{ invite.id }}{% else %}{{ settings.application_url }}/?invite_token={{ token }}{% endif %}{% endblock %}
+{% block action_text %}{% if isExistingUser %}Accedi e carica{% else %}Accetta richiesta{% endif %}{% endblock %}

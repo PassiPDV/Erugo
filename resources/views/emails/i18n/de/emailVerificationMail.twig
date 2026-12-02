@@ -1,0 +1,25 @@
+{% extends 'emails/layout' %}
+
+{% block header %}Bestätigen Sie Ihre E-Mail-Adresse
+{% endblock %}
+
+{% block content %}
+<h2>Hallo {{ user.name }},</h2>
+
+<p>Vielen Dank für Ihre Registrierung bei {{ settings.application_name }}.</p>
+<p>Bitte geben Sie den folgenden Bestätigungscode ein, um Ihr Konto zu aktivieren:</p>
+
+<div style="text-align: center; margin: 30px 0;">
+	<div style="display: inline-block; background-color: #f3f4f6; padding: 20px 40px; border-radius: 8px; font-size: 32px; font-weight: bold; letter-spacing: 8px; font-family: monospace;">
+		{{ code }}
+	</div>
+</div>
+
+<p style="text-align: center; color: #6b7280; font-size: 14px;">
+	Dieser Code ist 15 Minuten gültig.
+</p>
+
+<p>
+	<small>Sie haben kein Konto erstellt? Dann können Sie diese E-Mail einfach ignorieren.</small>
+</p>
+{% endblock %}

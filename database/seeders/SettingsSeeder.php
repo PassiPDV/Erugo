@@ -318,6 +318,15 @@ class SettingsSeeder extends Seeder
                 'created_at' => now(),
                 'updated_at' => now()
             ],
+            // show Erugo in the browser language when available
+            [
+                'key' => 'detect_browser_language',
+                'value' => 'true',
+                'previous_value' => null,
+                'group' => 'system',
+                'created_at' => now(),
+                'updated_at' => now()
+            ],
             //allow reverse shares
             [
                 'key' => 'allow_reverse_shares',
@@ -340,6 +349,47 @@ class SettingsSeeder extends Seeder
             [
                 'key' => 'share_url_pattern',
                 'value' => '******',
+                'previous_value' => null,
+                'group' => 'system.shares',
+                'created_at' => now(),
+                'updated_at' => now()
+            ],
+            // rules every share password has to meet
+            [
+                'key' => 'share_password_min_length',
+                'value' => '10',
+                'previous_value' => null,
+                'group' => 'system.shares',
+                'created_at' => now(),
+                'updated_at' => now()
+            ],
+            [
+                'key' => 'share_password_require_uppercase',
+                'value' => 'true',
+                'previous_value' => null,
+                'group' => 'system.shares',
+                'created_at' => now(),
+                'updated_at' => now()
+            ],
+            [
+                'key' => 'share_password_require_lowercase',
+                'value' => 'true',
+                'previous_value' => null,
+                'group' => 'system.shares',
+                'created_at' => now(),
+                'updated_at' => now()
+            ],
+            [
+                'key' => 'share_password_require_number',
+                'value' => 'true',
+                'previous_value' => null,
+                'group' => 'system.shares',
+                'created_at' => now(),
+                'updated_at' => now()
+            ],
+            [
+                'key' => 'share_password_require_symbol',
+                'value' => 'false',
                 'previous_value' => null,
                 'group' => 'system.shares',
                 'created_at' => now(),

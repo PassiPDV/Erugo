@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Api\App;
 
 use App\Http\Controllers\Controller;
+use App\Support\SharePasswordPolicy;
 use App\Models\AuthProvider;
 use App\Models\Theme;
 use App\Services\SettingsService;
@@ -77,6 +78,8 @@ class AppConfigController extends Controller
                     'max_share_size_formatted' => $this->formatBytes($settings->getMaxUploadSize()),
                     'max_expiry_days' => $settings->get('max_expiry_time'),
                     'default_expiry_days' => $settings->get('default_expiry_time'),
+                    // Every share needs a password that follows these rules
+                    'share_password_rules' => SharePasswordPolicy::current()->toArray(),
                     // Live share settings stay hidden while ERUGO_LIVESHARES is off,
                     // as they are in the web settings API.
                     'liveshare_max_size_bytes' => $livesharesAvailable ? $this->getLiveshareMaxSizeBytes($settings) : null,

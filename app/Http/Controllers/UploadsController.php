@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use App\Support\SharePasswordPolicy;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Facades\Auth;
 
@@ -85,7 +86,7 @@ class UploadsController extends Controller
       'uploadIds.*' => ['required', 'string'],
       'expiry_date' => ['required', 'date'],
       // Every share must be password protected
-      'password' => ['required', 'string'],
+      'password' => ['required', 'string', SharePasswordPolicy::current()->rule()],
       'password_confirm' => ['required', 'string', 'same:password']
     ]);
 

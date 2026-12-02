@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Api\App;
 
 use App\Http\Controllers\Controller;
+use App\Support\SharePasswordPolicy;
 use App\Models\Share;
 use App\Models\File;
 use App\Models\UploadSession;
@@ -98,7 +99,7 @@ class AppUploadsController extends Controller
             'description' => ['nullable', 'max:500'],
             'expiry_days' => ['nullable', 'integer', 'min:1'],
             // Every share must be password protected
-            'password' => ['required', 'string'],
+            'password' => ['required', 'string', SharePasswordPolicy::current()->rule()],
             'download_limit' => ['nullable', 'integer', 'min:1'],
             'recipients' => ['nullable', 'array'],
             'recipients.*.name' => ['required_with:recipients', 'string'],

@@ -1,0 +1,13 @@
+{% extends 'emails/layout' %}
+
+{% block header %}Je share verloopt binnenkort
+{% endblock %}
+
+{% block content %}
+<h2>Hallo {{ share.user.first_name }},</h2>
+<p>Je share ({{ share.name }} / {{ share.long_id }}) verloopt {{ share_expires_in }}.</p>
+<p>Je kunt de vervaldatum verlengen onder "Mijn shares".</p>
+{% endblock %}
+
+{% block action_url %}{{ settings.application_url }}{% endblock %}
+{% block action_text %}{{ settings.application_name }} openen{% endblock %}

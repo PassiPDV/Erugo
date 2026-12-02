@@ -908,7 +908,17 @@
       "smtp_username": "Nome utente SMTP",
       "smtp_username_description": "Il nome utente richiesto per l'autenticazione con il server SMTP. In genere si tratta dell'indirizzo email o del nome dell'account associato al servizio di posta elettronica.",
       "upload_modes": "Modalità di caricamento",
-      "your_auth_providers": "I tuoi fornitori di autenticazione"
+      "your_auth_providers": "I tuoi fornitori di autenticazione",
+      "detect_browser_language": "Rileva la lingua del browser",
+      "detect_browser_language_description": "Mostra Erugo nella lingua del browser del visitatore, se disponibile. Una lingua scelta nel selettore ha sempre la precedenza; altrimenti si usa la lingua predefinita.",
+      "share_password_rules": "Regole per le password di condivisione",
+      "share_password_rules_description": "Ogni condivisione richiede una password. Queste regole valgono per le nuove condivisioni, compresi i caricamenti tramite richieste di file e l'app. Le condivisioni esistenti mantengono la loro password.",
+      "share_password_min_length": "Lunghezza minima",
+      "share_password_min_length_invalid": "La lunghezza minima deve essere compresa tra 4 e 128.",
+      "share_password_require_uppercase": "Richiedi una lettera maiuscola",
+      "share_password_require_lowercase": "Richiedi una lettera minuscola",
+      "share_password_require_number": "Richiedi un numero",
+      "share_password_require_symbol": "Richiedi un carattere speciale"
     },
     "system_auth_provider_info_link": "Informazioni su {name}",
     "table": {
@@ -993,7 +1003,22 @@
       "user_deleted_successfully": "L'utente è stato eliminato con successo",
       "user_updated_successfully": "Utente aggiornato con successo",
       "view_shares": "Visualizza le condivisioni",
-      "you": "Tu"
+      "you": "Tu",
+      "status": "Stato",
+      "online": "Online",
+      "offline": "Offline",
+      "last_active": "Ultima attività",
+      "last_login": "Ultimo accesso",
+      "never": "mai",
+      "online_count": "{online} utenti su {total} online",
+      "online_explanation": "(attivi negli ultimi {minutes} minuti)",
+      "refresh": "Aggiorna",
+      "sign_out": "Disconnetti",
+      "sign_out_confirm_title": "Disconnetti utente",
+      "sign_out_confirm": "Disconnettere {name} da tutti i dispositivi? I caricamenti in corso si interrompono e servirà un nuovo accesso.",
+      "signed_out_success": "{name} è stato disconnesso.",
+      "sign_out_failed": "Impossibile disconnettere l'utente.",
+      "cannot_sign_out_yourself": "Per chiudere la tua sessione usa il normale pulsante di uscita."
     }
   },
   "setup": {
@@ -1096,7 +1121,16 @@
     "password_required": "La password è necessaria per proteggere la condivisione",
     "time_remaining_suffix": "s",
     "time_remaining_text": "rimanente",
-    "upload_mode_swapped": "Modalità di caricamento cambiata in {value}"
+    "upload_mode_swapped": "Modalità di caricamento cambiata in {value}",
+    "password_rules_title": "Regole della password",
+    "password_rules_not_met": "La password non rispetta ancora tutte le regole.",
+    "password_rule": {
+      "min_length": "Almeno {value} caratteri",
+      "uppercase": "Una lettera maiuscola",
+      "lowercase": "Una lettera minuscola",
+      "number": "Un numero",
+      "symbol": "Un carattere speciale"
+    }
   },
   "uploading": {
     "files": "{value, plural, one {Caricamento del file} other {Caricamento di # file} }"

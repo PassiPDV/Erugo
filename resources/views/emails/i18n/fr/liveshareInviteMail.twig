@@ -1,0 +1,15 @@
+{% extends 'emails/layout' %}
+
+{% block header %}Vous avez été invité(e) à un partage en direct
+{% endblock %}
+
+{% block content %}
+<h2>Bonjour,</h2>
+
+<p>{{ inviterName }} vous invite à rejoindre le partage en direct <strong>{{ liveshareName }}</strong> en tant que <strong>{% if role == 'manager' %}gestionnaire{% elseif role == 'collaborator' %}collaborateur{% elseif role == 'viewer' %}lecteur{% else %}{{ role }}{% endif %}</strong>.</p>
+
+<p>Cliquez sur le bouton ci-dessous pour accepter l'invitation.</p>
+{% endblock %}
+
+{% block action_url %}{{ inviteUrl }}{% endblock %}
+{% block action_text %}Accepter l'invitation{% endblock %}

@@ -1,0 +1,14 @@
+{% extends 'emails/layout' %}
+
+{% block header %}Für Sie stehen Dateien zum Download bereit
+{% endblock %}
+
+{% block content %}
+<h2>Hallo {{ recipient_name }},</h2>
+
+<p>{{ sender_name }} hat {{ share.file_count }} {{ share.file_count == 1 ? 'Datei' : 'Dateien' }} mit Ihnen geteilt.</p>
+<p>Klicken Sie auf die Schaltfläche unten, um die Dateien abzurufen.</p>
+{% endblock %}
+
+{% block action_url %}{{ settings.application_url }}/shares/{{ share.long_id }}{% endblock %}
+{% block action_text %}Dateien herunterladen{% endblock %}

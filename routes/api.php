@@ -83,6 +83,9 @@ Route::group([], function ($router) {
 
         //force reset a user's password
         Route::post('/{id}/force-reset-password', [UsersController::class, 'forceResetPassword'])->name('users.forceResetPassword');
+
+        //sign a user out on every device
+        Route::post('/{id}/sign-out', [UsersController::class, 'signOut'])->name('users.signOut');
     });
 
 

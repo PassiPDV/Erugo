@@ -1,0 +1,14 @@
+{% extends 'emails/layout' %}
+
+{% block header %}Conta criada! Defina a sua palavra-passe
+{% endblock %}
+
+{% block content %}
+<h2>Olá {{ user.name }},</h2>
+
+<p>Criámos uma conta para si em {{ settings.application_name }}.</p>
+<p>Defina a sua palavra-passe para começar.</p>
+{% endblock %}
+
+{% block action_url %}{{ settings.application_url }}/reset-password/{{ token }}{% endblock %}
+{% block action_text %}Definir palavra-passe{% endblock %}

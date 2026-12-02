@@ -1,0 +1,13 @@
+{% extends 'emails/layout' %}
+
+{% block header %}Votre partage expire bientôt
+{% endblock %}
+
+{% block content %}
+<h2>Bonjour {{ share.user.first_name }},</h2>
+<p>Votre partage ({{ share.name }} / {{ share.long_id }}) expirera {{ share_expires_in }}.</p>
+<p>Vous pouvez prolonger la date d'expiration dans « Mes partages ».</p>
+{% endblock %}
+
+{% block action_url %}{{ settings.application_url }}{% endblock %}
+{% block action_text %}Ouvrir {{ settings.application_name }}{% endblock %}

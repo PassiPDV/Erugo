@@ -1,16 +1,17 @@
 <script setup>
-import { ref, onMounted, defineEmits } from 'vue'
-import { getUsers, createUser, deleteUser, updateUser, forceResetPassword } from '../../api'
-import { UserPen, Trash, UserPlus, CircleX, UserRoundCheck, FolderOpen, KeyRound } from 'lucide-vue-next'
+import { ref, computed, onMounted, onUnmounted, defineEmits } from 'vue'
+import { getUsers, createUser, deleteUser, updateUser, forceResetPassword, signOutUser } from '../../api'
+import { UserPen, Trash, UserPlus, CircleX, UserRoundCheck, FolderOpen, KeyRound, LogOut, RefreshCw } from 'lucide-vue-next'
 import { store } from '../../store'
 import { useToast } from 'vue-toastification'
 import { niceDate } from '../../utils'
 import { useConfirmDialog } from '../../composables/useConfirmDialog'
 import { useSetting } from '../../composables/useSetting'
 
-import { useTranslate } from '@tolgee/vue'
+import { useTranslate, useTolgee } from '@tolgee/vue'
 
 const { t } = useTranslate()
+const tolgee = useTolgee(['language'])
 
 const emit = defineEmits(['viewUserShares'])
 
@@ -25,15 +26,79 @@ const { value: selfRegistrationEnabled } = useSetting('self_registration_enabled
 const newUser = ref({})
 const editUser = ref({})
 
+// Who is online changes all the time: refresh the list every minute
+const onlineMinutes = ref(5)
+let refreshTimer = null
+
 onMounted(async () => {
   loadUsers()
   newUser.value = getEmptyUser()
+  refreshTimer = setInterval(loadUsers, 60 * 1000)
+})
+
+onUnmounted(() => {
+  if (refreshTimer) clearInterval(refreshTimer)
 })
 
 const loadUsers = () => {
   getUsers().then((data) => {
     users.value = data.users
+    if (data.online_minutes) onlineMinutes.value = data.online_minutes
   })
+}
+
+const onlineCount = computed(() => users.value.filter((user) => user.is_online).length)
+
+// "5 minutes ago", "yesterday" ... in the language Erugo is shown in
+const relativeTime = (value) => {
+  if (!value) return t.value('settings.users.never')
+  const date = new Date(value)
+  if (Number.isNaN(date.getTime())) return t.value('settings.users.never')
+
+  const seconds = Math.round((date.getTime() - Date.now()) / 1000)
+  const units = [
+    ['year', 60 * 60 * 24 * 365],
+    ['month', 60 * 60 * 24 * 30],
+    ['week', 60 * 60 * 24 * 7],
+    ['day', 60 * 60 * 24],
+    ['hour', 60 * 60],
+    ['minute', 60]
+  ]
+  try {
+    const format = new Intl.RelativeTimeFormat(tolgee.value.getLanguage() || 'en', { numeric: 'auto' })
+    for (const [unit, size] of units) {
+      if (Math.abs(seconds) >= size) return format.format(Math.round(seconds / size), unit)
+    }
+    return format.format(0, 'minute')
+  } catch (e) {
+    return niceDate(value)
+  }
+}
+
+const handleSignOutUser = async (user) => {
+  if (user.id === store.userId) {
+    toast.error(t.value('settings.users.cannot_sign_out_yourself'))
+    return
+  }
+
+  const confirmed = await confirmDialog.show({
+    title: t.value('settings.users.sign_out_confirm_title'),
+    message: t.value('settings.users.sign_out_confirm', { name: user.name || user.email }),
+    okText: t.value('settings.users.sign_out'),
+    cancelText: t.value('settings.close')
+  })
+
+  if (!confirmed) return
+
+  signOutUser(user.id).then(
+    () => {
+      loadUsers()
+      toast.success(t.value('settings.users.signed_out_success', { name: user.name || user.email }))
+    },
+    () => {
+      toast.error(t.value('settings.users.sign_out_failed'))
+    }
+  )
 }
 
 const handleDeleteUserClick = async (id) => {
@@ -180,6 +245,15 @@ const confirmForceResetPassword = () => {
 
 <template>
   <div>
+    <div class="online-summary">
+      <span class="online-dot" :class="{ online: onlineCount > 0 }"></span>
+      <strong>{{ $t('settings.users.online_count', { online: onlineCount, total: users.length }) }}</strong>
+      <span class="online-explanation">{{ $t('settings.users.online_explanation', { minutes: onlineMinutes }) }}</span>
+      <button class="secondary" @click="loadUsers">
+        <RefreshCw />
+        {{ $t('settings.users.refresh') }}
+      </button>
+    </div>
     <table>
       <thead>
         <tr>
@@ -187,6 +261,8 @@ const confirmForceResetPassword = () => {
           <th>{{ $t('settings.users.email') }}</th>
           <th>{{ $t('settings.users.name') }}</th>
           <th>{{ $t('settings.users.account') }}</th>
+          <th>{{ $t('settings.users.status') }}</th>
+          <th>{{ $t('settings.users.last_login') }}</th>
           <th>{{ $t('settings.users.created') }}</th>
           <th>{{ $t('settings.users.actions') }}</th>
         </tr>
@@ -219,6 +295,22 @@ const confirmForceResetPassword = () => {
               {{ $t('settings.users.user') }}
             </template>
           </td>
+          <td style="white-space: nowrap">
+            <span class="status" :class="{ online: user.is_online }">
+              <span class="online-dot" :class="{ online: user.is_online }"></span>
+              {{ user.is_online ? $t('settings.users.online') : $t('settings.users.offline') }}
+            </span>
+            <div class="activity-detail" :title="user.last_activity_at ? niceDate(user.last_activity_at) : ''">
+              {{ $t('settings.users.last_active') }}: {{ relativeTime(user.last_activity_at) }}
+            </div>
+          </td>
+          <td style="white-space: nowrap">
+            <template v-if="user.last_login_at">
+              <span :title="niceDate(user.last_login_at)">{{ relativeTime(user.last_login_at) }}</span>
+              <div class="activity-detail" v-if="user.last_login_ip">{{ user.last_login_ip }}</div>
+            </template>
+            <template v-else>{{ $t('settings.users.never') }}</template>
+          </td>
           <td>{{ niceDate(user.created_at) }}</td>
           <td width="1" style="white-space: nowrap">
             <button :disabled="user.id === store.userId" @click="handleEditUserClick(user)">
@@ -232,6 +324,10 @@ const confirmForceResetPassword = () => {
             <button class="secondary" :disabled="user.id === store.userId" @click="handleForceResetPassword(user)">
               <KeyRound />
               {{ $t('settings.users.force_reset_password') }}
+            </button>
+            <button class="secondary" :disabled="user.id === store.userId" @click="handleSignOutUser(user)">
+              <LogOut />
+              {{ $t('settings.users.sign_out') }}
             </button>
             <button class="secondary" :disabled="user.id === store.userId" @click="handleDeleteUserClick(user.id)">
               <Trash />
@@ -386,6 +482,55 @@ const confirmForceResetPassword = () => {
 </template>
 
 <style lang="scss" scoped>
+.online-summary {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+
+  .online-explanation {
+    opacity: 0.7;
+    font-size: 0.9em;
+  }
+
+  button {
+    margin-left: auto;
+  }
+}
+
+.online-dot {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.35;
+  flex-shrink: 0;
+
+  &.online {
+    background: #22a35a;
+    opacity: 1;
+    box-shadow: 0 0 0 3px rgba(34, 163, 90, 0.2);
+  }
+}
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+
+  &.online {
+    font-weight: 600;
+  }
+}
+
+.activity-detail {
+  font-size: 0.85em;
+  opacity: 0.7;
+  margin-top: 2px;
+}
+
 .tags {
   display: flex;
   gap: 5px;

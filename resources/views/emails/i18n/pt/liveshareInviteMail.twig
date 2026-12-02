@@ -1,0 +1,15 @@
+{% extends 'emails/layout' %}
+
+{% block header %}Foi convidado para uma partilha em direto
+{% endblock %}
+
+{% block content %}
+<h2>Olá,</h2>
+
+<p>{{ inviterName }} convidou-o para a partilha em direto <strong>{{ liveshareName }}</strong> como <strong>{% if role == 'manager' %}gestor{% elseif role == 'collaborator' %}colaborador{% elseif role == 'viewer' %}leitor{% else %}{{ role }}{% endif %}</strong>.</p>
+
+<p>Clique no botão abaixo para aceitar o convite.</p>
+{% endblock %}
+
+{% block action_url %}{{ inviteUrl }}{% endblock %}
+{% block action_text %}Aceitar convite{% endblock %}

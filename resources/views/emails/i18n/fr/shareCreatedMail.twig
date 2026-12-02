@@ -1,0 +1,14 @@
+{% extends 'emails/layout' %}
+
+{% block header %}Des fichiers vous attendent
+{% endblock %}
+
+{% block content %}
+<h2>Bonjour {{ recipient_name }},</h2>
+
+<p>{{ sender_name }} a partagé {{ share.file_count }} {{ share.file_count == 1 ? 'fichier' : 'fichiers' }} avec vous.</p>
+<p>Cliquez sur le bouton ci-dessous pour accéder à vos fichiers.</p>
+{% endblock %}
+
+{% block action_url %}{{ settings.application_url }}/shares/{{ share.long_id }}{% endblock %}
+{% block action_text %}Télécharger les fichiers{% endblock %}

@@ -2,6 +2,7 @@
 
 namespace App\Mail;
 
+use App\Support\MailText;
 use Illuminate\Bus\Queueable;
 use Illuminate\Mail\Mailable;
 use Illuminate\Mail\Mailables\Content;
@@ -36,14 +37,14 @@ class liveshareInviteMail extends Mailable
     public function envelope(): Envelope
     {
         return new Envelope(
-            subject: Setting::where('key', 'email_subject_liveshareInviteMail.twig')->first()->value ?? 'You have been invited to a liveshare',
+            subject: MailText::subject('liveshareInviteMail.twig'),
         );
     }
 
     public function content(): Content
     {
         return new Content(
-            view: 'emails.liveshareInviteMail',
+            view: MailText::view('liveshareInviteMail'),
         );
     }
 

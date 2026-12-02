@@ -27,6 +27,7 @@ import { useTranslate } from '@tolgee/vue'
 import { useToast } from 'vue-toastification'
 import { store } from '../store'
 import DirectoryItem from './directory-item.vue'
+import { getSharePasswordPolicy, checkSharePassword } from '../lib/sharePasswordPolicy'
 const { t } = useTranslate()
 const toast = useToast()
 const fileInput = ref(null)
@@ -694,11 +695,22 @@ const passwordFormClickOutside = (e) => {
   }
 }
 
+// The rules the admin set for share passwords (the server checks them too)
+const sharePasswordPolicy = getSharePasswordPolicy()
+const passwordRuleChecks = computed(() => checkSharePassword(shareFormPassword.value, sharePasswordPolicy))
+const passwordRuleLabel = (code) => {
+  if (code === 'min_length') {
+    return t.value('uploader.password_rule.min_length', { value: sharePasswordPolicy.minLength })
+  }
+  return t.value('uploader.password_rule.' + code)
+}
+
 const passwordProtected = computed(() => {
   return (
     sharePassword.value.length > 0 &&
     sharePasswordConfirm.value.length > 0 &&
-    sharePassword.value === sharePasswordConfirm.value
+    sharePassword.value === sharePasswordConfirm.value &&
+    checkSharePassword(sharePassword.value, sharePasswordPolicy).every((check) => check.ok)
   )
 })
 
@@ -708,6 +720,11 @@ const setPassword = () => {
 
   if (shareFormPassword.value.length === 0) {
     passwordFormErrors.value.password = t.value('uploader.password_required')
+    return
+  }
+
+  if (!passwordRuleChecks.value.every((check) => check.ok)) {
+    passwordFormErrors.value.password = t.value('uploader.password_rules_not_met')
     return
   }
 
@@ -1076,6 +1093,17 @@ const filesByDirectory = computed(() => {
         </div>
       </div>
 
+      <div class="password-rules" :aria-label="$t('uploader.password_rules_title')">
+        <div class="password-rules-title">{{ $t('uploader.password_rules_title') }}</div>
+        <ul>
+          <li v-for="check in passwordRuleChecks" :key="check.code" :class="{ ok: check.ok }">
+            <Check v-if="check.ok" />
+            <X v-else />
+            {{ passwordRuleLabel(check.code) }}
+          </li>
+        </ul>
+      </div>
+
       <div class="input-container">
         <label for="edit_share_password_confirm">{{ $t('settings.share.password_confirm') }}</label>
         <input
@@ -1243,6 +1271,44 @@ const filesByDirectory = computed(() => {
 
     .user-form {
       transform: translate(-50%, 0%);
+    }
+  }
+}
+
+// Share password rules, ticked off as the password is typed
+.password-rules {
+  width: 100%;
+  font-size: 0.9em;
+
+  .password-rules-title {
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+    gap: 2px 12px;
+  }
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    opacity: 0.65;
+
+    svg {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+    }
+
+    &.ok {
+      opacity: 1;
+      color: #22a35a;
     }
   }
 }
