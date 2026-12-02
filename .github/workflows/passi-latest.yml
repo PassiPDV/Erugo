@@ -8,7 +8,7 @@ name: Erugo latest + Passi
 #   2. Replays the commits of the passi-patches branch on top of it.
 #   3. Runs Erugo's tests and builds the frontend.
 #   4. Only if all of that passes: updates the latest-passi branch and
-#      pushes the image ghcr.io/passipdv/erugo:latest-passi.
+#      pushes the image ghcr.io/passipdv/erugo:latest.
 #
 # If the changes no longer apply cleanly (Erugo changed the same code) or a
 # test fails, nothing is published: the server keeps running the last good
@@ -175,8 +175,10 @@ jobs:
           push: true
           build-args: |
             VERSION=${{ steps.build.outputs.version }}-passi
+          # :latest is always the newest good build; the version tag stays,
+          # so an older build can be pinned or rolled back to
           tags: |
-            ${{ env.IMAGE }}:latest-passi
+            ${{ env.IMAGE }}:latest
             ${{ env.IMAGE }}:${{ steps.build.outputs.version }}-passi
           labels: |
             org.opencontainers.image.source=https://github.com/${{ github.repository }}
