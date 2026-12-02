@@ -1,0 +1,185 @@
+name: Erugo latest + Passi
+
+# Puts Passi's changes (mandatory share passwords, share password rules,
+# browser language, translated emails, active users) on top of the newest
+# Erugo release, every day:
+#
+#   1. Finds the newest Erugo release (vX.Y.Z, no pre-releases).
+#   2. Replays the commits of the passi-patches branch on top of it.
+#   3. Runs Erugo's tests and builds the frontend.
+#   4. Only if all of that passes: updates the latest-passi branch and
+#      pushes the image ghcr.io/passipdv/erugo:latest-passi.
+#
+# If the changes no longer apply cleanly (Erugo changed the same code) or a
+# test fails, nothing is published: the server keeps running the last good
+# version and GitHub sends a "run failed" email. The patches then need
+# updating on the passi-patches branch.
+#
+# Run it by hand under Actions > "Erugo latest + Passi" > Run workflow.
+
+on:
+  schedule:
+    - cron: '17 4 * * *' # daily at 04:17 UTC
+  workflow_dispatch:
+    inputs:
+      force:
+        description: 'Rebuild even if nothing changed'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  packages: write
+
+concurrency:
+  group: passi-latest
+  cancel-in-progress: false
+
+env:
+  UPSTREAM: https://github.com/ErugoOSS/erugo.git
+  PATCH_BRANCH: passi-patches
+  TARGET_BRANCH: latest-passi
+  # GHCR names must be lower case
+  IMAGE: ghcr.io/passipdv/erugo
+
+jobs:
+  update:
+    name: Update latest-passi
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Put the patches on the newest Erugo release
+        id: build
+        env:
+          FORCE: ${{ github.event.inputs.force || 'false' }}
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git remote add upstream "$UPSTREAM"
+          git fetch --no-tags upstream '+refs/tags/v*:refs/tags/v*'
+          git fetch origin "$PATCH_BRANCH"
+          git fetch origin "$TARGET_BRANCH" || true
+
+          TAG=$(git tag -l 'v*' | grep -E '^v[0-9]+\.[0-9]+\.[0-9]+$' | sort -V | tail -n 1)
+          if [ -z "$TAG" ]; then
+            echo "::error::No Erugo release found"
+            exit 1
+          fi
+          VERSION="${TAG#v}"
+
+          # Passi's commits: everything on the patch branch that is in no
+          # Erugo release
+          COMMITS=$(git rev-list --reverse --no-merges "origin/$PATCH_BRANCH" --not $(git tag -l 'v*'))
+          if [ -z "$COMMITS" ]; then
+            echo "::error::No commits found on $PATCH_BRANCH"
+            exit 1
+          fi
+
+          git checkout -q -B "$TARGET_BRANCH" "$TAG"
+          for COMMIT in $COMMITS; do
+            if ! git cherry-pick -x "$COMMIT"; then
+              echo "::error::Erugo $TAG changed code that this commit also changes, so it can't be applied automatically: $(git log -1 --format='%h %s' "$COMMIT"). Nothing was published; update the $PATCH_BRANCH branch."
+              git status --short
+              git cherry-pick --abort
+              exit 1
+            fi
+          done
+
+          NEW_TREE=$(git rev-parse 'HEAD^{tree}')
+          OLD_TREE=$(git rev-parse "origin/$TARGET_BRANCH^{tree}" 2>/dev/null || echo none)
+          if [ "$NEW_TREE" = "$OLD_TREE" ] && [ "$FORCE" != "true" ]; then
+            CHANGED=false
+            echo "Nothing new: latest-passi is already Erugo $TAG with the current patches"
+          else
+            CHANGED=true
+            echo "Building Erugo $TAG with $(echo "$COMMITS" | wc -l) patch commit(s)"
+          fi
+
+          {
+            echo "tag=$TAG"
+            echo "version=$VERSION"
+            echo "changed=$CHANGED"
+          } >> "$GITHUB_OUTPUT"
+
+      # The same PHP version and extensions as Erugo's own tests
+      - name: Set up PHP
+        if: steps.build.outputs.changed == 'true'
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: >-
+            bcmath, curl, dom, fileinfo, gd, imagick, imap, intl, json, ldap,
+            mbstring, memcached, mongodb, openssl, pdo_mysql, pdo_pgsql,
+            pdo_sqlite, phar, redis, soap, tokenizer, xml, zip
+          coverage: none
+          tools: composer:v2
+
+      - name: Run Erugo's tests
+        if: steps.build.outputs.changed == 'true'
+        run: |
+          cp .env.example .env
+          composer install --no-interaction --no-progress --prefer-dist
+          php artisan test
+
+      - name: Set up Node
+        if: steps.build.outputs.changed == 'true'
+        uses: actions/setup-node@v7
+        with:
+          node-version: '20'
+          cache: npm
+
+      - name: Build and check the frontend
+        if: steps.build.outputs.changed == 'true'
+        run: |
+          npm ci
+          npx vite build
+          node tests/frontend/static-checks.mjs
+
+      - name: Publish the latest-passi branch
+        if: steps.build.outputs.changed == 'true'
+        run: |
+          # Leave the build output and .env behind; only the commits are pushed
+          git push --force origin "$TARGET_BRANCH"
+
+      - name: Clean the work tree for the image build
+        if: steps.build.outputs.changed == 'true'
+        # The image builds everything itself; vendor, node_modules and the
+        # test .env must not end up in it
+        run: git clean -ffdx
+
+      - name: Set up Docker Buildx
+        if: steps.build.outputs.changed == 'true'
+        uses: docker/setup-buildx-action@v4
+
+      - name: Log in to GitHub Container Registry
+        if: steps.build.outputs.changed == 'true'
+        uses: docker/login-action@v4
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Build and push the image
+        if: steps.build.outputs.changed == 'true'
+        uses: docker/build-push-action@v7
+        with:
+          context: .
+          file: docker/alpine/Dockerfile
+          platforms: linux/amd64
+          push: true
+          build-args: |
+            VERSION=${{ steps.build.outputs.version }}-passi
+          tags: |
+            ${{ env.IMAGE }}:latest-passi
+            ${{ env.IMAGE }}:${{ steps.build.outputs.version }}-passi
+          labels: |
+            org.opencontainers.image.source=https://github.com/${{ github.repository }}
+            org.opencontainers.image.description=Erugo ${{ steps.build.outputs.tag }} with Passi's changes
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
