@@ -16,7 +16,10 @@ import {
   Clock9,
   Lock,
   LockOpen,
-  RotateCcw
+  RotateCcw,
+  Eye,
+  EyeOff,
+  WandSparkles
 } from 'lucide-vue-next'
 import { niceFileSize, niceFileType, simpleUUID } from '../utils'
 import { getHealth, getMyProfile, uploadFilesInChunks, logout } from '../api'
@@ -27,7 +30,8 @@ import { useTranslate } from '@tolgee/vue'
 import { useToast } from 'vue-toastification'
 import { store } from '../store'
 import DirectoryItem from './directory-item.vue'
-import { getSharePasswordPolicy, checkSharePassword } from '../lib/sharePasswordPolicy'
+import { getSharePasswordPolicy, checkSharePassword, generateSharePassword } from '../lib/sharePasswordPolicy'
+import { lastSharePassword, copyText } from '../lib/lastSharePassword'
 const { t } = useTranslate()
 const toast = useToast()
 const fileInput = ref(null)
@@ -473,6 +477,9 @@ const doTusUpload = async (uploadId) => {
         }
         // Clear the interrupted upload state on successful completion
         clearUploadState()
+        // Show the password once more after the upload (share panel or the
+        // guest thank-you page): it is stored hashed and can't be shown later
+        lastSharePassword.value = sharePassword.value
         if (store.isGuest()) {
           thankGuestForUpload()
         } else {
@@ -703,6 +710,44 @@ const passwordRuleLabel = (code) => {
     return t.value('uploader.password_rule.min_length', { value: sharePasswordPolicy.minLength })
   }
   return t.value('uploader.password_rule.' + code)
+}
+
+// Show/hide, generate and copy share passwords
+const showPasswordText = ref(false)
+const passwordCopied = ref(false)
+
+const generatePassword = () => {
+  const password = generateSharePassword(sharePasswordPolicy)
+  shareFormPassword.value = password
+  shareFormPasswordConfirm.value = password
+  passwordFormErrors.value.password = null
+  passwordFormErrors.value.passwordConfirm = null
+  showPasswordText.value = true
+  passwordCopied.value = false
+}
+
+const copyFormPassword = async () => {
+  if (!shareFormPassword.value) return
+  if (await copyText(shareFormPassword.value)) {
+    passwordCopied.value = true
+    toast.success(t.value('uploader.password_copied'))
+    setTimeout(() => (passwordCopied.value = false), 1500)
+  }
+}
+
+// The share panel shows the password of the share just created
+const showPanelPassword = ref(false)
+const panelPasswordCopied = ref(false)
+const copyPanelPassword = async () => {
+  if (await copyText(lastSharePassword.value)) {
+    panelPasswordCopied.value = true
+    setTimeout(() => (panelPasswordCopied.value = false), 1000)
+  }
+}
+const closeSharePanel = () => {
+  sharePanelVisible.value = false
+  showPanelPassword.value = false
+  lastSharePassword.value = ''
 }
 
 const passwordProtected = computed(() => {
@@ -1054,17 +1099,39 @@ const filesByDirectory = computed(() => {
   />
   <div class="sharePanel" :class="{ visible: sharePanelVisible }">
     <div class="sharePanel-content">
-      <div class="sharePanel-close" @click="sharePanelVisible = false">
+      <div class="sharePanel-close" @click="closeSharePanel">
         <X />
       </div>
       <div class="sharePanel-title">{{ $t('Share URL') }}</div>
       <div class="sharePanel-url">
         {{ shareUrl }}
-        <button class="sharePanel-copy-button icon-only" @click="copyShareUrl">
+        <button class="sharePanel-copy-button icon-only" @click="copyShareUrl" :title="$t('uploader.copy_link')" :aria-label="$t('uploader.copy_link')">
           <Check v-if="showCopySuccess" />
           <Copy v-else />
         </button>
       </div>
+      <template v-if="lastSharePassword">
+        <div class="sharePanel-title sharePanel-password-title">{{ $t('uploader.share_password_title') }}</div>
+        <div class="sharePanel-url sharePanel-password">
+          <span class="password-value">{{ showPanelPassword ? lastSharePassword : '••••••••••••' }}</span>
+          <span class="sharePanel-password-buttons">
+            <button
+              class="sharePanel-copy-button icon-only"
+              @click="showPanelPassword = !showPanelPassword"
+              :title="showPanelPassword ? $t('uploader.hide_password') : $t('uploader.show_password')"
+              :aria-label="showPanelPassword ? $t('uploader.hide_password') : $t('uploader.show_password')"
+            >
+              <EyeOff v-if="showPanelPassword" />
+              <Eye v-else />
+            </button>
+            <button class="sharePanel-copy-button icon-only" @click="copyPanelPassword" :title="$t('uploader.copy_password')" :aria-label="$t('uploader.copy_password')">
+              <Check v-if="panelPasswordCopied" />
+              <Copy v-else />
+            </button>
+          </span>
+        </div>
+        <p class="sharePanel-hint">{{ $t('uploader.share_password_hint') }}</p>
+      </template>
     </div>
   </div>
 
@@ -1076,10 +1143,16 @@ const filesByDirectory = computed(() => {
       </h2>
       <p>{{ $t('settings.share.password_protect_description') }}</p>
       <p v-if="!passwordProtected" class="error-message">{{ $t('uploader.password_mandatory') }}</p>
-      <div class="input-container">
+      <button type="button" class="secondary generate-password-button" @click="generatePassword">
+        <WandSparkles />
+        {{ $t('uploader.generate_password') }}
+      </button>
+      <div class="input-container password-input-container">
         <label for="edit_share_password">{{ $t('settings.share.password') }}</label>
+        <div class="password-field">
         <input
-          type="password"
+          :type="showPasswordText ? 'text' : 'password'"
+          autocomplete="new-password"
           v-model="shareFormPassword"
           id="edit_share_password"
           :placeholder="$t('settings.share.password')"
@@ -1088,6 +1161,30 @@ const filesByDirectory = computed(() => {
           @keyup.enter="setPassword"
           ref="passwordInput"
         />
+        <span class="password-field-buttons">
+          <button
+            type="button"
+            class="icon-only"
+            @click="showPasswordText = !showPasswordText"
+            :title="showPasswordText ? $t('uploader.hide_password') : $t('uploader.show_password')"
+            :aria-label="showPasswordText ? $t('uploader.hide_password') : $t('uploader.show_password')"
+          >
+            <EyeOff v-if="showPasswordText" />
+            <Eye v-else />
+          </button>
+          <button
+            type="button"
+            class="icon-only"
+            @click="copyFormPassword"
+            :disabled="!shareFormPassword"
+            :title="$t('uploader.copy_password')"
+            :aria-label="$t('uploader.copy_password')"
+          >
+            <Check v-if="passwordCopied" />
+            <Copy v-else />
+          </button>
+        </span>
+        </div>
         <div class="error-message" v-if="passwordFormErrors.password">
           {{ passwordFormErrors.password }}
         </div>
@@ -1107,7 +1204,8 @@ const filesByDirectory = computed(() => {
       <div class="input-container">
         <label for="edit_share_password_confirm">{{ $t('settings.share.password_confirm') }}</label>
         <input
-          type="password"
+          :type="showPasswordText ? 'text' : 'password'"
+          autocomplete="new-password"
           v-model="shareFormPasswordConfirm"
           id="edit_share_password_confirm"
           :placeholder="$t('settings.share.password_confirm')"
@@ -1273,6 +1371,80 @@ const filesByDirectory = computed(() => {
       transform: translate(-50%, 0%);
     }
   }
+}
+
+// Generate, show and copy share passwords
+.generate-password-button {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.password-field {
+  position: relative;
+  width: 100%;
+
+  input {
+    width: 100%;
+    box-sizing: border-box;
+    padding-right: 88px;
+  }
+
+  .password-field-buttons {
+    position: absolute;
+    right: 6px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    gap: 2px;
+
+    button {
+      width: 36px !important;
+      height: 36px;
+      padding: 0;
+      display: inline-flex !important;
+      align-items: center;
+      justify-content: center;
+      background: transparent;
+      color: inherit;
+      box-shadow: none;
+
+      svg {
+        width: 18px;
+        height: 18px;
+        margin: 0 !important;
+      }
+
+      &:disabled {
+        opacity: 0.35;
+      }
+    }
+  }
+}
+
+.sharePanel-password-title {
+  margin-top: 16px;
+}
+
+.sharePanel-password {
+  .password-value {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.95rem;
+    letter-spacing: 0.04em;
+    overflow-wrap: anywhere;
+  }
+
+  .sharePanel-password-buttons {
+    display: flex;
+  }
+}
+
+.sharePanel-hint {
+  margin: 10px 0 0;
+  font-size: 0.85rem;
+  opacity: 0.8;
+  color: var(--panel-text-color);
 }
 
 // Share password rules, ticked off as the password is typed

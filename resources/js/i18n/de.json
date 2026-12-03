@@ -399,7 +399,9 @@
   "full_name": "Vollständiger Name",
   "guest": {
     "upload_success": "Upload erfolgreich!",
-    "upload_success_message": "Die Person, die diese Dateien angefordert hat, erhält eine E-Mail mit einem Download-Link."
+    "upload_success_message": "Die Person, die diese Dateien angefordert hat, erhält eine E-Mail mit einem Download-Link.",
+    "password_title": "Passwort für diese Dateien",
+    "password_hint": "Geben Sie dieses Passwort der Person, die Sie um die Dateien gebeten hat. Sie braucht es zum Herunterladen. Nach dem Verlassen dieser Seite kann es nicht mehr angezeigt werden."
   },
   "invite": {
     "labels": {
@@ -1096,7 +1098,9 @@
       "invalid_password": "Freigabepasswort ist ungültig",
       "password_required": "Sie müssen das Passwort eingeben, um diese Freigabe herunterzuladen.",
       "password_required_short": "Passwort eingeben",
-      "unlock": "Entsperren"
+      "unlock": "Entsperren",
+      "too_many_attempts": "Zu viele falsche Passwörter. Bitte warten Sie {minutes, plural, one {# Minute} other {# Minuten}} und versuchen Sie es dann erneut.",
+      "too_many_attempts_short": "Zu viele falsche Passwörter. Bitte warten Sie einen Moment und versuchen Sie es erneut."
     },
     "download_limit_reached": "Download-Limit erreicht",
     "download_limit_reached.message": "Die Freigabe, die Sie herunterladen möchten, hat ihr Download-Limit erreicht. Bitten Sie den Ersteller der Freigabe, das Download-Limit zu erhöhen.",
@@ -1166,7 +1170,15 @@
       "lowercase": "Ein Kleinbuchstabe",
       "number": "Eine Zahl",
       "symbol": "Ein Sonderzeichen"
-    }
+    },
+    "generate_password": "Sicheres Passwort erzeugen",
+    "show_password": "Passwort anzeigen",
+    "hide_password": "Passwort verbergen",
+    "copy_password": "Passwort kopieren",
+    "copy_link": "Link kopieren",
+    "password_copied": "Passwort kopiert",
+    "share_password_title": "Passwort",
+    "share_password_hint": "Senden Sie das Passwort getrennt vom Link, zum Beispiel per Telefon oder SMS. Nach dem Schließen dieses Fensters kann es nicht mehr angezeigt werden."
   },
   "uploading": {
     "files": "{value, plural, one {Hochladen der Datei #} other {Hochladen von # Dateien}}"

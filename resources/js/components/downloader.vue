@@ -97,6 +97,10 @@ onMounted(() => {
         toast.error(t.value('share.download.password_required'))
       } else if (errorMessage == 'invalid_password') {
         toast.error(t.value('share.download.invalid_password'))
+      } else if (errorMessage == 'too_many_attempts') {
+        const minutes = Math.max(1, Math.ceil((parseInt(urlParams.get('retry_after'), 10) || 60) / 60))
+        error.value = t.value('share.download.too_many_attempts', { minutes })
+        toast.error(error.value)
       }
     }
   }, 100)
@@ -160,6 +164,8 @@ const unlockShare = async () => {
   } catch (e) {
     if (e.message == 'Invalid password') {
       error.value = t.value('share.download.invalid_password')
+    } else if (e.message == 'Too many password attempts') {
+      error.value = t.value('share.download.too_many_attempts_short')
     } else if (e.message == 'Download limit reached') {
       share.value = null
       downloadLimitReached.value = true

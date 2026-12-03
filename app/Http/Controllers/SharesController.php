@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use App\Support\SharePasswordGuard;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Str;
 use App\Models\Share;
@@ -92,7 +93,12 @@ class SharesController extends Controller
         ]);
       }
 
-      if (!Hash::check($password, $share->password)) {
+      $guard = new SharePasswordGuard();
+      $result = $guard->check($share, $password);
+      if ($result === SharePasswordGuard::LOCKED) {
+        return $this->tooManyPasswordAttempts($guard);
+      }
+      if ($result !== SharePasswordGuard::OK) {
         return response()->json([
           'status' => 'error',
           'message' => 'Invalid password'
@@ -206,6 +212,15 @@ class SharesController extends Controller
     return true;
   }
 
+  private function tooManyPasswordAttempts(SharePasswordGuard $guard)
+  {
+    return response()->json([
+      'status' => 'error',
+      'message' => 'Too many password attempts',
+      'data' => ['retry_after' => $guard->retryAfter]
+    ], 429)->header('Retry-After', (string) $guard->retryAfter);
+  }
+
   public function download($shareId)
   {
 
@@ -223,7 +238,12 @@ class SharesController extends Controller
       if (!$password) {
         return redirect()->to('/shares/' . $shareId . '?error=password_required');
       }
-      if (!Hash::check($password, $share->password)) {
+      $guard = new SharePasswordGuard();
+      $result = $guard->check($share, (string) $password);
+      if ($result === SharePasswordGuard::LOCKED) {
+        return redirect()->to('/shares/' . $shareId . '?error=too_many_attempts&retry_after=' . $guard->retryAfter);
+      }
+      if ($result !== SharePasswordGuard::OK) {
         return redirect()->to('/shares/' . $shareId . '?error=invalid_password');
       }
     }
@@ -319,7 +339,13 @@ class SharesController extends Controller
       if (!$password) {
         return response()->json(['error' => 'Password required'], 401);
       }
-      if (!Hash::check($password, $share->password)) {
+      $guard = new SharePasswordGuard();
+      $result = $guard->check($share, (string) $password);
+      if ($result === SharePasswordGuard::LOCKED) {
+        return response()->json(['error' => 'Too many password attempts', 'retry_after' => $guard->retryAfter], 429)
+          ->header('Retry-After', (string) $guard->retryAfter);
+      }
+      if ($result !== SharePasswordGuard::OK) {
         return response()->json(['error' => 'Invalid password'], 401);
       }
     }

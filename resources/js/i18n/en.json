@@ -399,7 +399,9 @@
   "full_name": "Full Name",
   "guest": {
     "upload_success": "Upload Successful!",
-    "upload_success_message": "The person who requested these files will receive an email with a download link."
+    "upload_success_message": "The person who requested these files will receive an email with a download link.",
+    "password_title": "Password for these files",
+    "password_hint": "Give this password to the person who asked you for the files: they need it to download them. It can’t be shown again once you leave this page."
   },
   "invite": {
     "labels": {
@@ -1172,7 +1174,9 @@
       "invalid_password": "Share password is invalid",
       "password_required": "You must enter the password to download this share.",
       "password_required_short": "Enter password",
-      "unlock": "Unlock"
+      "unlock": "Unlock",
+      "too_many_attempts": "Too many wrong passwords. Please wait {minutes, plural, one {# minute} other {# minutes}} and try again.",
+      "too_many_attempts_short": "Too many wrong passwords. Please wait a moment and try again."
     },
     "download_limit_reached": "Download Limit Reached",
     "download_limit_reached.message": "The share you are trying to download has reached its download limit. Please ask the share creator to increase the download limit.",
@@ -1248,7 +1252,15 @@
       "lowercase": "A lowercase letter",
       "number": "A number",
       "symbol": "A special character"
-    }
+    },
+    "generate_password": "Generate secure password",
+    "show_password": "Show password",
+    "hide_password": "Hide password",
+    "copy_password": "Copy password",
+    "copy_link": "Copy link",
+    "password_copied": "Password copied",
+    "share_password_title": "Password",
+    "share_password_hint": "Send the password separately from the link, for example by phone or text message. It can’t be shown again once you close this window."
   },
   "uploading": {
     "files": "{value, plural, one {Uploading # file} other {Uploading # files}}"

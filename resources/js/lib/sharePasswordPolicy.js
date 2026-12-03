@@ -40,3 +40,44 @@ export const checkSharePassword = (password, policy) => {
 
   return checks
 }
+
+// ── Generator ──────────────────────────────────────────────────────────────
+// Characters that are easy to tell apart when read out or typed by hand
+// (no I/l/1, O/0).
+const UPPER = 'ABCDEFGHJKLMNPQRSTUVWXYZ'
+const LOWER = 'abcdefghijkmnopqrstuvwxyz'
+const DIGITS = '23456789'
+const SYMBOLS = '!#$%&*+-=?@_'
+export const GENERATED_MIN_LENGTH = 16
+
+// A uniformly random index below max, from the browser's secure generator
+const randomIndex = (max) => {
+  const limit = Math.floor(0x100000000 / max) * max
+  const buffer = new Uint32Array(1)
+  do {
+    crypto.getRandomValues(buffer)
+  } while (buffer[0] >= limit)
+  return buffer[0] % max
+}
+
+const pick = (chars) => chars[randomIndex(chars.length)]
+
+// A password that meets the policy: at least GENERATED_MIN_LENGTH characters
+// (or the policy's minimum, if higher), upper and lower case letters and
+// numbers always, symbols when the policy asks for them.
+export const generateSharePassword = (policy) => {
+  const length = Math.max(GENERATED_MIN_LENGTH, policy?.minLength || 0)
+  const groups = [UPPER, LOWER, DIGITS]
+  if (policy?.requireSymbol) groups.push(SYMBOLS)
+
+  const chars = groups.map(pick)
+  const all = groups.join('')
+  while (chars.length < length) chars.push(pick(all))
+
+  // Shuffle so the guaranteed characters aren't always at the start
+  for (let i = chars.length - 1; i > 0; i--) {
+    const j = randomIndex(i + 1)
+    ;[chars[i], chars[j]] = [chars[j], chars[i]]
+  }
+  return chars.join('')
+}

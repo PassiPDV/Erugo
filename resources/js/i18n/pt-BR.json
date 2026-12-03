@@ -101,6 +101,10 @@
     "never": "Nunca",
     "files": {
       "and_more": "e mais {count}"
+    },
+    "download": {
+      "too_many_attempts": "Muitas senhas erradas. Aguarde {minutes, plural, one {# minuto} other {# minutos}} e tente novamente.",
+      "too_many_attempts_short": "Muitas senhas erradas. Aguarde um momento e tente novamente."
     }
   },
   "uploader": {
@@ -112,6 +116,18 @@
       "lowercase": "Uma letra minúscula",
       "number": "Um número",
       "symbol": "Um caractere especial"
-    }
+    },
+    "generate_password": "Gerar senha segura",
+    "show_password": "Mostrar senha",
+    "hide_password": "Ocultar senha",
+    "copy_password": "Copiar senha",
+    "copy_link": "Copiar link",
+    "password_copied": "Senha copiada",
+    "share_password_title": "Senha",
+    "share_password_hint": "Envie a senha separadamente do link, por exemplo por telefone ou SMS. Depois de fechar esta janela, ela não poderá ser mostrada novamente."
+  },
+  "guest": {
+    "password_title": "Senha destes arquivos",
+    "password_hint": "Passe esta senha para a pessoa que pediu os arquivos: ela precisa dela para baixá-los. Depois de sair desta página, ela não poderá ser mostrada novamente."
   }
 }
