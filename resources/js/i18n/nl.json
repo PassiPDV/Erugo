@@ -955,7 +955,8 @@
       "share_password_require_uppercase": "Hoofdletter verplicht",
       "share_password_require_lowercase": "Kleine letter verplicht",
       "share_password_require_number": "Cijfer verplicht",
-      "share_password_require_symbol": "Speciaal teken verplicht"
+      "share_password_require_symbol": "Speciaal teken verplicht",
+      "trusted_proxies_save_hint": "{peer} wordt vertrouwd zodra je de instellingen opslaat."
     },
     "system_auth_provider_info_link": "Over {name}",
     "table": {

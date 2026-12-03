@@ -1026,7 +1026,8 @@
       "share_password_require_uppercase": "Require an uppercase letter",
       "share_password_require_lowercase": "Require a lowercase letter",
       "share_password_require_number": "Require a number",
-      "share_password_require_symbol": "Require a special character"
+      "share_password_require_symbol": "Require a special character",
+      "trusted_proxies_save_hint": "{peer} will be trusted once you save the settings."
     },
     "system_auth_provider_info_link": "About {name}",
     "table": {

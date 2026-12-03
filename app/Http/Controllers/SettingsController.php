@@ -79,6 +79,14 @@ class SettingsController extends Controller
         // Clear settings cache after successful save
         app(SettingsService::class)->clearCache();
 
+        // The "untrusted proxy" warning is remembered for a day and would
+        // otherwise stay after the admin trusts the proxy. Drop it when the
+        // list changes: if the proxy still isn't covered, its next request
+        // records the warning again.
+        if (collect($savedSettings)->contains(fn ($setting) => $setting->key === 'trusted_proxies')) {
+            Cache::forget(TrustProxies::MISCONFIGURATION_CACHE_KEY);
+        }
+
         return response()->json([
             'status' => 'success',
             'message' => 'Settings saved successfully',

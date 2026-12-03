@@ -955,7 +955,8 @@
       "share_password_require_uppercase": "Großbuchstabe erforderlich",
       "share_password_require_lowercase": "Kleinbuchstabe erforderlich",
       "share_password_require_number": "Zahl erforderlich",
-      "share_password_require_symbol": "Sonderzeichen erforderlich"
+      "share_password_require_symbol": "Sonderzeichen erforderlich",
+      "trusted_proxies_save_hint": "{peer} wird vertraut, sobald Sie die Einstellungen speichern."
     },
     "system_auth_provider_info_link": "Über {name}",
     "table": {
