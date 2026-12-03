@@ -169,6 +169,10 @@ Route::group([], function ($router) {
 
         //delete several shares at once
         Route::post('/bulk-delete', [SharesController::class, 'bulkDelete'])->name('shares.bulkDelete');
+
+        //lockouts after too many wrong share passwords
+        Route::get('/password-lockouts', [SharesController::class, 'passwordLockouts'])->name('shares.passwordLockouts');
+        Route::delete('/password-lockouts/{id}', [SharesController::class, 'liftPasswordLockout'])->name('shares.liftPasswordLockout');
     });
 
     //manage themes [auth, admin]

@@ -17,6 +17,8 @@ Schedule::job(sendExpiryWarningEmails::class)->daily();
 Schedule::job(sendDeletionWarningEmails::class)->daily();
 Schedule::job(maintainDb::class)->daily();
 Schedule::job(pruneLogs::class)->daily();
+// Share password lockouts are only kept while they run
+Schedule::call(fn () => \App\Models\SharePasswordLockout::pruneExpired())->hourly()->name('prune-share-password-lockouts');
 Schedule::job(backUpDatabase::class)->daily();
 //hourly jobs
 Schedule::job(sendExpiredWarningEmails::class)->hourly();

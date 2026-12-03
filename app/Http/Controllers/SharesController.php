@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use App\Models\SharePasswordLockout;
 use App\Support\SharePasswordGuard;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Str;
@@ -902,6 +903,54 @@ class SharesController extends Controller
       'message' => 'Share deleted immediately',
       'data' => ['share' => $share]
     ]);
+  }
+
+  /**
+   * Running lockouts after too many wrong share passwords (admin). No IP
+   * addresses: a lockout is for "a visitor" or "every visitor" of a share.
+   */
+  public function passwordLockouts()
+  {
+    SharePasswordLockout::pruneExpired();
+
+    $lockouts = SharePasswordLockout::with('share.user')
+      ->orderByDesc('locked_until')
+      ->get()
+      ->map(fn (SharePasswordLockout $lockout) => [
+        'id' => $lockout->id,
+        'scope' => $lockout->scope,
+        'failed_attempts' => $lockout->failed_attempts,
+        'locked_since' => $lockout->created_at?->toIso8601String(),
+        'locked_until' => $lockout->locked_until->toIso8601String(),
+        'share' => $lockout->share ? [
+          'id' => $lockout->share->id,
+          'name' => $lockout->share->name,
+          'long_id' => $lockout->share->long_id,
+          'user_name' => $lockout->share->user?->name,
+          'user_email' => $lockout->share->user?->email,
+        ] : null,
+      ]);
+
+    return response()->json([
+      'status' => 'success',
+      'data' => [
+        'lockouts' => $lockouts,
+        'rules' => SharePasswordGuard::rules(),
+      ],
+    ]);
+  }
+
+  // lift a lockout [admin]
+  public function liftPasswordLockout($id)
+  {
+    $lockout = SharePasswordLockout::find($id);
+    if (!$lockout) {
+      return response()->json(['status' => 'error', 'message' => 'Lockout not found'], 404);
+    }
+
+    SharePasswordGuard::lift($lockout);
+
+    return response()->json(['status' => 'success', 'message' => 'Lockout lifted']);
   }
 
   /**

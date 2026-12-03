@@ -62,6 +62,11 @@ final class SettingAccess
         'share_password_require_lowercase' => SettingVisibility::Public,
         'share_password_require_number' => SettingVisibility::Public,
         'share_password_require_symbol' => SettingVisibility::Public,
+        // Lockout after too many wrong share passwords (SharePasswordGuard)
+        'share_password_max_attempts' => SettingVisibility::Admin,
+        'share_password_lockout_minutes' => SettingVisibility::Admin,
+        'share_password_max_attempts_total' => SettingVisibility::Admin,
+        'share_password_total_window_minutes' => SettingVisibility::Admin,
 
         // system.smtp. Only the password is Secret: the rest has to show in the
         // admin form so people can see how mail is set up.

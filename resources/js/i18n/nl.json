@@ -494,7 +494,16 @@
       "bulk_requested": "{count, plural, one {# deling} other {# delingen}} gemarkeerd voor verwijdering",
       "bulk_deleted": "{count, plural, one {# deling} other {# delingen}} verwijderd ({size})",
       "bulk_failed": "{count, plural, one {# deling kon} other {# delingen konden}} niet worden verwijderd",
-      "bulk_error": "De delingen konden niet worden verwijderd"
+      "bulk_error": "De delingen konden niet worden verwijderd",
+      "lockouts_title": "Geblokkeerde wachtwoordinvoer",
+      "lockouts_hint": "Te veel foute wachtwoorden. Er worden geen IP-adressen opgeslagen.",
+      "lockout_scope_visitor": "Eén bezoeker",
+      "lockout_scope_share": "Alle bezoekers",
+      "lockout_attempts": "{count, plural, one {# foute poging} other {# foute pogingen}}",
+      "lockout_until": "geblokkeerd tot {time}",
+      "lockout_lift": "Blokkade opheffen",
+      "lockout_lifted": "Blokkade opgeheven",
+      "lockout_lift_failed": "De blokkade kon niet worden opgeheven"
     },
     "authProvidersSavedSuccessfully": "Auth providers succesvol opgeslagen",
     "branding": {
@@ -956,7 +965,14 @@
       "share_password_require_lowercase": "Kleine letter verplicht",
       "share_password_require_number": "Cijfer verplicht",
       "share_password_require_symbol": "Speciaal teken verplicht",
-      "trusted_proxies_save_hint": "{peer} wordt vertrouwd zodra je de instellingen opslaat."
+      "trusted_proxies_save_hint": "{peer} wordt vertrouwd zodra je de instellingen opslaat.",
+      "share_password_lockout": "Bescherming tegen het raden van wachtwoorden",
+      "share_password_max_attempts": "Toegestane foute pogingen per bezoeker",
+      "share_password_lockout_minutes": "Blokkeerduur voor de bezoeker (minuten)",
+      "share_password_max_attempts_total": "Toegestane foute pogingen per deling, alle bezoekers samen (0 = uit)",
+      "share_password_total_window_minutes": "Periode en blokkeerduur voor de deling (minuten)",
+      "share_password_lockout_invalid": "Controleer de waarden voor de bescherming tegen het raden van wachtwoorden.",
+      "share_password_lockout_description": "Een bezoeker die binnen de blokkeerduur zo vaak een fout wachtwoord invoert, kan het bij die deling pas opnieuw proberen als de blokkade voorbij is, zelfs met het juiste wachtwoord. Als alle bezoekers van een deling samen binnen de periode te vaak een fout wachtwoord invoeren, wordt de deling voor die tijd voor iedereen geblokkeerd. Dat remt raden vanaf veel adressen tegelijk. Lopende blokkades staan onder Alle delingen en kunnen daar worden opgeheven. Er worden geen IP-adressen opgeslagen."
     },
     "system_auth_provider_info_link": "Over {name}",
     "table": {
@@ -1101,7 +1117,8 @@
       "password_required_short": "Wachtwoord invoeren",
       "unlock": "Ontgrendelen",
       "too_many_attempts": "Te veel onjuiste wachtwoorden. Wacht {minutes, plural, one {# minuut} other {# minuten}} en probeer het opnieuw.",
-      "too_many_attempts_short": "Te veel onjuiste wachtwoorden. Wacht even en probeer het opnieuw."
+      "too_many_attempts_short": "Te veel onjuiste wachtwoorden. Wacht even en probeer het opnieuw.",
+      "too_many_attempts_wait": "Te veel foute wachtwoorden. Je kunt het over {time} opnieuw proberen."
     },
     "download_limit_reached": "Download limiet bereikt",
     "download_limit_reached.message": "De share die je probeert te downloaden heeft zijn downloadlimiet bereikt. Vraag de maker van de share om de downloadlimiet te verhogen.",

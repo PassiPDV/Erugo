@@ -73,6 +73,10 @@ const settings = ref({
   share_password_require_lowercase: true,
   share_password_require_number: true,
   share_password_require_symbol: false,
+  share_password_max_attempts: 10,
+  share_password_lockout_minutes: 1,
+  share_password_max_attempts_total: 100,
+  share_password_total_window_minutes: 10,
   detect_browser_language: true,
   emails_share_downloaded_enabled: '',
   smtp_host: '',
@@ -489,6 +493,16 @@ const shareSettingsLookOk = () => {
     toast.error(t.value('settings.system.share_password_min_length_invalid'))
     return false
   }
+  const inRange = (value, min, max) => Number.isInteger(Number(value)) && Number(value) >= min && Number(value) <= max
+  if (
+    !inRange(settings.value.share_password_max_attempts, 1, 1000) ||
+    !inRange(settings.value.share_password_lockout_minutes, 1, 1440) ||
+    !inRange(settings.value.share_password_max_attempts_total, 0, 100000) ||
+    !inRange(settings.value.share_password_total_window_minutes, 1, 1440)
+  ) {
+    toast.error(t.value('settings.system.share_password_lockout_invalid'))
+    return false
+  }
   return true
 }
 
@@ -858,6 +872,32 @@ const handleDeleteAuthProvider = async (id) => {
                     <label for="share_password_require_symbol">{{ $t('settings.system.share_password_require_symbol') }}</label>
                   </div>
                 </div>
+                <h6 id="share_password_lockout" class="mt-3 mb-3">{{ $t('settings.system.share_password_lockout') }}</h6>
+                <div class="setting-group-body-item lockout-settings">
+                  <div>
+                    <label for="share_password_max_attempts">{{ $t('settings.system.share_password_max_attempts') }}</label>
+                    <input type="number" id="share_password_max_attempts" v-model.number="settings.share_password_max_attempts" min="1" max="1000" />
+                  </div>
+                  <div>
+                    <label for="share_password_lockout_minutes">{{ $t('settings.system.share_password_lockout_minutes') }}</label>
+                    <input type="number" id="share_password_lockout_minutes" v-model.number="settings.share_password_lockout_minutes" min="1" max="1440" />
+                  </div>
+                  <div>
+                    <label for="share_password_max_attempts_total">{{ $t('settings.system.share_password_max_attempts_total') }}</label>
+                    <input type="number" id="share_password_max_attempts_total" v-model.number="settings.share_password_max_attempts_total" min="0" max="100000" />
+                  </div>
+                  <div>
+                    <label for="share_password_total_window_minutes">{{ $t('settings.system.share_password_total_window_minutes') }}</label>
+                    <input
+                      type="number"
+                      id="share_password_total_window_minutes"
+                      v-model.number="settings.share_password_total_window_minutes"
+                      min="1"
+                      max="1440"
+                      :disabled="Number(settings.share_password_max_attempts_total) === 0"
+                    />
+                  </div>
+                </div>
                 <h6 id="reverse_shares" class="mt-3 mb-3">{{ $t('settings.system.reverse_shares') }}</h6>
                 <div class="setting-group-body-item">
                   <div class="checkbox-container">
@@ -919,6 +959,8 @@ const handleDeleteAuthProvider = async (id) => {
               <p>{{ $t('settings.system.allow_file_replacement_description') }}</p>
               <h6>{{ $t('settings.system.share_password_rules') }}</h6>
               <p>{{ $t('settings.system.share_password_rules_description') }}</p>
+              <h6>{{ $t('settings.system.share_password_lockout') }}</h6>
+              <p>{{ $t('settings.system.share_password_lockout_description') }}</p>
               <h6>{{ $t('settings.system.allow_reverse_shares') }}</h6>
               <p>{{ $t('settings.system.allow_reverse_shares_description') }}</p>
               <h6>{{ $t('settings.system.share_url_mode') }}</h6>
@@ -1513,6 +1555,20 @@ const handleDeleteAuthProvider = async (id) => {
 </template>
 
 <style scoped lang="scss">
+.lockout-settings {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 8px 16px;
+
+  label {
+    display: block;
+  }
+
+  input {
+    width: 100%;
+  }
+}
+
 .proxy-pending {
   margin: 8px 0 0;
   font-size: 0.85rem;
