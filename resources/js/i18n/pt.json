@@ -378,7 +378,9 @@
   "full_name": "Nome Completo",
   "guest": {
     "upload_success": "Carregamento bem sucedido!",
-    "upload_success_message": "A pessoa que solicitou estes ficheiros receberá um e-mail com uma ligação para descarregar os mesmos."
+    "upload_success_message": "A pessoa que solicitou estes ficheiros receberá um e-mail com uma ligação para descarregar os mesmos.",
+    "password_title": "Palavra-passe destes ficheiros",
+    "password_hint": "Dê esta palavra-passe à pessoa que lhe pediu os ficheiros: ela precisa dela para os descarregar. Depois de sair desta página, não poderá ser mostrada novamente."
   },
   "invite": {
     "labels": {
@@ -1062,7 +1064,9 @@
       "invalid_password": "A palavra-passe de partilha é inválida",
       "password_required": "É necessário introduzir a palavra-passe para descarregar esta partilha.",
       "password_required_short": "Introduzir a palavra-passe",
-      "unlock": "Desbloquear"
+      "unlock": "Desbloquear",
+      "too_many_attempts": "Demasiadas palavras-passe erradas. Aguarde {minutes, plural, one {# minuto} other {# minutos}} e tente novamente.",
+      "too_many_attempts_short": "Demasiadas palavras-passe erradas. Aguarde um momento e tente novamente."
     },
     "download_limit_reached": "Limite de Descarregamentos Atingido",
     "download_limit_reached.message": "A partilha que está a tentar descarregar atingiu o limite de descarregamentos. Por favor peça ao criador da partilha que aumente o limite.",
@@ -1132,7 +1136,15 @@
       "lowercase": "Uma letra minúscula",
       "number": "Um número",
       "symbol": "Um carácter especial"
-    }
+    },
+    "generate_password": "Gerar palavra-passe segura",
+    "show_password": "Mostrar palavra-passe",
+    "hide_password": "Ocultar palavra-passe",
+    "copy_password": "Copiar palavra-passe",
+    "copy_link": "Copiar ligação",
+    "password_copied": "Palavra-passe copiada",
+    "share_password_title": "Palavra-passe",
+    "share_password_hint": "Envie a palavra-passe separadamente da ligação, por exemplo por telefone ou SMS. Depois de fechar esta janela, não poderá ser mostrada novamente."
   },
   "uploading": {
     "files": "{value, plural, one {Transferindo # ficheiro} other {Transferindo # ficheiros} }"

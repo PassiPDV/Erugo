@@ -399,7 +399,9 @@
   "full_name": "Nome completo",
   "guest": {
     "upload_success": "Caricamento riuscito!",
-    "upload_success_message": "La persona che ha richiesto questi file riceverà un'email con un link per il download."
+    "upload_success_message": "La persona che ha richiesto questi file riceverà un'email con un link per il download.",
+    "password_title": "Password per questi file",
+    "password_hint": "Comunica questa password alla persona che ti ha chiesto i file: le serve per scaricarli. Dopo aver lasciato questa pagina non potrà più essere mostrata."
   },
   "invite": {
     "labels": {
@@ -1096,7 +1098,9 @@
       "invalid_password": "La password di condivisione non è valida",
       "password_required": "Per scaricare questa condivisione è necessario inserire la password.",
       "password_required_short": "Inserisci la password",
-      "unlock": "Sblocca"
+      "unlock": "Sblocca",
+      "too_many_attempts": "Troppe password errate. Attendi {minutes, plural, one {# minuto} other {# minuti}} e riprova.",
+      "too_many_attempts_short": "Troppe password errate. Attendi un momento e riprova."
     },
     "download_limit_reached": "Limite di download raggiunto",
     "download_limit_reached.message": "La condivisione che si sta cercando di scaricare ha raggiunto il limite di download. Chiedi al creatore della condivisione di aumentare il limite di download.",
@@ -1166,7 +1170,15 @@
       "lowercase": "Una lettera minuscola",
       "number": "Un numero",
       "symbol": "Un carattere speciale"
-    }
+    },
+    "generate_password": "Genera password sicura",
+    "show_password": "Mostra password",
+    "hide_password": "Nascondi password",
+    "copy_password": "Copia password",
+    "copy_link": "Copia link",
+    "password_copied": "Password copiata",
+    "share_password_title": "Password",
+    "share_password_hint": "Invia la password separatamente dal link, ad esempio per telefono o SMS. Dopo aver chiuso questa finestra non potrà più essere mostrata."
   },
   "uploading": {
     "files": "{value, plural, one {Caricamento del file} other {Caricamento di # file} }"

@@ -399,7 +399,9 @@
   "full_name": "Volledige naam",
   "guest": {
     "upload_success": "Uploaden gelukt!",
-    "upload_success_message": "De persoon die deze bestanden heeft aangevraagd, ontvangt een e-mail met een downloadlink."
+    "upload_success_message": "De persoon die deze bestanden heeft aangevraagd, ontvangt een e-mail met een downloadlink.",
+    "password_title": "Wachtwoord voor deze bestanden",
+    "password_hint": "Geef dit wachtwoord aan de persoon die je om de bestanden heeft gevraagd: die heeft het nodig om ze te downloaden. Na het verlaten van deze pagina kan het niet meer worden getoond."
   },
   "invite": {
     "labels": {
@@ -1096,7 +1098,9 @@
       "invalid_password": "Wachtwoord delen is ongeldig",
       "password_required": "Je moet het wachtwoord invoeren om deze share te downloaden.",
       "password_required_short": "Wachtwoord invoeren",
-      "unlock": "Ontgrendelen"
+      "unlock": "Ontgrendelen",
+      "too_many_attempts": "Te veel onjuiste wachtwoorden. Wacht {minutes, plural, one {# minuut} other {# minuten}} en probeer het opnieuw.",
+      "too_many_attempts_short": "Te veel onjuiste wachtwoorden. Wacht even en probeer het opnieuw."
     },
     "download_limit_reached": "Download limiet bereikt",
     "download_limit_reached.message": "De share die je probeert te downloaden heeft zijn downloadlimiet bereikt. Vraag de maker van de share om de downloadlimiet te verhogen.",
@@ -1166,7 +1170,15 @@
       "lowercase": "Een kleine letter",
       "number": "Een cijfer",
       "symbol": "Een speciaal teken"
-    }
+    },
+    "generate_password": "Veilig wachtwoord genereren",
+    "show_password": "Wachtwoord tonen",
+    "hide_password": "Wachtwoord verbergen",
+    "copy_password": "Wachtwoord kopiëren",
+    "copy_link": "Link kopiëren",
+    "password_copied": "Wachtwoord gekopieerd",
+    "share_password_title": "Wachtwoord",
+    "share_password_hint": "Stuur het wachtwoord apart van de link, bijvoorbeeld telefonisch of per sms. Na het sluiten van dit venster kan het niet meer worden getoond."
   },
   "uploading": {
     "files": "{value, plural, one {# bestand uploaden} other {# bestanden uploaden}}"

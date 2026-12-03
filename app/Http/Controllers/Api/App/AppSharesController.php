@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Api\App;
 
 use App\Http\Controllers\Controller;
+use App\Support\SharePasswordGuard;
 use App\Models\Share;
 use App\Models\File;
 use App\Models\Download;
@@ -192,7 +193,17 @@ class AppSharesController extends Controller
                 ]);
             }
 
-            if (!Hash::check($password, $share->password)) {
+            $guard = new SharePasswordGuard();
+            $result = $guard->check($share, $password);
+            if ($result === SharePasswordGuard::LOCKED) {
+                return response()->json([
+                    'status' => 'error',
+                    'code' => 'SHARE_PASSWORD_LOCKED',
+                    'message' => 'Too many password attempts',
+                    'data' => ['retry_after' => $guard->retryAfter]
+                ], 429)->header('Retry-After', (string) $guard->retryAfter);
+            }
+            if ($result !== SharePasswordGuard::OK) {
                 return response()->json([
                     'status' => 'error',
                     'code' => 'SHARE_PASSWORD_INVALID',
@@ -236,7 +247,17 @@ class AppSharesController extends Controller
                     'message' => 'Password required'
                 ], 401);
             }
-            if (!Hash::check($password, $share->password)) {
+            $guard = new SharePasswordGuard();
+            $result = $guard->check($share, $password);
+            if ($result === SharePasswordGuard::LOCKED) {
+                return response()->json([
+                    'status' => 'error',
+                    'code' => 'SHARE_PASSWORD_LOCKED',
+                    'message' => 'Too many password attempts',
+                    'data' => ['retry_after' => $guard->retryAfter]
+                ], 429)->header('Retry-After', (string) $guard->retryAfter);
+            }
+            if ($result !== SharePasswordGuard::OK) {
                 return response()->json([
                     'status' => 'error',
                     'code' => 'SHARE_PASSWORD_INVALID',
@@ -347,7 +368,17 @@ class AppSharesController extends Controller
                     'message' => 'Password required'
                 ], 401);
             }
-            if (!Hash::check($password, $share->password)) {
+            $guard = new SharePasswordGuard();
+            $result = $guard->check($share, $password);
+            if ($result === SharePasswordGuard::LOCKED) {
+                return response()->json([
+                    'status' => 'error',
+                    'code' => 'SHARE_PASSWORD_LOCKED',
+                    'message' => 'Too many password attempts',
+                    'data' => ['retry_after' => $guard->retryAfter]
+                ], 429)->header('Retry-After', (string) $guard->retryAfter);
+            }
+            if ($result !== SharePasswordGuard::OK) {
                 return response()->json([
                     'status' => 'error',
                     'code' => 'SHARE_PASSWORD_INVALID',
