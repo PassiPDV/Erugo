@@ -879,6 +879,88 @@ class SharesController extends Controller
   }
 
   /**
+   * Delete several shares at once (admin).
+   *
+   * mode "request":   puts the shares into pending deletion. The links stop
+   *                   working at once and every share can still be restored.
+   * mode "immediate": removes the files right away to free disk space (needs
+   *                   confirmation "DELETE"). Active shares are put into
+   *                   pending deletion first, as the single-share flow would.
+   *
+   * Shares that are already deleted, or already pending for "request", are
+   * skipped. Returns what happened to each share.
+   */
+  public function bulkDelete(Request $request)
+  {
+    $user = Auth::user();
+    if (!$user || !$user->admin) {
+      return response()->json(['status' => 'error', 'message' => 'Unauthorized'], 401);
+    }
+
+    $validator = Validator::make($request->all(), [
+      'share_ids' => ['required', 'array', 'min:1', 'max:500'],
+      'share_ids.*' => ['integer'],
+      'mode' => ['required', 'in:request,immediate'],
+    ]);
+    if ($validator->fails()) {
+      return response()->json(['status' => 'error', 'message' => 'Validation failed', 'data' => ['errors' => $validator->errors()]], 422);
+    }
+
+    $mode = $request->input('mode');
+    if ($mode === 'immediate' && trim((string) $request->input('confirmation', '')) !== 'DELETE') {
+      return response()->json(['status' => 'error', 'message' => 'Confirmation required — type DELETE (uppercase) to confirm'], 422);
+    }
+
+    $ids = array_values(array_unique(array_map('intval', $request->input('share_ids'))));
+    $shares = Share::whereIn('id', $ids)->get()->keyBy('id');
+
+    $result = ['requested' => [], 'deleted' => [], 'skipped' => [], 'failed' => [], 'not_found' => [], 'freed_bytes' => 0];
+
+    foreach ($ids as $id) {
+      $share = $shares->get($id);
+      if (!$share) {
+        $result['not_found'][] = $id;
+        continue;
+      }
+
+      if ($share->status === 'deleted' || ($mode === 'request' && $share->isGone())) {
+        $result['skipped'][] = $id;
+        continue;
+      }
+
+      if (!$share->isGone()) {
+        $share->status = 'pending_deletion';
+        $share->deletion_requested_at = Carbon::now();
+        $share->deletion_requested_by = 'admin';
+        $share->save();
+      }
+
+      if ($mode === 'request') {
+        $result['requested'][] = $id;
+        continue;
+      }
+
+      $size = (int) $share->size;
+      if ($share->cleanFiles()) {
+        $result['deleted'][] = $id;
+        $result['freed_bytes'] += $size;
+      } else {
+        $result['failed'][] = $id;
+      }
+    }
+
+    if (count($result['deleted']) > 0) {
+      RecalculatePhysicalStorage::dispatch();
+    }
+
+    return response()->json([
+      'status' => count($result['failed']) > 0 ? 'partial' : 'success',
+      'message' => $mode === 'request' ? 'Shares marked for deletion' : 'Shares deleted',
+      'data' => $result,
+    ]);
+  }
+
+  /**
    * Permanently remove the DB record (and any remaining child rows) for a share
    * that has already been soft-deleted. Files have already been cleaned up by
    * the deletion flow; this just removes the DB row.

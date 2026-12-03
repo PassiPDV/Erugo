@@ -436,7 +436,42 @@
       "allUsers": "Todos os utilizadores",
       "filterByUser": "Filtrar por utilizador",
       "noShares": "Não há partilhas para mostrar",
-      "owner": "Proprietário"
+      "owner": "Proprietário",
+      "search_placeholder": "Pesquisar por nome, ligação, proprietário ou ficheiro",
+      "clear_search": "Limpar pesquisa",
+      "filter_label": "Mostrar",
+      "filter_all": "Todas as partilhas",
+      "filter_active": "Apenas ativas",
+      "filter_expired": "Apenas expiradas",
+      "sort_by": "Ordenar por",
+      "sort_ascending": "Ascendente (clique para inverter)",
+      "sort_descending": "Descendente (clique para inverter)",
+      "sort": {
+        "created": "Criação",
+        "expires": "Data de expiração",
+        "size": "Tamanho",
+        "downloads": "Transferências",
+        "name": "Nome",
+        "owner": "Proprietário"
+      },
+      "size": "Tamanho",
+      "summary": "{count, plural, one {# partilha} other {# partilhas}} · {size}",
+      "share_count": "{count, plural, one {# partilha} other {# partilhas}}",
+      "storage_by_user": "Armazenamento por utilizador",
+      "storage_by_user_hint": "Clique num utilizador para ver apenas as partilhas dele, das maiores para as menores.",
+      "no_matches": "Nenhuma partilha corresponde à pesquisa.",
+      "select_all": "Selecionar todas as mostradas",
+      "select_share": "Selecionar a partilha {name}",
+      "selected": "{count, plural, one {# partilha selecionada} other {# partilhas selecionadas}} · {size}",
+      "bulk_request": "Solicitar eliminação",
+      "bulk_delete_now": "Eliminar agora",
+      "clear_selection": "Limpar seleção",
+      "bulk_request_confirm": "Marcar {count, plural, one {# partilha} other {# partilhas}} para eliminação? As ligações deixam de funcionar de imediato. Pode anular até os ficheiros serem removidos.",
+      "bulk_delete_prompt": "Escreva DELETE (maiúsculas) para remover já os ficheiros de {count, plural, one {# partilha} other {# partilhas}} ({size}). Isto não pode ser desfeito.",
+      "bulk_requested": "{count, plural, one {# partilha marcada} other {# partilhas marcadas}} para eliminação",
+      "bulk_deleted": "{count, plural, one {# partilha eliminada} other {# partilhas eliminadas}} ({size})",
+      "bulk_failed": "{count, plural, one {# partilha não pôde ser eliminada} other {# partilhas não puderam ser eliminadas}}",
+      "bulk_error": "Não foi possível eliminar as partilhas"
     },
     "authProvidersSavedSuccessfully": "Fornecedores de autenticação alterados com sucesso",
     "branding": {
@@ -1037,14 +1072,16 @@
     "expires.in": "Expira em {days} {days, plural, one {dia} other {dias}}, {hours} {hours, plural, one {hora} other {horas}}, {minutes} {minutes, plural, one {minuto} other {minutos}}",
     "files": {
       "count": "{value, plural, one {# ficheiro} many {# ficheiros} other {}}",
-      "including": "incluíndo:"
+      "including": "incluíndo:",
+      "and_more": "e mais {count}"
     },
     "not_found": "A partilha que procura não foi encontrada. Poderá ser necessário iniciar sessão para a ver.",
     "passwordNotProtected": "Aberto",
     "passwordProtected": "Protegido por palavra-passe",
     "status": {
       "pendingDeletion": "Pending Deletion"
-    }
+    },
+    "never": "Nunca"
   },
   "total_size": "Tamanho Total",
   "upload": {

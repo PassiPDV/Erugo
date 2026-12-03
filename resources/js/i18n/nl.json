@@ -457,7 +457,42 @@
       "allUsers": "Alle gebruikers",
       "filterByUser": "Filter op gebruiker",
       "noShares": "Er zijn geen delingen om te tonen",
-      "owner": "Eigenaar"
+      "owner": "Eigenaar",
+      "search_placeholder": "Zoeken op naam, link, eigenaar of bestand",
+      "clear_search": "Zoekopdracht wissen",
+      "filter_label": "Tonen",
+      "filter_all": "Alle delingen",
+      "filter_active": "Alleen actieve",
+      "filter_expired": "Alleen verlopen",
+      "sort_by": "Sorteren op",
+      "sort_ascending": "Oplopend (klik om om te draaien)",
+      "sort_descending": "Aflopend (klik om om te draaien)",
+      "sort": {
+        "created": "Aangemaakt",
+        "expires": "Vervaldatum",
+        "size": "Grootte",
+        "downloads": "Downloads",
+        "name": "Naam",
+        "owner": "Eigenaar"
+      },
+      "size": "Grootte",
+      "summary": "{count, plural, one {# deling} other {# delingen}} · {size}",
+      "share_count": "{count, plural, one {# deling} other {# delingen}}",
+      "storage_by_user": "Opslag per gebruiker",
+      "storage_by_user_hint": "Klik op een gebruiker om alleen diens delingen te zien, de grootste eerst.",
+      "no_matches": "Geen delingen gevonden voor je zoekopdracht.",
+      "select_all": "Alle getoonde selecteren",
+      "select_share": "Deling {name} selecteren",
+      "selected": "{count, plural, one {# deling geselecteerd} other {# delingen geselecteerd}} · {size}",
+      "bulk_request": "Verwijdering aanvragen",
+      "bulk_delete_now": "Nu verwijderen",
+      "clear_selection": "Selectie wissen",
+      "bulk_request_confirm": "{count, plural, one {# deling} other {# delingen}} markeren voor verwijdering? De links werken meteen niet meer. Je kunt dit ongedaan maken totdat de bestanden zijn verwijderd.",
+      "bulk_delete_prompt": "Typ DELETE (hoofdletters) om de bestanden van {count, plural, one {# deling} other {# delingen}} ({size}) meteen te verwijderen. Dit kan niet ongedaan worden gemaakt.",
+      "bulk_requested": "{count, plural, one {# deling} other {# delingen}} gemarkeerd voor verwijdering",
+      "bulk_deleted": "{count, plural, one {# deling} other {# delingen}} verwijderd ({size})",
+      "bulk_failed": "{count, plural, one {# deling kon} other {# delingen konden}} niet worden verwijderd",
+      "bulk_error": "De delingen konden niet worden verwijderd"
     },
     "authProvidersSavedSuccessfully": "Auth providers succesvol opgeslagen",
     "branding": {
@@ -1071,14 +1106,16 @@
     "expires.in": "Verloopt in {days} {days, plural, one {dag} other {dagen}}, {hours} {hours, plural, one {uur} other {uren}}, {minutes} {minutes, plural, one {minuut} other {minuten}}",
     "files": {
       "count": "{value, plural, one {# bestand} other {# bestanden}}",
-      "including": "inclusief:"
+      "including": "inclusief:",
+      "and_more": "en nog {count}"
     },
     "not_found": "Het aandeel dat u zoekt is niet gevonden. Mogelijk moet u inloggen om het te zien.",
     "passwordNotProtected": "Open",
     "passwordProtected": "Wachtwoord beveiligd",
     "status": {
       "pendingDeletion": "Pending Deletion"
-    }
+    },
+    "never": "Nooit"
   },
   "total_size": "Totale grootte",
   "upload": {

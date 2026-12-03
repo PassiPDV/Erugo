@@ -1026,6 +1026,23 @@ export const deleteShareImmediately = async (id, confirmation) => {
   return data.data.share
 }
 
+// Delete several shares at once (admin). mode: 'request' (reversible) or
+// 'immediate' (removes the files now, needs confirmation 'DELETE')
+export const bulkDeleteShares = async (ids, mode, confirmation = null) => {
+  const response = await fetchWithAuth(`${apiUrl}/api/shares/bulk-delete`, {
+    method: 'POST',
+    headers: {
+      ...addJsonHeader()
+    },
+    body: JSON.stringify({ share_ids: ids, mode, confirmation })
+  })
+  const data = await response.json()
+  if (!response.ok) {
+    throw new Error(data.message)
+  }
+  return data.data
+}
+
 export const undoShareDeletion = async (id) => {
   const response = await fetchWithAuth(`${apiUrl}/api/shares/${id}/undo-deletion`, {
     method: 'POST',

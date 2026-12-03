@@ -457,7 +457,42 @@
       "allUsers": "Tous les utilisateurs",
       "filterByUser": "Filtrer par utilisateur",
       "noShares": "Il n’y a aucun partage à afficher",
-      "owner": "Propriétaire"
+      "owner": "Propriétaire",
+      "search_placeholder": "Rechercher par nom, lien, propriétaire ou fichier",
+      "clear_search": "Effacer la recherche",
+      "filter_label": "Afficher",
+      "filter_all": "Tous les partages",
+      "filter_active": "Actifs uniquement",
+      "filter_expired": "Expirés uniquement",
+      "sort_by": "Trier par",
+      "sort_ascending": "Croissant (cliquer pour inverser)",
+      "sort_descending": "Décroissant (cliquer pour inverser)",
+      "sort": {
+        "created": "Création",
+        "expires": "Date d'expiration",
+        "size": "Taille",
+        "downloads": "Téléchargements",
+        "name": "Nom",
+        "owner": "Propriétaire"
+      },
+      "size": "Taille",
+      "summary": "{count, plural, one {# partage} other {# partages}} · {size}",
+      "share_count": "{count, plural, one {# partage} other {# partages}}",
+      "storage_by_user": "Stockage par utilisateur",
+      "storage_by_user_hint": "Cliquez sur un utilisateur pour n’afficher que ses partages, les plus volumineux en premier.",
+      "no_matches": "Aucun partage ne correspond à votre recherche.",
+      "select_all": "Sélectionner tout ce qui est affiché",
+      "select_share": "Sélectionner le partage {name}",
+      "selected": "{count, plural, one {# partage sélectionné} other {# partages sélectionnés}} · {size}",
+      "bulk_request": "Demander la suppression",
+      "bulk_delete_now": "Supprimer maintenant",
+      "clear_selection": "Annuler la sélection",
+      "bulk_request_confirm": "Placer {count, plural, one {# partage} other {# partages}} en attente de suppression ? Les liens cessent de fonctionner immédiatement. Vous pouvez annuler tant que les fichiers ne sont pas supprimés.",
+      "bulk_delete_prompt": "Saisissez DELETE (en majuscules) pour supprimer immédiatement les fichiers de {count, plural, one {# partage} other {# partages}} ({size}). Cette action est irréversible.",
+      "bulk_requested": "{count, plural, one {# partage marqué} other {# partages marqués}} pour suppression",
+      "bulk_deleted": "{count, plural, one {# partage supprimé} other {# partages supprimés}} ({size})",
+      "bulk_failed": "{count, plural, one {# partage n’a pas pu être supprimé} other {# partages n’ont pas pu être supprimés}}",
+      "bulk_error": "Les partages n’ont pas pu être supprimés"
     },
     "authProvidersSavedSuccessfully": "Les fournisseurs d'authentification ont été sauvegardés avec succès",
     "branding": {
@@ -1071,14 +1106,16 @@
     "expires.in": "Expire dans {days} {days, plural, one {jour} other {jours}}, {hours} {hours, plural, one {heure} other {heures}}, {minutes} {minutes, plural, one {minute} other {minutes}}",
     "files": {
       "count": "{value, plural, one {# fichier} other {# fichiers}}",
-      "including": "y compris :"
+      "including": "y compris :",
+      "and_more": "et {count} de plus"
     },
     "not_found": "Le partage que vous recherchez n'a pas été trouvé. Il se peut que vous deviez vous connecter pour le voir.",
     "passwordNotProtected": "Ouvert",
     "passwordProtected": "Protégé par un mot de passe",
     "status": {
       "pendingDeletion": "Pending Deletion"
-    }
+    },
+    "never": "Jamais"
   },
   "total_size": "Taille totale",
   "upload": {

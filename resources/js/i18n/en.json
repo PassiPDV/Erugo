@@ -477,7 +477,42 @@
       "allUsers": "All users",
       "filterByUser": "Filter by user",
       "noShares": "There are no shares to show",
-      "owner": "Owner"
+      "owner": "Owner",
+      "search_placeholder": "Search by name, link, owner or file",
+      "clear_search": "Clear search",
+      "filter_label": "Show",
+      "filter_all": "All shares",
+      "filter_active": "Active only",
+      "filter_expired": "Expired only",
+      "sort_by": "Sort by",
+      "sort_ascending": "Ascending (click to reverse)",
+      "sort_descending": "Descending (click to reverse)",
+      "sort": {
+        "created": "Created",
+        "expires": "Expiry date",
+        "size": "Size",
+        "downloads": "Downloads",
+        "name": "Name",
+        "owner": "Owner"
+      },
+      "size": "Size",
+      "summary": "{count, plural, one {# share} other {# shares}} · {size}",
+      "share_count": "{count, plural, one {# share} other {# shares}}",
+      "storage_by_user": "Storage by user",
+      "storage_by_user_hint": "Click a user to show only their shares, largest first.",
+      "no_matches": "No shares match your search.",
+      "select_all": "Select all shown",
+      "select_share": "Select share {name}",
+      "selected": "{count, plural, one {# share selected} other {# shares selected}} · {size}",
+      "bulk_request": "Request deletion",
+      "bulk_delete_now": "Delete now",
+      "clear_selection": "Clear selection",
+      "bulk_request_confirm": "Put {count, plural, one {# share} other {# shares}} into pending deletion? The links stop working at once. You can undo this until the files are removed.",
+      "bulk_delete_prompt": "Type DELETE (uppercase) to remove the files of {count, plural, one {# share} other {# shares}} ({size}) right away. This cannot be undone.",
+      "bulk_requested": "{count, plural, one {# share} other {# shares}} marked for deletion",
+      "bulk_deleted": "{count, plural, one {# share} other {# shares}} deleted ({size})",
+      "bulk_failed": "{count, plural, one {# share} other {# shares}} could not be deleted",
+      "bulk_error": "The shares could not be deleted"
     },
     "authProvidersSavedSuccessfully": "Auth providers saved successfully",
     "branding": {
@@ -1147,7 +1182,8 @@
     "expires.in": "Expires in {days} {days, plural, one {day} other {days}}, {hours} {hours, plural, one {hour} other {hours}}, {minutes} {minutes, plural, one {minute} other {minutes}}",
     "files": {
       "count": "{value, plural, one {# file} other {# files}}",
-      "including": "including:"
+      "including": "including:",
+      "and_more": "And {count} more"
     },
     "not_found": "The share you are looking for was not found. You may need to log in to see it.",
     "processing": {

@@ -305,7 +305,7 @@ defineExpose({
                 </div>
               </div>
               <div class="some-more" v-if="share.files.length > maxFilesToShow">
-                <span>And {{ share.files.length - maxFilesToShow }} more</span>
+                <span>{{ $t('share.files.and_more', { count: share.files.length - maxFilesToShow }) }}</span>
               </div>
             </div>
           </td>
