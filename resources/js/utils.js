@@ -73,8 +73,15 @@ const niceString = str => {
   return str.length > 20 ? str.slice(0, 20) + '...' : str
 }
 
+// Dates follow the language Erugo is shown in (set on <html lang> in app.js),
+// falling back to the browser's own format
 const niceDate = date => {
-  return new Date(date).toLocaleDateString()
+  const lang = typeof document !== 'undefined' ? document.documentElement.lang : ''
+  try {
+    return new Date(date).toLocaleDateString(lang || undefined)
+  } catch (e) {
+    return new Date(date).toLocaleDateString()
+  }
 }
 
 const niceNumber = number => {

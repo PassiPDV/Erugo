@@ -166,6 +166,9 @@ Route::group([], function ($router) {
 
         //immediately delete a share's files (admin only, requires typed confirmation)
         Route::post('/{id}/delete-immediately', [SharesController::class, 'deleteImmediately'])->name('shares.deleteImmediately');
+
+        //delete several shares at once
+        Route::post('/bulk-delete', [SharesController::class, 'bulkDelete'])->name('shares.bulkDelete');
     });
 
     //manage themes [auth, admin]

@@ -55,11 +55,52 @@
       "signed_out_success": "{name} foi desconectado.",
       "sign_out_failed": "Não foi possível desconectar o usuário.",
       "cannot_sign_out_yourself": "Use a opção normal de sair para encerrar sua própria sessão."
+    },
+    "allShares": {
+      "search_placeholder": "Pesquisar por nome, link, proprietário ou arquivo",
+      "clear_search": "Limpar pesquisa",
+      "filter_label": "Mostrar",
+      "filter_all": "Todos os compartilhamentos",
+      "filter_active": "Apenas ativos",
+      "filter_expired": "Apenas expirados",
+      "sort_by": "Ordenar por",
+      "sort_ascending": "Crescente (clique para inverter)",
+      "sort_descending": "Decrescente (clique para inverter)",
+      "sort": {
+        "created": "Criação",
+        "expires": "Data de expiração",
+        "size": "Tamanho",
+        "downloads": "Downloads",
+        "name": "Nome",
+        "owner": "Proprietário"
+      },
+      "size": "Tamanho",
+      "summary": "{count, plural, one {# compartilhamento} other {# compartilhamentos}} · {size}",
+      "share_count": "{count, plural, one {# compartilhamento} other {# compartilhamentos}}",
+      "storage_by_user": "Armazenamento por usuário",
+      "storage_by_user_hint": "Clique em um usuário para ver apenas os compartilhamentos dele, dos maiores para os menores.",
+      "no_matches": "Nenhum compartilhamento corresponde à pesquisa.",
+      "select_all": "Selecionar todos os exibidos",
+      "select_share": "Selecionar o compartilhamento {name}",
+      "selected": "{count, plural, one {# compartilhamento selecionado} other {# compartilhamentos selecionados}} · {size}",
+      "bulk_request": "Solicitar exclusão",
+      "bulk_delete_now": "Excluir agora",
+      "clear_selection": "Limpar seleção",
+      "bulk_request_confirm": "Marcar {count, plural, one {# compartilhamento} other {# compartilhamentos}} para exclusão? Os links param de funcionar imediatamente. Você pode desfazer até os arquivos serem removidos.",
+      "bulk_delete_prompt": "Digite DELETE (maiúsculas) para remover agora os arquivos de {count, plural, one {# compartilhamento} other {# compartilhamentos}} ({size}). Isso não pode ser desfeito.",
+      "bulk_requested": "{count, plural, one {# compartilhamento marcado} other {# compartilhamentos marcados}} para exclusão",
+      "bulk_deleted": "{count, plural, one {# compartilhamento excluído} other {# compartilhamentos excluídos}} ({size})",
+      "bulk_failed": "{count, plural, one {# compartilhamento não pôde ser excluído} other {# compartilhamentos não puderam ser excluídos}}",
+      "bulk_error": "Não foi possível excluir os compartilhamentos"
     }
   },
   "share": {
     "status": {
       "pendingDeletion": "Pending Deletion"
+    },
+    "never": "Nunca",
+    "files": {
+      "and_more": "e mais {count}"
     }
   },
   "uploader": {

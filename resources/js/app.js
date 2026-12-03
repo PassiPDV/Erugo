@@ -134,6 +134,14 @@ const tolgee = Tolgee().use(DevTools()).use(FormatIcu()).init({
 // in that language (app/Support/MailLocale.php)
 installLocaleHeader(() => tolgee.getLanguage(), domData().api_url)
 
+// Keep <html lang> in step with the language shown: screen readers use it,
+// and dates are formatted for it (niceDate)
+const setDocumentLanguage = (language) => {
+  if (language) document.documentElement.lang = language
+}
+setDocumentLanguage(tolgee.getLanguage())
+tolgee.on('language', (event) => setDocumentLanguage(event.value))
+
 createApp(App)
   .use(Toast, {
     position: POSITION.BOTTOM_RIGHT,

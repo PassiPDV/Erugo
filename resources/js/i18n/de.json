@@ -374,7 +374,7 @@
       "noData": "Keine Nutzungsdaten verfügbar",
       "out": "Aus",
       "periodStart": "Begonnener Zeitraum",
-      "planLimits": "Plan-Grenzen",
+      "planLimits": "Tarif-Limits",
       "total": "Insgesamt",
       "transfer": "Diesen Zeitraum übertragen",
       "unlimited": "Unbegrenzt"
@@ -407,7 +407,7 @@
     },
     "message": "Nachricht (fakultativ)"
   },
-  "limit": "Grenze",
+  "limit": "Limit",
   "message": {
     "from": "Nachricht von {name}"
   },
@@ -457,7 +457,42 @@
       "allUsers": "Alle Benutzer",
       "filterByUser": "Filter nach Benutzer",
       "noShares": "Keine Freigaben vorhanden",
-      "owner": "Eigentümer"
+      "owner": "Eigentümer",
+      "search_placeholder": "Nach Name, Link, Eigentümer oder Datei suchen",
+      "clear_search": "Suche leeren",
+      "filter_label": "Anzeigen",
+      "filter_all": "Alle Freigaben",
+      "filter_active": "Nur aktive",
+      "filter_expired": "Nur abgelaufene",
+      "sort_by": "Sortieren nach",
+      "sort_ascending": "Aufsteigend (zum Umkehren klicken)",
+      "sort_descending": "Absteigend (zum Umkehren klicken)",
+      "sort": {
+        "created": "Erstellt",
+        "expires": "Ablaufdatum",
+        "size": "Größe",
+        "downloads": "Downloads",
+        "name": "Name",
+        "owner": "Eigentümer"
+      },
+      "size": "Größe",
+      "summary": "{count, plural, one {# Freigabe} other {# Freigaben}} · {size}",
+      "share_count": "{count, plural, one {# Freigabe} other {# Freigaben}}",
+      "storage_by_user": "Speicher pro Benutzer",
+      "storage_by_user_hint": "Klicken Sie auf einen Benutzer, um nur seine Freigaben zu sehen, die größten zuerst.",
+      "no_matches": "Keine Freigaben passen zu Ihrer Suche.",
+      "select_all": "Alle angezeigten auswählen",
+      "select_share": "Freigabe {name} auswählen",
+      "selected": "{count, plural, one {# Freigabe ausgewählt} other {# Freigaben ausgewählt}} · {size}",
+      "bulk_request": "Löschung beantragen",
+      "bulk_delete_now": "Sofort löschen",
+      "clear_selection": "Auswahl aufheben",
+      "bulk_request_confirm": "{count, plural, one {# Freigabe} other {# Freigaben}} zur Löschung vormerken? Die Links funktionieren sofort nicht mehr. Bis die Dateien entfernt sind, können Sie das rückgängig machen.",
+      "bulk_delete_prompt": "Geben Sie DELETE (in Großbuchstaben) ein, um die Dateien von {count, plural, one {# Freigabe} other {# Freigaben}} ({size}) sofort zu löschen. Dies kann nicht rückgängig gemacht werden.",
+      "bulk_requested": "{count, plural, one {# Freigabe} other {# Freigaben}} zur Löschung vorgemerkt",
+      "bulk_deleted": "{count, plural, one {# Freigabe} other {# Freigaben}} gelöscht ({size})",
+      "bulk_failed": "{count, plural, one {# Freigabe konnte} other {# Freigaben konnten}} nicht gelöscht werden",
+      "bulk_error": "Die Freigaben konnten nicht gelöscht werden"
     },
     "authProvidersSavedSuccessfully": "Auth-Provider erfolgreich gespeichert",
     "branding": {
@@ -686,7 +721,7 @@
       },
       "loading": "Laden der Statistiken...",
       "nav": {
-        "downloads": "Herunterladen",
+        "downloads": "Downloads",
         "file_types": "Datei-Typen",
         "shares": "Freigaben",
         "storage": "Lagerung",
@@ -923,8 +958,8 @@
     "system_auth_provider_info_link": "Über {name}",
     "table": {
       "actions": "Aktionen",
-      "dates": "Daten",
-      "downloads": "Herunterladen",
+      "dates": "Datum",
+      "downloads": "Downloads",
       "files": "Dateien",
       "name": "Name"
     },
@@ -1056,29 +1091,31 @@
     "created": "Erstellt",
     "data_loading": "Laden...",
     "deleted": "Gelöscht",
-    "deletes": "Löscht",
+    "deletes": "Wird gelöscht",
     "download": {
       "invalid_password": "Freigabepasswort ist ungültig",
       "password_required": "Sie müssen das Passwort eingeben, um diese Freigabe herunterzuladen.",
       "password_required_short": "Passwort eingeben",
       "unlock": "Entsperren"
     },
-    "download_limit_reached": "Download-Grenze erreicht",
+    "download_limit_reached": "Download-Limit erreicht",
     "download_limit_reached.message": "Die Freigabe, die Sie herunterladen möchten, hat ihr Download-Limit erreicht. Bitten Sie den Ersteller der Freigabe, das Download-Limit zu erhöhen.",
     "expired": "Freigabe abgelaufen",
     "expired.message": "Die Freigabe, die Sie herunterladen möchten, ist abgelaufen. Bitten Sie den Ersteller der Freigabe, eine neue Freigabe zu erstellen.",
-    "expires": "Abgelaufen",
+    "expires": "Läuft ab",
     "expires.in": "Läuft ab in {days} {days, plural, one {Tag} other {Tagen}}, {hours} {hours, plural, one {Stunde} other {Stunden}}, {minutes} {minutes, plural, one {Minute} other {Minuten}}",
     "files": {
       "count": "{value, plural, one {{count} Datei} other {{count} Dateien}}",
-      "including": "einschließlich:"
+      "including": "darunter:",
+      "and_more": "und {count} weitere"
     },
     "not_found": "Die gesuchte Freigabe wurde nicht gefunden. Möglicherweise müssen Sie sich anmelden, um sie zu sehen.",
     "passwordNotProtected": "Öffnen Sie",
-    "passwordProtected": "Passwort geschützt",
+    "passwordProtected": "Passwortgeschützt",
     "status": {
       "pendingDeletion": "Pending Deletion"
-    }
+    },
+    "never": "Nie"
   },
   "total_size": "Gesamtgröße",
   "upload": {

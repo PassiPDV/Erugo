@@ -457,7 +457,42 @@
       "allUsers": "Tutti gli utenti",
       "filterByUser": "Filtra per utente",
       "noShares": "Non ci sono condivisioni da mostrare",
-      "owner": "Proprietario"
+      "owner": "Proprietario",
+      "search_placeholder": "Cerca per nome, link, proprietario o file",
+      "clear_search": "Cancella ricerca",
+      "filter_label": "Mostra",
+      "filter_all": "Tutte le condivisioni",
+      "filter_active": "Solo attive",
+      "filter_expired": "Solo scadute",
+      "sort_by": "Ordina per",
+      "sort_ascending": "Crescente (clicca per invertire)",
+      "sort_descending": "Decrescente (clicca per invertire)",
+      "sort": {
+        "created": "Creazione",
+        "expires": "Data di scadenza",
+        "size": "Dimensione",
+        "downloads": "Download",
+        "name": "Nome",
+        "owner": "Proprietario"
+      },
+      "size": "Dimensione",
+      "summary": "{count, plural, one {# condivisione} other {# condivisioni}} · {size}",
+      "share_count": "{count, plural, one {# condivisione} other {# condivisioni}}",
+      "storage_by_user": "Spazio per utente",
+      "storage_by_user_hint": "Clicca su un utente per vedere solo le sue condivisioni, dalla più grande.",
+      "no_matches": "Nessuna condivisione corrisponde alla ricerca.",
+      "select_all": "Seleziona tutte quelle mostrate",
+      "select_share": "Seleziona la condivisione {name}",
+      "selected": "{count, plural, one {# condivisione selezionata} other {# condivisioni selezionate}} · {size}",
+      "bulk_request": "Richiedi eliminazione",
+      "bulk_delete_now": "Elimina ora",
+      "clear_selection": "Annulla selezione",
+      "bulk_request_confirm": "Mettere {count, plural, one {# condivisione} other {# condivisioni}} in attesa di eliminazione? I link smettono subito di funzionare. Puoi annullare finché i file non vengono rimossi.",
+      "bulk_delete_prompt": "Digita DELETE (maiuscolo) per rimuovere subito i file di {count, plural, one {# condivisione} other {# condivisioni}} ({size}). Non può essere annullato.",
+      "bulk_requested": "{count, plural, one {# condivisione contrassegnata} other {# condivisioni contrassegnate}} per l’eliminazione",
+      "bulk_deleted": "{count, plural, one {# condivisione eliminata} other {# condivisioni eliminate}} ({size})",
+      "bulk_failed": "{count, plural, one {# condivisione non è stata eliminata} other {# condivisioni non sono state eliminate}}",
+      "bulk_error": "Impossibile eliminare le condivisioni"
     },
     "authProvidersSavedSuccessfully": "Fornitori di autenticazione salvati con successo",
     "branding": {
@@ -1071,14 +1106,16 @@
     "expires.in": "Scade in {days} {days, plural, one {giorno} other {giorni}}, {hours} {hours, plural, one {ora} other {ore}}, {minutes} {minutes, plural, one {minuto} other {minuti}}",
     "files": {
       "count": "{value, plural, other {# files}}",
-      "including": "compreso:"
+      "including": "compreso:",
+      "and_more": "e altri {count}"
     },
     "not_found": "La condivisione che si sta cercando non è stata trovata. Potrebbe essere necessario effettuare il login per visualizzarla.",
     "passwordNotProtected": "Aperto",
     "passwordProtected": "Protetto da password",
     "status": {
       "pendingDeletion": "Pending Deletion"
-    }
+    },
+    "never": "Mai"
   },
   "total_size": "Dimensione totale",
   "upload": {
