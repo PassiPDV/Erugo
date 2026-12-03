@@ -473,7 +473,16 @@
       "bulk_requested": "{count, plural, one {# partilha marcada} other {# partilhas marcadas}} para eliminação",
       "bulk_deleted": "{count, plural, one {# partilha eliminada} other {# partilhas eliminadas}} ({size})",
       "bulk_failed": "{count, plural, one {# partilha não pôde ser eliminada} other {# partilhas não puderam ser eliminadas}}",
-      "bulk_error": "Não foi possível eliminar as partilhas"
+      "bulk_error": "Não foi possível eliminar as partilhas",
+      "lockouts_title": "Introdução de palavra-passe bloqueada",
+      "lockouts_hint": "Demasiadas palavras-passe erradas. Não são guardados endereços IP.",
+      "lockout_scope_visitor": "Um visitante",
+      "lockout_scope_share": "Todos os visitantes",
+      "lockout_attempts": "{count, plural, one {# tentativa errada} other {# tentativas erradas}}",
+      "lockout_until": "bloqueado até {time}",
+      "lockout_lift": "Levantar bloqueio",
+      "lockout_lifted": "Bloqueio levantado",
+      "lockout_lift_failed": "Não foi possível levantar o bloqueio"
     },
     "authProvidersSavedSuccessfully": "Fornecedores de autenticação alterados com sucesso",
     "branding": {
@@ -922,7 +931,14 @@
       "share_password_require_lowercase": "Exigir uma letra minúscula",
       "share_password_require_number": "Exigir um número",
       "share_password_require_symbol": "Exigir um carácter especial",
-      "trusted_proxies_save_hint": "{peer} passará a ser fidedigno assim que guardar as definições."
+      "trusted_proxies_save_hint": "{peer} passará a ser fidedigno assim que guardar as definições.",
+      "share_password_lockout": "Proteção contra adivinhação de palavras-passe",
+      "share_password_max_attempts": "Tentativas erradas permitidas por visitante",
+      "share_password_lockout_minutes": "Duração do bloqueio do visitante (minutos)",
+      "share_password_max_attempts_total": "Tentativas erradas permitidas por partilha, todos os visitantes juntos (0 = desligado)",
+      "share_password_total_window_minutes": "Período e duração do bloqueio da partilha (minutos)",
+      "share_password_lockout_invalid": "Verifique os valores da proteção contra adivinhação de palavras-passe.",
+      "share_password_lockout_description": "Um visitante que introduza a palavra-passe errada este número de vezes durante o bloqueio só pode tentar novamente nessa partilha quando o bloqueio terminar, mesmo com a palavra-passe certa. Se todos os visitantes de uma partilha errarem demasiadas vezes no período, a partilha fica bloqueada para todos durante esse tempo, o que trava tentativas a partir de muitos endereços. Os bloqueios ativos aparecem em Todas as partilhas, onde podem ser levantados. Não são guardados endereços IP."
     },
     "system_auth_provider_info_link": "Sobre {name}",
     "table": {
@@ -1067,7 +1083,8 @@
       "password_required_short": "Introduzir a palavra-passe",
       "unlock": "Desbloquear",
       "too_many_attempts": "Demasiadas palavras-passe erradas. Aguarde {minutes, plural, one {# minuto} other {# minutos}} e tente novamente.",
-      "too_many_attempts_short": "Demasiadas palavras-passe erradas. Aguarde um momento e tente novamente."
+      "too_many_attempts_short": "Demasiadas palavras-passe erradas. Aguarde um momento e tente novamente.",
+      "too_many_attempts_wait": "Demasiadas palavras-passe erradas. Pode tentar novamente dentro de {time}."
     },
     "download_limit_reached": "Limite de Descarregamentos Atingido",
     "download_limit_reached.message": "A partilha que está a tentar descarregar atingiu o limite de descarregamentos. Por favor peça ao criador da partilha que aumente o limite.",

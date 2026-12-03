@@ -494,7 +494,16 @@
       "bulk_requested": "{count, plural, one {# condivisione contrassegnata} other {# condivisioni contrassegnate}} per l’eliminazione",
       "bulk_deleted": "{count, plural, one {# condivisione eliminata} other {# condivisioni eliminate}} ({size})",
       "bulk_failed": "{count, plural, one {# condivisione non è stata eliminata} other {# condivisioni non sono state eliminate}}",
-      "bulk_error": "Impossibile eliminare le condivisioni"
+      "bulk_error": "Impossibile eliminare le condivisioni",
+      "lockouts_title": "Inserimenti di password bloccati",
+      "lockouts_hint": "Troppe password errate. Nessun indirizzo IP viene salvato.",
+      "lockout_scope_visitor": "Un visitatore",
+      "lockout_scope_share": "Tutti i visitatori",
+      "lockout_attempts": "{count, plural, one {# tentativo errato} other {# tentativi errati}}",
+      "lockout_until": "bloccato fino alle {time}",
+      "lockout_lift": "Rimuovi blocco",
+      "lockout_lifted": "Blocco rimosso",
+      "lockout_lift_failed": "Impossibile rimuovere il blocco"
     },
     "authProvidersSavedSuccessfully": "Fornitori di autenticazione salvati con successo",
     "branding": {
@@ -956,7 +965,14 @@
       "share_password_require_lowercase": "Richiedi una lettera minuscola",
       "share_password_require_number": "Richiedi un numero",
       "share_password_require_symbol": "Richiedi un carattere speciale",
-      "trusted_proxies_save_hint": "{peer} sarà considerato attendibile appena salvi le impostazioni."
+      "trusted_proxies_save_hint": "{peer} sarà considerato attendibile appena salvi le impostazioni.",
+      "share_password_lockout": "Protezione contro i tentativi di indovinare la password",
+      "share_password_max_attempts": "Tentativi errati consentiti per visitatore",
+      "share_password_lockout_minutes": "Durata del blocco del visitatore (minuti)",
+      "share_password_max_attempts_total": "Tentativi errati consentiti per condivisione, tutti i visitatori insieme (0 = disattivato)",
+      "share_password_total_window_minutes": "Periodo e durata del blocco della condivisione (minuti)",
+      "share_password_lockout_invalid": "Controlla i valori della protezione contro i tentativi di indovinare la password.",
+      "share_password_lockout_description": "Un visitatore che inserisce la password errata questo numero di volte entro la durata del blocco non può riprovare su quella condivisione finché il blocco non termina, nemmeno con la password giusta. Se tutti i visitatori di una condivisione insieme sbagliano troppo spesso nel periodo, la condivisione viene bloccata per tutti per quel tempo, rallentando i tentativi da molti indirizzi. I blocchi in corso sono elencati in Tutte le condivisioni, dove possono essere rimossi. Nessun indirizzo IP viene salvato."
     },
     "system_auth_provider_info_link": "Informazioni su {name}",
     "table": {
@@ -1101,7 +1117,8 @@
       "password_required_short": "Inserisci la password",
       "unlock": "Sblocca",
       "too_many_attempts": "Troppe password errate. Attendi {minutes, plural, one {# minuto} other {# minuti}} e riprova.",
-      "too_many_attempts_short": "Troppe password errate. Attendi un momento e riprova."
+      "too_many_attempts_short": "Troppe password errate. Attendi un momento e riprova.",
+      "too_many_attempts_wait": "Troppe password errate. Potrai riprovare tra {time}."
     },
     "download_limit_reached": "Limite di download raggiunto",
     "download_limit_reached.message": "La condivisione che si sta cercando di scaricare ha raggiunto il limite di download. Chiedi al creatore della condivisione di aumentare il limite di download.",

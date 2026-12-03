@@ -16,7 +16,14 @@
       "share_password_require_lowercase": "Exigir uma letra minúscula",
       "share_password_require_number": "Exigir um número",
       "share_password_require_symbol": "Exigir um caractere especial",
-      "trusted_proxies_save_hint": "{peer} será considerado confiável assim que você salvar as configurações."
+      "trusted_proxies_save_hint": "{peer} será considerado confiável assim que você salvar as configurações.",
+      "share_password_lockout": "Proteção contra adivinhação de senhas",
+      "share_password_max_attempts": "Tentativas erradas permitidas por visitante",
+      "share_password_lockout_minutes": "Duração do bloqueio do visitante (minutos)",
+      "share_password_max_attempts_total": "Tentativas erradas permitidas por compartilhamento, todos os visitantes juntos (0 = desligado)",
+      "share_password_total_window_minutes": "Período e duração do bloqueio do compartilhamento (minutos)",
+      "share_password_lockout_invalid": "Verifique os valores da proteção contra adivinhação de senhas.",
+      "share_password_lockout_description": "Um visitante que digitar a senha errada esse número de vezes durante o bloqueio só poderá tentar de novo nesse compartilhamento quando o bloqueio acabar, mesmo com a senha certa. Se todos os visitantes de um compartilhamento errarem vezes demais no período, ele fica bloqueado para todos durante esse tempo, o que freia tentativas a partir de muitos endereços. Os bloqueios ativos aparecem em Todos os compartilhamentos, onde podem ser removidos. Nenhum endereço IP é armazenado."
     },
     "pendingDeletion": {
       "title": "Exclusão pendente",
@@ -92,7 +99,16 @@
       "bulk_requested": "{count, plural, one {# compartilhamento marcado} other {# compartilhamentos marcados}} para exclusão",
       "bulk_deleted": "{count, plural, one {# compartilhamento excluído} other {# compartilhamentos excluídos}} ({size})",
       "bulk_failed": "{count, plural, one {# compartilhamento não pôde ser excluído} other {# compartilhamentos não puderam ser excluídos}}",
-      "bulk_error": "Não foi possível excluir os compartilhamentos"
+      "bulk_error": "Não foi possível excluir os compartilhamentos",
+      "lockouts_title": "Digitação de senha bloqueada",
+      "lockouts_hint": "Muitas senhas erradas. Nenhum endereço IP é armazenado.",
+      "lockout_scope_visitor": "Um visitante",
+      "lockout_scope_share": "Todos os visitantes",
+      "lockout_attempts": "{count, plural, one {# tentativa errada} other {# tentativas erradas}}",
+      "lockout_until": "bloqueado até {time}",
+      "lockout_lift": "Remover bloqueio",
+      "lockout_lifted": "Bloqueio removido",
+      "lockout_lift_failed": "Não foi possível remover o bloqueio"
     }
   },
   "share": {
@@ -105,7 +121,8 @@
     },
     "download": {
       "too_many_attempts": "Muitas senhas erradas. Aguarde {minutes, plural, one {# minuto} other {# minutos}} e tente novamente.",
-      "too_many_attempts_short": "Muitas senhas erradas. Aguarde um momento e tente novamente."
+      "too_many_attempts_short": "Muitas senhas erradas. Aguarde um momento e tente novamente.",
+      "too_many_attempts_wait": "Muitas senhas erradas. Você poderá tentar novamente em {time}."
     }
   },
   "uploader": {

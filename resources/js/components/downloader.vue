@@ -98,9 +98,7 @@ onMounted(() => {
       } else if (errorMessage == 'invalid_password') {
         toast.error(t.value('share.download.invalid_password'))
       } else if (errorMessage == 'too_many_attempts') {
-        const minutes = Math.max(1, Math.ceil((parseInt(urlParams.get('retry_after'), 10) || 60) / 60))
-        error.value = t.value('share.download.too_many_attempts', { minutes })
-        toast.error(error.value)
+        startLockout(parseInt(urlParams.get('retry_after'), 10) || 60)
       }
     }
   }, 100)
@@ -150,9 +148,46 @@ const password = ref('')
 const error = ref(null)
 const unlocking = ref(false)
 
+// After too many wrong passwords: count down until the next try is allowed
+const lockedUntil = ref(null)
+const clock = ref(Date.now())
+let lockoutTimer = null
+
+const lockoutSeconds = computed(() =>
+  lockedUntil.value ? Math.max(0, Math.ceil((lockedUntil.value - clock.value) / 1000)) : 0
+)
+const isLockedOut = computed(() => lockoutSeconds.value > 0)
+
+const formatWait = (seconds) => {
+  const h = Math.floor(seconds / 3600)
+  const m = Math.floor((seconds % 3600) / 60)
+  const s = String(seconds % 60).padStart(2, '0')
+  return h > 0 ? `${h}:${String(m).padStart(2, '0')}:${s}` : `${m}:${s}`
+}
+
+const startLockout = (seconds) => {
+  error.value = null
+  lockedUntil.value = Date.now() + Math.max(1, seconds) * 1000
+  clock.value = Date.now()
+  if (lockoutTimer) clearInterval(lockoutTimer)
+  lockoutTimer = setInterval(() => {
+    clock.value = Date.now()
+    if (!isLockedOut.value) {
+      clearInterval(lockoutTimer)
+      lockoutTimer = null
+      lockedUntil.value = null
+    }
+  }, 1000)
+}
+
+onUnmounted(() => {
+  if (lockoutTimer) clearInterval(lockoutTimer)
+})
+
 // A protected share arrives locked, with no name or files. Sending the right
 // password gets the full share back.
 const unlockShare = async () => {
+  if (isLockedOut.value) return
   if (!password.value) {
     error.value = t.value('share.download.password_required_short')
     return
@@ -165,7 +200,7 @@ const unlockShare = async () => {
     if (e.message == 'Invalid password') {
       error.value = t.value('share.download.invalid_password')
     } else if (e.message == 'Too many password attempts') {
-      error.value = t.value('share.download.too_many_attempts_short')
+      startLockout(e.retryAfter || 60)
     } else if (e.message == 'Download limit reached') {
       share.value = null
       downloadLimitReached.value = true
@@ -274,14 +309,17 @@ const filesByDirectory = computed(() => {
             type="password"
             v-model="password"
             :placeholder="$t('settings.share.password')"
-            :class="{ error: error }"
+            :class="{ error: error || isLockedOut }"
             @keyup.enter="unlockShare"
           />
-          <div class="error-message" v-if="error">
+          <div class="error-message lockout-message" v-if="isLockedOut" role="alert">
+            {{ $t('share.download.too_many_attempts_wait', { time: formatWait(lockoutSeconds) }) }}
+          </div>
+          <div class="error-message" v-else-if="error">
             {{ error }}
           </div>
         </div>
-        <button class="download-button mt-3" :disabled="unlocking" @click="unlockShare">
+        <button class="download-button mt-3" :disabled="unlocking || isLockedOut" @click="unlockShare">
           {{ $t('share.download.unlock', 'Unlock') }}
         </button>
       </div>
@@ -451,8 +489,18 @@ const filesByDirectory = computed(() => {
   }
 }
 
-.error-message {
-  margin-top: -24px;
+// Erugo puts input errors inside the field (absolutely positioned), which
+// only fits very short texts; here they go below the field so longer ones,
+// like the lockout countdown, stay readable
+.password-input-container .input-container .error-message {
+  position: static;
+  margin-top: 8px;
+  text-align: center;
+  line-height: 1.4;
+}
+
+.lockout-message {
+  font-variant-numeric: tabular-nums;
 }
 
 .share-name {

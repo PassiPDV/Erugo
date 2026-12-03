@@ -1,6 +1,6 @@
 <script setup>
 import { ref, onMounted, onUnmounted, inject, defineExpose, computed } from 'vue'
-import { getAllShares, expireShare, extendShare, setDownloadLimit, requestShareDeletion, undoShareDeletion, deleteShareImmediately, purgeShare, bulkDeleteShares } from '../../api'
+import { getAllShares, expireShare, extendShare, setDownloadLimit, requestShareDeletion, undoShareDeletion, deleteShareImmediately, purgeShare, bulkDeleteShares, getPasswordLockouts, liftPasswordLockout } from '../../api'
 import {
   SquareArrowOutUpRight,
   CalendarPlus,
@@ -20,7 +20,8 @@ import {
   ArrowUpDown,
   Search,
   HardDrive,
-  X
+  X,
+  ShieldAlert
 } from 'lucide-vue-next'
 import { useConfirmDialog } from '../../composables/useConfirmDialog'
 import { useToast } from 'vue-toastification'
@@ -259,17 +260,52 @@ const closeDropdown = () => {
   openDropdownId.value = null
 }
 
+// Lockouts after too many wrong share passwords. They end on their own, so
+// the list is refreshed every 30 seconds while it is open.
+const lockouts = ref([])
+let lockoutTimer = null
+
+const loadLockouts = async () => {
+  try {
+    lockouts.value = (await getPasswordLockouts()).lockouts || []
+  } catch (e) {
+    lockouts.value = []
+  }
+}
+
+const lockoutUntil = (iso) => {
+  const date = new Date(iso)
+  const lang = document.documentElement.lang || undefined
+  const sameDay = date.toDateString() === new Date().toDateString()
+  return sameDay
+    ? date.toLocaleTimeString(lang, { hour: '2-digit', minute: '2-digit' })
+    : date.toLocaleString(lang, { dateStyle: 'short', timeStyle: 'short' })
+}
+
+const handleLiftLockout = async (lockout) => {
+  try {
+    await liftPasswordLockout(lockout.id)
+    toast.success(t.value('settings.allShares.lockout_lifted'))
+  } catch (e) {
+    toast.error(t.value('settings.allShares.lockout_lift_failed'))
+  }
+  loadLockouts()
+}
+
 onMounted(async () => {
   showDeletedShares.value = localStorage.getItem('allSharesShowDeleted') === 'true'
   loadShares()
   document.addEventListener('click', closeDropdown)
+  lockoutTimer = setInterval(loadLockouts, 30 * 1000)
 })
 
 onUnmounted(() => {
   document.removeEventListener('click', closeDropdown)
+  if (lockoutTimer) clearInterval(lockoutTimer)
 })
 
 const loadShares = async () => {
+  loadLockouts()
   shares.value = await getAllShares(showDeletedShares.value, selectedUserId.value)
   loadedShares.value = true
   // keep only selections that are still in the list and can still be deleted
@@ -428,6 +464,29 @@ defineExpose({
         {{ $t('settings.help.downloadLimit.description2') }}
       </p>
     </HelpTip>
+
+    <div class="lockouts-panel" v-if="lockouts.length > 0">
+      <div class="lockouts-head">
+        <ShieldAlert />
+        <strong>{{ $t('settings.allShares.lockouts_title') }} ({{ lockouts.length }})</strong>
+        <small>{{ $t('settings.allShares.lockouts_hint') }}</small>
+      </div>
+      <div class="lockout-row" v-for="lockout in lockouts" :key="lockout.id">
+        <span class="lockout-share">
+          <strong>{{ lockout.share?.name || '–' }}</strong>
+          <small v-if="lockout.share">{{ lockout.share.user_name || lockout.share.user_email }}</small>
+        </span>
+        <span class="lockout-scope" :class="lockout.scope">
+          {{ lockout.scope === 'share' ? $t('settings.allShares.lockout_scope_share') : $t('settings.allShares.lockout_scope_visitor') }}
+        </span>
+        <span class="lockout-attempts">{{ $t('settings.allShares.lockout_attempts', { count: lockout.failed_attempts }) }}</span>
+        <span class="lockout-until">{{ $t('settings.allShares.lockout_until', { time: lockoutUntil(lockout.locked_until) }) }}</span>
+        <button type="button" class="secondary" @click="handleLiftLockout(lockout)">
+          <LockOpen />
+          {{ $t('settings.allShares.lockout_lift') }}
+        </button>
+      </div>
+    </div>
 
     <div class="shares-toolbar" v-if="activeShares.length > 0">
       <div class="search-box">
@@ -817,6 +876,87 @@ defineExpose({
 </template>
 
 <style lang="scss" scoped>
+// ── Password lockouts ────────────────────────────────────────────────────────
+.lockouts-panel {
+  border-left: 4px solid #d97706;
+  background: var(--panel-section-background-color-alt);
+  color: var(--panel-section-text-color);
+  border-radius: 8px;
+  padding: 10px 12px;
+  margin-bottom: 12px;
+
+  .lockouts-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 10px;
+    margin-bottom: 6px;
+
+    svg {
+      width: 18px;
+      height: 18px;
+      color: #d97706;
+    }
+
+    small {
+      opacity: 0.7;
+    }
+  }
+
+  .lockout-row {
+    display: grid;
+    grid-template-columns: minmax(160px, 1.6fr) auto auto auto auto;
+    align-items: center;
+    gap: 6px 16px;
+    padding: 6px 0;
+    border-top: 1px solid rgba(127, 127, 127, 0.2);
+
+    .lockout-share {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+
+      strong,
+      small {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      small {
+        opacity: 0.7;
+      }
+    }
+
+    .lockout-scope {
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(217, 119, 6, 0.15);
+      white-space: nowrap;
+
+      &.share {
+        background: rgba(220, 38, 38, 0.15);
+      }
+    }
+
+    .lockout-attempts,
+    .lockout-until {
+      font-size: 0.85rem;
+      white-space: nowrap;
+    }
+
+    @media (max-width: 760px) {
+      grid-template-columns: 1fr auto;
+
+      .lockout-share {
+        grid-column: 1 / -1;
+      }
+    }
+  }
+}
+
 // ── Search, filter and sort bar ──────────────────────────────────────────────
 .shares-toolbar {
   display: flex;

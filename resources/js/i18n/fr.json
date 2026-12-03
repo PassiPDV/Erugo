@@ -494,7 +494,16 @@
       "bulk_requested": "{count, plural, one {# partage marqué} other {# partages marqués}} pour suppression",
       "bulk_deleted": "{count, plural, one {# partage supprimé} other {# partages supprimés}} ({size})",
       "bulk_failed": "{count, plural, one {# partage n’a pas pu être supprimé} other {# partages n’ont pas pu être supprimés}}",
-      "bulk_error": "Les partages n’ont pas pu être supprimés"
+      "bulk_error": "Les partages n’ont pas pu être supprimés",
+      "lockouts_title": "Saisies de mot de passe bloquées",
+      "lockouts_hint": "Trop de mots de passe erronés. Aucune adresse IP n’est enregistrée.",
+      "lockout_scope_visitor": "Un visiteur",
+      "lockout_scope_share": "Tous les visiteurs",
+      "lockout_attempts": "{count, plural, one {# tentative erronée} other {# tentatives erronées}}",
+      "lockout_until": "bloqué jusqu’à {time}",
+      "lockout_lift": "Lever le blocage",
+      "lockout_lifted": "Blocage levé",
+      "lockout_lift_failed": "Le blocage n’a pas pu être levé"
     },
     "authProvidersSavedSuccessfully": "Les fournisseurs d'authentification ont été sauvegardés avec succès",
     "branding": {
@@ -956,7 +965,14 @@
       "share_password_require_lowercase": "Exiger une minuscule",
       "share_password_require_number": "Exiger un chiffre",
       "share_password_require_symbol": "Exiger un caractère spécial",
-      "trusted_proxies_save_hint": "{peer} sera approuvé dès que vous enregistrerez les paramètres."
+      "trusted_proxies_save_hint": "{peer} sera approuvé dès que vous enregistrerez les paramètres.",
+      "share_password_lockout": "Protection contre la devinette de mots de passe",
+      "share_password_max_attempts": "Tentatives erronées autorisées par visiteur",
+      "share_password_lockout_minutes": "Durée du blocage du visiteur (minutes)",
+      "share_password_max_attempts_total": "Tentatives erronées autorisées par partage, tous visiteurs confondus (0 = désactivé)",
+      "share_password_total_window_minutes": "Période et durée du blocage du partage (minutes)",
+      "share_password_lockout_invalid": "Veuillez vérifier les valeurs de la protection contre la devinette de mots de passe.",
+      "share_password_lockout_description": "Un visiteur qui saisit ce nombre de mots de passe erronés pendant la durée du blocage ne peut plus réessayer sur ce partage avant la fin du blocage, même avec le bon mot de passe. Si l’ensemble des visiteurs d’un partage se trompent trop souvent pendant la période, le partage est bloqué pour tous pendant ce temps, ce qui freine les tentatives depuis de nombreuses adresses. Les blocages en cours figurent sous Tous les partages, où ils peuvent être levés. Aucune adresse IP n’est enregistrée."
     },
     "system_auth_provider_info_link": "À propos",
     "table": {
@@ -1101,7 +1117,8 @@
       "password_required_short": "Entrez le mot de passe",
       "unlock": "Déverrouiller",
       "too_many_attempts": "Trop de mots de passe incorrects. Veuillez patienter {minutes, plural, one {# minute} other {# minutes}} puis réessayer.",
-      "too_many_attempts_short": "Trop de mots de passe incorrects. Veuillez patienter un instant puis réessayer."
+      "too_many_attempts_short": "Trop de mots de passe incorrects. Veuillez patienter un instant puis réessayer.",
+      "too_many_attempts_wait": "Trop de mots de passe erronés. Vous pourrez réessayer dans {time}."
     },
     "download_limit_reached": "Limite de téléchargement atteinte",
     "download_limit_reached.message": "Le partage que vous essayez de télécharger a atteint sa limite de téléchargement. Veuillez demander au créateur du partage d'augmenter la limite de téléchargement.",
