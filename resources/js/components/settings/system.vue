@@ -273,6 +273,16 @@ const loadProxyStatus = async () => {
   }
 }
 
+// The detected proxy is already in the list but not saved yet
+const proxyPendingSave = computed(() => {
+  const peer = proxyStatus.value?.observed_peer
+  if (!peer) return false
+  return (settings.value.trusted_proxies || '')
+    .split(',')
+    .map((entry) => entry.trim())
+    .includes(peer)
+})
+
 const trustDetectedProxy = () => {
   const peer = proxyStatus.value?.observed_peer
   if (!peer) {
@@ -461,6 +471,8 @@ const saveSettings = async () => {
       toast.success(t.value('settings.settingsSavedSuccessfully'))
     }
     await loadSettings()
+    // The proxy warning is re-checked once the list of trusted proxies is saved
+    await loadProxyStatus()
     
     // Notify other components that settings have changed
     notifySettingsChanged()
@@ -703,7 +715,10 @@ const handleDeleteAuthProvider = async (id) => {
                     v-model="settings.trusted_proxies"
                     :placeholder="$t('settings.system.trusted_proxies_placeholder')"
                   />
-                  <div class="proxy-warning" v-if="proxyStatus?.untrusted_forwarded_headers">
+                  <p class="proxy-pending" v-if="proxyStatus?.untrusted_forwarded_headers && proxyPendingSave">
+                    {{ t('settings.system.trusted_proxies_save_hint', { peer: proxyStatus.observed_peer }) }}
+                  </p>
+                  <div class="proxy-warning" v-else-if="proxyStatus?.untrusted_forwarded_headers">
                     <AlertTriangle />
                     <div>
                       <p>
@@ -1498,6 +1513,12 @@ const handleDeleteAuthProvider = async (id) => {
 </template>
 
 <style scoped lang="scss">
+.proxy-pending {
+  margin: 8px 0 0;
+  font-size: 0.85rem;
+  opacity: 0.8;
+}
+
 .proxy-warning {
   display: flex;
   gap: 8px;

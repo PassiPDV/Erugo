@@ -117,4 +117,55 @@ class TrustProxiesTest extends TestCase
 
         $this->assertSame('10.0.0.5', Setting::where('key', 'trusted_proxies')->value('value'));
     }
+
+    private function admin(): \App\Models\User
+    {
+        return \App\Models\User::factory()->create(['admin' => true]);
+    }
+
+    public function test_saving_the_proxy_list_clears_a_stale_warning(): void
+    {
+        // Erugo saw forwarded headers from Caddy before it was trusted
+        $this->fromPeer('172.18.0.2', ['X-Forwarded-For' => '203.0.113.9, 172.18.0.2']);
+        $this->assertSame('172.18.0.2', Cache::get(TrustProxies::MISCONFIGURATION_CACHE_KEY)['peer'] ?? null);
+
+        $admin = $this->admin();
+        $this->actingAs($admin, 'sanctum')->putJson('/api/settings', [
+            'settings' => [['key' => 'trusted_proxies', 'value' => '127.0.0.1,::1,172.18.0.2']],
+        ])->assertOk();
+
+        $this->assertNull(Cache::get(TrustProxies::MISCONFIGURATION_CACHE_KEY));
+        $this->actingAs($admin, 'sanctum')->getJson('/api/settings/proxy-status')
+            ->assertOk()
+            ->assertJsonPath('data.untrusted_forwarded_headers', false);
+
+        // Caddy is trusted now: its requests carry the real client and no
+        // warning comes back
+        $this->fromPeer('172.18.0.2', ['X-Forwarded-For' => '203.0.113.9, 172.18.0.2'])
+            ->assertJson(['ip' => '203.0.113.9']);
+        $this->assertNull(Cache::get(TrustProxies::MISCONFIGURATION_CACHE_KEY));
+    }
+
+    public function test_warning_returns_if_the_saved_list_still_misses_the_proxy(): void
+    {
+        $this->fromPeer('172.18.0.2', ['X-Forwarded-For' => '203.0.113.9, 172.18.0.2']);
+
+        $this->actingAs($this->admin(), 'sanctum')->putJson('/api/settings', [
+            'settings' => [['key' => 'trusted_proxies', 'value' => '127.0.0.1,::1,172.18.0.99']],
+        ])->assertOk();
+
+        $this->fromPeer('172.18.0.2', ['X-Forwarded-For' => '203.0.113.9, 172.18.0.2']);
+        $this->assertSame('172.18.0.2', Cache::get(TrustProxies::MISCONFIGURATION_CACHE_KEY)['peer'] ?? null);
+    }
+
+    public function test_saving_other_settings_keeps_the_warning(): void
+    {
+        $this->fromPeer('172.18.0.2', ['X-Forwarded-For' => '203.0.113.9, 172.18.0.2']);
+
+        $this->actingAs($this->admin(), 'sanctum')->putJson('/api/settings', [
+            'settings' => [['key' => 'application_name', 'value' => 'Erugo']],
+        ])->assertOk();
+
+        $this->assertSame('172.18.0.2', Cache::get(TrustProxies::MISCONFIGURATION_CACHE_KEY)['peer'] ?? null);
+    }
 }

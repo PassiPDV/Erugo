@@ -15,7 +15,8 @@
       "share_password_require_uppercase": "Exigir uma letra maiúscula",
       "share_password_require_lowercase": "Exigir uma letra minúscula",
       "share_password_require_number": "Exigir um número",
-      "share_password_require_symbol": "Exigir um caractere especial"
+      "share_password_require_symbol": "Exigir um caractere especial",
+      "trusted_proxies_save_hint": "{peer} será considerado confiável assim que você salvar as configurações."
     },
     "pendingDeletion": {
       "title": "Exclusão pendente",

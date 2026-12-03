@@ -921,7 +921,8 @@
       "share_password_require_uppercase": "Exigir uma letra maiúscula",
       "share_password_require_lowercase": "Exigir uma letra minúscula",
       "share_password_require_number": "Exigir um número",
-      "share_password_require_symbol": "Exigir um carácter especial"
+      "share_password_require_symbol": "Exigir um carácter especial",
+      "trusted_proxies_save_hint": "{peer} passará a ser fidedigno assim que guardar as definições."
     },
     "system_auth_provider_info_link": "Sobre {name}",
     "table": {
