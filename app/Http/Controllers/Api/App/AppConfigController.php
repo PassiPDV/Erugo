@@ -7,6 +7,7 @@ use App\Models\AuthProvider;
 use App\Models\Theme;
 use App\Services\SettingsService;
 use App\Support\Liveshares;
+use App\Services\TwoFactor;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Facades\Storage;
 
@@ -71,6 +72,7 @@ class AppConfigController extends Controller
                     'reverse_shares_enabled' => (bool) $settings->get('allow_reverse_shares'),
                     'external_auth_enabled' => $authProviders->isNotEmpty(),
                     'liveshares_enabled' => Liveshares::enabled(),
+                    'passkey_login_enabled' => app(TwoFactor::class)->passkeyLoginEnabled(),
                 ],
                 'limits' => [
                     'max_share_size_bytes' => $settings->getMaxUploadSize(),
@@ -85,7 +87,7 @@ class AppConfigController extends Controller
                 ],
                 'auth_providers' => $authProviders,
                 'branding' => [
-                    'has_custom_logo' => Storage::disk('public')->exists('images/logo.png'),
+                    'has_custom_logo' => Storage::disk('public')->exists('images/logo.png') || Storage::disk('public')->exists('images/logo.svg'),
                     'has_custom_favicon' => Storage::disk('public')->exists('favicon.png') || Storage::disk('public')->exists('favicon.svg'),
                     'has_custom_backgrounds' => (bool) $settings->get('use_my_backgrounds'),
                     'background_slideshow_speed' => (int) ($settings->get('background_slideshow_speed') ?? 180),

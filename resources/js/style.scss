@@ -7,6 +7,8 @@
 @use "./styles/uploader";
 @use "./styles/downloader";
 @use "./styles/footer";
+@use "./styles/settings";
+@use "./styles/layout";
 
 @import url("https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap");
 
@@ -209,8 +211,14 @@ body {
   width: 100%;
 
   @media (max-width: 900px) {
+    padding: 10px 20px 0;
+  }
+
+  // Centre the logo only once the uploader fills the screen. Between 500px
+  // and 900px the uploader is a 500px box on the left, so the logo stays
+  // above it.
+  @media (max-width: 500px) {
     justify-content: center;
-    padding-top: 10px;
   }
 
   #logo {

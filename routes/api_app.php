@@ -39,6 +39,11 @@ Route::group(['prefix' => 'auth'], function () {
     Route::post('logout', 'AppAuthController@logout')->name('app.auth.logout');
     Route::post('forgot-password', 'AppAuthController@forgotPassword')->name('app.auth.forgotPassword')->middleware('throttle:auth-forgot-password');
     Route::post('reset-password', 'AppAuthController@resetPassword')->name('app.auth.resetPassword')->middleware('throttle:auth-reset-password');
+    Route::post('two-factor', 'AppAuthController@twoFactor')->name('app.auth.twoFactor')->middleware('throttle:auth-two-factor');
+    Route::post('two-factor/passkey/initiate', 'AppAuthController@twoFactorPasskeyInitiate')->name('app.auth.twoFactor.passkeyInitiate')->middleware('throttle:auth-two-factor');
+    Route::post('two-factor/passkey/complete', 'AppAuthController@twoFactorPasskeyComplete')->name('app.auth.twoFactor.passkeyComplete')->middleware('throttle:auth-two-factor');
+    Route::post('passkey/initiate', 'AppAuthController@passkeyInitiate')->name('app.auth.passkey.initiate')->middleware('throttle:auth-two-factor');
+    Route::post('passkey/complete', 'AppAuthController@passkeyComplete')->name('app.auth.passkey.complete')->middleware('throttle:auth-two-factor');
 
     // Self-registration routes
     Route::post('register', 'AppAuthController@register')->name('app.auth.register')->middleware('throttle:auth-register');
@@ -125,6 +130,8 @@ Route::group(['prefix' => 'users', 'middleware' => ['auth', Admin::class]], func
     Route::put('/{id}', 'AppUsersAdminController@update')->name('app.users.adminUpdate');
     Route::delete('/{id}', 'AppUsersAdminController@delete')->name('app.users.delete');
     Route::post('/{id}/force-reset-password', 'AppUsersAdminController@forceResetPassword')->name('app.users.forceResetPassword');
+    Route::post('/{id}/activate', 'AppUsersAdminController@activate')->name('app.users.activate');
+    Route::post('/{id}/resend-activation', 'AppUsersAdminController@resendActivation')->name('app.users.resendActivation');
 });
 
 /*
@@ -145,14 +152,17 @@ Route::group(['prefix' => 'shares', 'middleware' => ['auth']], function () {
 
 // Public share routes (after authenticated routes - wildcard filePath would otherwise match thumbnail routes)
 Route::get('/shares/{longId}', 'AppSharesController@read')
-    ->name('app.shares.read');
+    ->name('app.shares.read')
+    ->middleware('throttle:share-lookup');
 // GET or POST, so the share password can go in a POST body or the
 // X-Share-Password header instead of the query string.
 Route::match(['GET', 'POST'], '/shares/{longId}/download', 'AppSharesController@download')
-    ->name('app.shares.download');
+    ->name('app.shares.download')
+    ->middleware('throttle:share-download');
 Route::match(['GET', 'POST'], '/shares/{longId}/files/{filePath}', 'AppSharesController@downloadFile')
     ->where('filePath', '.*')
-    ->name('app.shares.downloadFile');
+    ->name('app.shares.downloadFile')
+    ->middleware('throttle:share-download');
 
 /*
 |--------------------------------------------------------------------------

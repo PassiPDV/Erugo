@@ -2,6 +2,9 @@
 
 namespace App\Http\Controllers;
 
+use App\Services\TwoFactor;
+use App\Support\UploadLayout;
+use App\Settings\SmtpPasswordGuard;
 use Illuminate\Http\Request;
 use App\Models\Setting;
 use App\Settings\SettingAccess;
@@ -15,6 +18,22 @@ use App\Utils\FileHelper;
 use App\Services\SettingsService;
 class SettingsController extends Controller
 {
+    /**
+     * Content-Security-Policy for SVGs we serve. An SVG opened on its own is
+     * a page on this site, and any script in it would run with the user's
+     * cookies, so SVGs may not run or load anything.
+     */
+    public const SVG_CSP = "default-src 'none'; style-src 'unsafe-inline'; img-src data:; sandbox";
+
+    private static function svgHeaders(): array
+    {
+        return [
+            'Content-Type' => 'image/svg+xml',
+            'Content-Security-Policy' => self::SVG_CSP,
+            'X-Content-Type-Options' => 'nosniff',
+        ];
+    }
+
     public function write(Request $request)
     {
         $request->validate([
@@ -26,6 +45,43 @@ class SettingsController extends Controller
 
         $errors = [];
         $savedSettings = [];
+
+        $changes = [];
+        $smtpPasswordGiven = false;
+        foreach ($request->settings as $settingData) {
+            $changes[$settingData['key']] = $settingData['value'] ?? null;
+            if ($settingData['key'] === 'smtp_password'
+                && (!empty($settingData['clear']) || (string) ($settingData['value'] ?? '') !== '')) {
+                $smtpPasswordGiven = true;
+            }
+        }
+        if (array_key_exists(TwoFactor::SETTING_REQUIRED_FOR, $changes)
+            && !in_array($changes[TwoFactor::SETTING_REQUIRED_FOR], TwoFactor::POLICIES, true)) {
+            $message = 'Two-factor policy must be one of: ' . implode(', ', TwoFactor::POLICIES);
+            return response()->json([
+                'status' => 'error',
+                'message' => $message,
+                'errors' => [['key' => TwoFactor::SETTING_REQUIRED_FOR, 'error' => $message]],
+            ], 422);
+        }
+
+        if (array_key_exists(UploadLayout::SETTING_LAYOUT, $changes)
+            && !in_array($changes[UploadLayout::SETTING_LAYOUT], UploadLayout::LAYOUTS, true)) {
+            $message = 'Upload layout must be one of: ' . implode(', ', UploadLayout::LAYOUTS);
+            return response()->json([
+                'status' => 'error',
+                'message' => $message,
+                'errors' => [['key' => UploadLayout::SETTING_LAYOUT, 'error' => $message]],
+            ], 422);
+        }
+
+        if (SmtpPasswordGuard::needsPassword($changes, $smtpPasswordGiven)) {
+            return response()->json([
+                'status' => 'error',
+                'message' => SmtpPasswordGuard::MESSAGE,
+                'errors' => [['key' => 'smtp_password', 'error' => SmtpPasswordGuard::MESSAGE]],
+            ], 422);
+        }
 
         foreach ($request->settings as $settingData) {
             try {
@@ -74,6 +130,21 @@ class SettingsController extends Controller
                 'message' => 'Some settings could not be saved',
                 'errors' => $errors,
             ], 422);
+        }
+
+        // If application_url was saved, keep the CORS origin in sync unless the
+        // operator has intentionally set it to a different value.
+        $appUrlSetting = collect($savedSettings)->firstWhere('key', 'application_url');
+        if ($appUrlSetting) {
+            $newUrl      = $appUrlSetting->value ?? '';
+            $oldUrl      = $appUrlSetting->previous_value ?? '';
+            $corsEnv     = env('CORS_ORIGIN', '');
+
+            // Sync when CORS_ORIGIN was not set, or when it was already tracking
+            // application_url (i.e. they were the same value before this save).
+            if ($corsEnv === '' || $corsEnv === $oldUrl) {
+                file_put_contents(storage_path('cors.origin'), $newUrl);
+            }
         }
 
         // Clear settings cache after successful save
@@ -172,8 +243,7 @@ class SettingsController extends Controller
         $logo = $request->file('logo');
         
         try {
-            // Store the logo as logo.png in storage/app/public/images (symlinked to public/images)
-            $stored = Storage::disk('public')->put('images/logo.png', file_get_contents($logo));
+            $stored = \App\Settings\LogoStorage::store($logo);
             
             if (!$stored) {
                 Log::error('Failed to store logo file');
@@ -208,9 +278,7 @@ class SettingsController extends Controller
                 ], 404);
             }
             
-            // Copy the default logo to restore it
-            $defaultLogo = Storage::disk('public')->get('images/_default-logo.png');
-            Storage::disk('public')->put('images/logo.png', $defaultLogo);
+            \App\Settings\LogoStorage::reset();
 
             // Update the logo setting to show the default logo filename
             $logoSetting = Setting::where('key', 'logo')->where('group', 'ui.logo')->first();
@@ -329,13 +397,13 @@ class SettingsController extends Controller
         
         if (Storage::disk('public')->exists('favicon.svg')) {
             $path = Storage::disk('public')->path('favicon.svg');
-            return response()->file($path, ['Content-Type' => 'image/svg+xml']);
+            return response()->file($path, self::svgHeaders());
         }
         
         // Fall back to default icon.svg
         $defaultPath = public_path('icon.svg');
         if (file_exists($defaultPath)) {
-            return response()->file($defaultPath, ['Content-Type' => 'image/svg+xml']);
+            return response()->file($defaultPath, self::svgHeaders());
         }
         
         abort(404);

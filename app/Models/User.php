@@ -118,6 +118,10 @@ class User extends Authenticatable implements JWTSubject
         'remember_token',
         'email_verification_code',
         'email_verification_code_expires_at',
+        'token_version',
+        'totp_secret',
+        'totp_last_timestep',
+        'two_factor_recovery_codes',
     ];
 
     /**
@@ -131,6 +135,13 @@ class User extends Authenticatable implements JWTSubject
             'email_verified_at' => 'datetime',
             'email_verification_code_expires_at' => 'datetime',
             'password' => 'hashed',
+            'token_version' => 'integer',
+            'email_unconfirmed' => 'boolean',
+            'totp_secret' => 'encrypted',
+            'totp_enabled_at' => 'datetime',
+            'totp_last_timestep' => 'integer',
+            'two_factor_recovery_codes' => 'encrypted',
+            'upload_show_my_shares' => 'boolean',
         ];
     }
 
@@ -146,8 +157,19 @@ class User extends Authenticatable implements JWTSubject
             'active' => $this->active,
             'must_change_password' => $this->must_change_password,
             'guest' => $this->is_guest == 1 ? true : false,
-            'restricted' => $this->is_restricted ? true : false
+            'restricted' => $this->is_restricted ? true : false,
+            // Checked by App\Auth\JwtGuard against the current value.
+            'tv' => (int) ($this->token_version ?? 0),
         ];
+    }
+
+    /**
+     * Sign out every session: tokens issued before this call stop working.
+     */
+    public function revokeTokens(): void
+    {
+        $this->token_version = (int) ($this->token_version ?? 0) + 1;
+        $this->save();
     }
 
     /**
@@ -156,6 +178,11 @@ class User extends Authenticatable implements JWTSubject
     public function isRestricted(): bool
     {
         return (bool) $this->is_restricted;
+    }
+
+    public function passkeys()
+    {
+        return $this->hasMany(UserPasskey::class);
     }
 
     public function invite()

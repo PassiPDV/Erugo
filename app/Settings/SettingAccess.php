@@ -33,6 +33,10 @@ final class SettingAccess
         'background_slideshow_speed' => SettingVisibility::Public,
         'show_powered_by' => SettingVisibility::Public,
 
+        // ui.layout. The main page reads these to place the upload panel.
+        'upload_layout' => SettingVisibility::Public,
+        'upload_show_my_shares' => SettingVisibility::Public,
+
         // system
         'application_url' => SettingVisibility::Admin,
         'default_language' => SettingVisibility::Public,
@@ -51,6 +55,8 @@ final class SettingAccess
         'allow_direct_uploads' => SettingVisibility::Public,
         'allow_chunked_uploads' => SettingVisibility::Public,
         'allow_reverse_shares' => SettingVisibility::Public,
+        // Read by the uploader to decide how many uploads to run at once.
+        'upload_parallel_connections' => SettingVisibility::Public,
         // Read by My Shares to show the Replace file button to share owners.
         'allow_file_replacement' => SettingVisibility::Public,
         'share_url_mode' => SettingVisibility::Admin,
@@ -88,9 +94,17 @@ final class SettingAccess
         'email_subject_liveshareInviteMail.twig' => SettingVisibility::Admin,
 
         // system.auth
+        // The login page reads this to decide which ways to sign in it shows.
+        'login_page_mode' => SettingVisibility::Public,
         'self_registration_enabled' => SettingVisibility::Public,
         'self_registration_allow_any_domain' => SettingVisibility::Admin,
         'self_registration_allowed_domains' => SettingVisibility::Admin,
+
+        // system.security. The sign-in screen doesn't need it: the server
+        // says when someone has to set up two-factor.
+        'mfa_required_for' => SettingVisibility::Admin,
+        // The sign-in screen shows the passkey button when this is on.
+        'passkey_login_enabled' => SettingVisibility::Public,
 
         // system.licence. Admin rather than Secret: /api/app/v1/config hands the
         // licence to every signed-in mobile app, so hiding it from admins here

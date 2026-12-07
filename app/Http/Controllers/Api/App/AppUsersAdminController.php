@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Api\App;
 
+use App\Services\AccountActivation;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Users\CreateUserRequest;
 use App\Http\Requests\Users\UpdateUserRequest;
@@ -85,21 +86,8 @@ class AppUsersAdminController extends Controller
                 'must_change_password' => false,
             ]);
 
-            // Migrate any existing reverse share invites to the new user
-            try {
-                $existingInvites = ReverseShareInvite::where('recipient_email', $user->email)->get();
-                foreach ($existingInvites as $invite) {
-                    // Delete the old guest user if it exists
-                    if ($invite->guestUser && $invite->guestUser->is_guest) {
-                        $invite->guestUser->delete();
-                    }
-                    // Point the invite to the new real user
-                    $invite->guest_user_id = $user->id;
-                    $invite->save();
-                }
-            } catch (\Exception $e) {
-                \Log::warning('Failed to migrate reverse share invites for user ' . $user->email . ': ' . $e->getMessage());
-            }
+            // An admin made this account, so invites sent to its address move to it.
+            \App\Services\InviteTransfer::toUser($user);
 
             // Send account creation email with password reset token
             $token = PasswordTokens::createSetupToken($user);
@@ -277,6 +265,8 @@ class AppUsersAdminController extends Controller
             $user->password = Hash::make(Str::random(64));
             $user->must_change_password = true;
             $user->remember_token = null;
+            // Sign the user out everywhere.
+            $user->token_version = (int) $user->token_version + 1;
             $user->save();
 
             // Send password reset email
@@ -303,6 +293,61 @@ class AppUsersAdminController extends Controller
     /**
      * Format user for API response.
      */
+    /**
+     * Activate an account by hand.
+     */
+    public function activate($id): JsonResponse
+    {
+        $user = User::where('is_guest', false)->find($id);
+
+        if (!$user) {
+            return response()->json([
+                'status' => 'error',
+                'code' => 'USER_NOT_FOUND',
+                'message' => 'User not found'
+            ], 404);
+        }
+
+        AccountActivation::activate($user);
+
+        return response()->json([
+            'status' => 'success',
+            'message' => 'Account activated',
+            'data' => ['user' => $this->formatUser($user->fresh())]
+        ]);
+    }
+
+    /**
+     * Email an inactive account's owner a new verification code.
+     */
+    public function resendActivation($id): JsonResponse
+    {
+        $user = User::where('is_guest', false)->find($id);
+
+        if (!$user) {
+            return response()->json([
+                'status' => 'error',
+                'code' => 'USER_NOT_FOUND',
+                'message' => 'User not found'
+            ], 404);
+        }
+
+        if ($user->active) {
+            return response()->json([
+                'status' => 'error',
+                'code' => 'USER_ALREADY_ACTIVE',
+                'message' => 'Account is already active'
+            ], 400);
+        }
+
+        AccountActivation::sendCode($user);
+
+        return response()->json([
+            'status' => 'success',
+            'message' => 'Activation email sent'
+        ]);
+    }
+
     private function formatUser(User $user): array
     {
         return [
