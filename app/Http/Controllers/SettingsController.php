@@ -3,6 +3,8 @@
 namespace App\Http\Controllers;
 
 use App\Services\TwoFactor;
+use App\Support\ApiTokens;
+use App\Models\NotificationChannel;
 use App\Support\UploadLayout;
 use App\Settings\SmtpPasswordGuard;
 use Illuminate\Http\Request;
@@ -11,11 +13,13 @@ use App\Settings\SettingAccess;
 use App\Http\Middleware\TrustProxies;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Validator;
 use App\Utils\FileHelper;
 use App\Services\SettingsService;
+use App\Services\LicenceService;
 class SettingsController extends Controller
 {
     /**
@@ -34,6 +38,12 @@ class SettingsController extends Controller
         ];
     }
 
+    private const ON_OFF_SETTINGS = [
+        ApiTokens::SETTING_ENABLED,
+        NotificationChannel::SETTING_USER_ENABLED,
+        NotificationChannel::SETTING_ALLOW_PRIVATE,
+    ];
+
     public function write(Request $request)
     {
         $request->validate([
@@ -48,10 +58,12 @@ class SettingsController extends Controller
 
         $changes = [];
         $smtpPasswordGiven = false;
+        // Checked against the values as they will be saved, so the checks
+        // and the save below can't disagree about what was sent.
         foreach ($request->settings as $settingData) {
-            $changes[$settingData['key']] = $settingData['value'] ?? null;
+            $changes[$settingData['key']] = self::submittedValue($settingData);
             if ($settingData['key'] === 'smtp_password'
-                && (!empty($settingData['clear']) || (string) ($settingData['value'] ?? '') !== '')) {
+                && (!empty($settingData['clear']) || (string) self::submittedValue($settingData) !== '')) {
                 $smtpPasswordGiven = true;
             }
         }
@@ -75,6 +87,19 @@ class SettingsController extends Controller
             ], 422);
         }
 
+        // These switch a feature off for everyone, so a value that isn't
+        // clearly on or off is refused instead of being read as "on".
+        foreach (self::ON_OFF_SETTINGS as $key) {
+            if (array_key_exists($key, $changes) && !in_array($changes[$key], ['true', 'false'], true)) {
+                $message = $key . ' must be true or false';
+                return response()->json([
+                    'status' => 'error',
+                    'message' => $message,
+                    'errors' => [['key' => $key, 'error' => $message]],
+                ], 422);
+            }
+        }
+
         if (SmtpPasswordGuard::needsPassword($changes, $smtpPasswordGiven)) {
             return response()->json([
                 'status' => 'error',
@@ -82,6 +107,11 @@ class SettingsController extends Controller
                 'errors' => [['key' => 'smtp_password', 'error' => SmtpPasswordGuard::MESSAGE]],
             ], 422);
         }
+
+        // All or nothing: if one entry fails (a password too long for the
+        // column, say), the others mustn't be saved without it. Otherwise a
+        // new mail server could go in with the stored password still in place.
+        DB::beginTransaction();
 
         foreach ($request->settings as $settingData) {
             try {
@@ -93,12 +123,13 @@ class SettingsController extends Controller
 
                 $value = $settingData['value'] ?? null;
 
-                // Older versions of the settings screen sent empty values as
-                // the text "null". A browser tab still running that code can
-                // keep doing so, so store it as a real null.
-                if ($value === 'null') {
-                    $value = null;
+                if (in_array($setting->key, ['licence', 'licence_key', 'licence_status'], true)) {
+                    $this->writeLicenceSetting($setting->key, $value, !empty($settingData['clear']));
+                    $savedSettings[] = $setting->fresh();
+                    continue;
                 }
+
+                $value = self::submittedValue($settingData);
 
                 // The UI never receives secret values, so an empty one means
                 // "leave it as it is". Clearing a secret has to be asked for.
@@ -111,7 +142,8 @@ class SettingsController extends Controller
                 }
 
                 $setting->key = $settingData['key'];
-                $setting->previous_value = $setting->value;
+                // An old password has no use once it's replaced.
+                $setting->previous_value = SettingAccess::isSecret($setting->key) ? null : $setting->value;
                 $setting->value = $value;
                 $setting->save();
 
@@ -121,16 +153,22 @@ class SettingsController extends Controller
                     'key' => $settingData['key'],
                     'error' => 'Failed to save setting',
                 ];
+                // Nothing is kept once one entry fails, so stop here. Postgres
+                // also refuses every later query until the rollback, which
+                // would list settings that had nothing wrong with them.
+                break;
             }
         }
 
         if (!empty($errors)) {
+            DB::rollBack();
             return response()->json([
                 'status' => 'error',
                 'message' => 'Some settings could not be saved',
                 'errors' => $errors,
             ], 422);
         }
+        DB::commit();
 
         // If application_url was saved, keep the CORS origin in sync unless the
         // operator has intentionally set it to a different value.
@@ -156,6 +194,67 @@ class SettingsController extends Controller
             'data' => [
                 'settings' => SettingAccess::forResponse($savedSettings),
             ]
+        ]);
+    }
+
+    /**
+     * The value a settings entry asks to store. Older versions of the
+     * settings screen sent empty values as the text "null", and a browser tab
+     * still running that code can keep doing so, so that means a real null.
+     */
+    private static function submittedValue(array $settingData): ?string
+    {
+        $value = $settingData['value'] ?? null;
+
+        return $value === 'null' ? null : $value;
+    }
+
+    /**
+     * The licence settings go through LicenceService, which works out whether
+     * the admin pasted a licence key or a licence string and stores the key
+     * encrypted.
+     */
+    private function writeLicenceSetting(string $key, ?string $value, bool $clear): void
+    {
+        $licence = app(LicenceService::class);
+        $value = trim((string) $value);
+
+        // The licence box on the settings screen.
+        if ($key === 'licence_key') {
+            if ($clear) {
+                $licence->submit('');
+            } elseif ($value !== '') {
+                $licence->submit($value);
+            }
+            return;
+        }
+
+        // The settings screen sends "licence" back with every save. Once a key
+        // is in charge of it that copy may be out of date, so it is ignored.
+        // A screen from before licence keys can still paste one here.
+        if ($key === 'licence' && (!$licence->hasKey() || LicenceService::looksLikeKey($value))) {
+            $licence->submit($value);
+        }
+
+        // licence_status is only ever written by the server.
+    }
+
+    public function licenceStatus()
+    {
+        return response()->json([
+            'status' => 'success',
+            'data' => app(LicenceService::class)->status(),
+        ]);
+    }
+
+    public function refreshLicence()
+    {
+        $licence = app(LicenceService::class);
+        $licence->refresh();
+
+        return response()->json([
+            'status' => 'success',
+            'data' => $licence->status(),
         ]);
     }
 

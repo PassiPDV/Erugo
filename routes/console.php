@@ -9,6 +9,8 @@ use App\Jobs\sendDeletionWarningEmails;
 use App\Jobs\pruneLogs;
 use App\Jobs\updateLegacySharePaths;
 use App\Jobs\backUpDatabase;
+use App\Jobs\ConvertZippedShares;
+use App\Jobs\refreshLicence;
 use App\Services\SettingsService;
 
 //daily jobs
@@ -20,6 +22,11 @@ Schedule::job(pruneLogs::class)->daily();
 Schedule::job(backUpDatabase::class)->daily();
 //hourly jobs
 Schedule::job(sendExpiredWarningEmails::class)->hourly();
+// Unpacks shares still stored as a zip from before zips were written on
+// download. Once there are none left this only looks and stops.
+Schedule::job(ConvertZippedShares::class)->hourly();
+// Only calls erugo.app when a licence key is saved and a fetch is due.
+Schedule::job(refreshLicence::class)->hourly();
 //manually run jobs
 Artisan::command('clean-expired-shares', function () {
     cleanExpiredShares::dispatch();
@@ -52,6 +59,26 @@ Artisan::command('update-legacy-share-paths', function () {
 Artisan::command('back-up-database', function () {
     backUpDatabase::dispatch();
 })->purpose('Back up the database');
+
+Artisan::command('convert-zipped-shares', function () {
+    ConvertZippedShares::dispatch();
+})->purpose('Unpack shares that are still stored as a zip');
+
+Artisan::command('refresh-licence', function () {
+    $licence = app(\App\Services\LicenceService::class);
+    if (!$licence->hasKey()) {
+        $this->info('No licence key is saved.');
+        return 0;
+    }
+    $licence->refresh();
+    $status = $licence->status();
+    if ($status['error']) {
+        $this->error('Licence not refreshed: ' . ($status['message'] ?: $status['error']));
+        return 1;
+    }
+    $this->info('Licence refreshed. It runs until ' . $status['expires_at'] . '.');
+    return 0;
+})->purpose('Fetch the Pro app licence from erugo.app now');
 
 Artisan::command('clear-settings-cache', function () {
     app(SettingsService::class)->clearCache();

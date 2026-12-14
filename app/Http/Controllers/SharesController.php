@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Controllers\Concerns\SendsShareFiles;
 use App\Support\SharePasswords;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -15,29 +16,20 @@ use App\Models\User;
 use App\Models\Download;
 use App\Mail\shareDownloadedMail;
 use App\Jobs\sendEmail;
-use App\Jobs\CreateShareZip;
 use App\Services\SettingsService;
+use App\Services\ThumbnailService;
+use Illuminate\Support\Facades\RateLimiter;
 use App\Services\PatternGenerator;
 use App\Jobs\cleanSpecificShares;
 use App\Utils\PathGuard;
 use App\Jobs\RecalculatePhysicalStorage;
+use App\Jobs\ComputeFileChecksums;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Validator;
 
 class SharesController extends Controller
 {
-  /**
-   * Symfony's Content-Disposition filename cannot contain "/" or "\".
-   * Also strip basic header-breaking characters.
-   */
-  private function sanitizeDownloadFilename(string $filename, string $fallback = 'download'): string
-  {
-    $sanitized = str_replace(['/', '\\'], '-', $filename);
-    $sanitized = str_replace(["\r", "\n"], '', $sanitized);
-    $sanitized = trim($sanitized);
-
-    return $sanitized !== '' ? $sanitized : $fallback;
-  }
+  use SendsShareFiles;
 
   public function read($shareId)
   {
@@ -130,6 +122,11 @@ class SharesController extends Controller
 
   private function formatSharePublic(Share $share)
   {
+    $thumbnails = app(ThumbnailService::class);
+    // A protected share's thumbnails load in <img> tags, which can't send
+    // the password header, so their URLs carry a short-lived token instead.
+    $thumbQuery = $share->password ? '?t=' . SharePasswords::thumbnailToken($share) : '';
+
     return [
       'id' => $share->id,
       'name' => $share->name,
@@ -139,7 +136,7 @@ class SharesController extends Controller
       'download_count' => $share->download_count,
       'size' => $share->size,
       'file_count' => $share->file_count,
-      'files' => $share->files->map(function ($file) {
+      'files' => $share->files->map(function ($file) use ($share, $thumbnails, $thumbQuery) {
         return [
           'id' => $file->id,
           'name' => $file->display_name, // Show original filename to users
@@ -147,7 +144,10 @@ class SharesController extends Controller
           'type' => $file->type,
           'full_path' => $file->full_path,
           'created_at' => $file->created_at,
-          'updated_at' => $file->updated_at
+          'updated_at' => $file->updated_at,
+          'thumbnail_url' => $thumbnails->canGenerateThumbnail($file->type, $file->name)
+            ? '/api/shares/' . $share->long_id . '/files/' . $file->id . '/thumb' . $thumbQuery
+            : null,
         ];
       }),
       'user' => [
@@ -243,79 +243,96 @@ class SharesController extends Controller
       return redirect()->to('/shares/' . $shareId);
     }
 
-    if ($share->download_limit != null && $share->download_count >= $share->download_limit) {
-      return redirect()->to('/shares/' . $shareId);
-    }
-
     if (!$this->checkShareAccess($share)) {
       return redirect()->to('/shares/' . $shareId);
     }
 
-    $sharePath = storage_path('app/shares/' . $share->path);
-
-    //if there is only one file, download it directly
-    if ($share->file_count == 1) {
-      $file = $share->files[0];
-      $diskFilePath = PathGuard::singleShareFile($sharePath, $file->full_path, $file->name);
-      if ($diskFilePath) {
-
-        if (!$this->createDownloadRecord($share)) {
-          return redirect()->to('/shares/' . $shareId);
-        }
-
-        return response()->download(
-          $diskFilePath,
-          $this->sanitizeDownloadFilename($file->display_name)
-        );
-      } else {
-        return redirect()->to('/shares/' . $shareId);
-      }
+    // Every file, or the ones picked on the share page (?files=1,2,3). One
+    // file is sent as itself and several as a zip written as it goes out.
+    $files = $this->requestedShareFiles(request(), $share);
+    if ($files->isEmpty()) {
+      return redirect()->to('/shares/' . $shareId);
     }
 
-    //otherise let's check the status: pending, ready, or failed
-    if ($share->status == 'pending') {
-      return view('shares.pending', [
-        'share' => $share,
-        'settings' => $this->getSettings()
-      ]);
+    // The download limit is checked when the download is counted, so that
+    // the rest of a broken download can still be fetched after the last
+    // allowed one has started.
+    $response = $this->sendShareFiles(request(), $share, $files);
+
+    if ($response === 'limit') {
+      return redirect()->to('/shares/' . $shareId);
     }
 
-    //if the share is ready, download the zip file
-    if ($share->status == 'ready') {
-      $filename = $sharePath . '.zip';
-      \Log::info('looking for: ' . $filename);
-      //does the file exist?
-      if (file_exists($filename)) {
-        if (!$this->createDownloadRecord($share)) {
-          return redirect()->to('/shares/' . $shareId);
-        }
-
-        return response()->download(
-          $filename,
-          $this->sanitizeDownloadFilename($share->name ?? '', 'share') . '.zip'
-        );
-      } else {
-        //something went wrong, show the failed view
-        return view('shares.failed', [
-          'share' => $share,
-          'settings' => $this->getSettings()
-        ]);
-      }
-    }
-
-    //if the share is failed, show the failed view
-    if ($share->status == 'failed') {
+    if ($response === 'missing') {
       return view('shares.failed', [
         'share' => $share,
         'settings' => $this->getSettings()
       ]);
     }
 
-    //if we got here we have no idea what to do so let's show the failed view
-    return view('shares.failed', [
-      'share' => $share,
-      'settings' => $this->getSettings()
-    ]);
+    return $response;
+  }
+
+  /**
+   * Thumbnail of one file, for the share page. Open to whoever can read the
+   * share: a protected share needs the token that read() hands out once the
+   * password has been given. Doesn't count as a download.
+   *
+   * Every refusal is a plain 404, so this says no more about a share than
+   * read() does.
+   */
+  public function fileThumbnail(ThumbnailService $thumbnails, $shareId, $fileId)
+  {
+    // Wrong share names are counted like lookups, so links can't be guessed
+    // here any faster than through read().
+    $missKey = 'share-thumb-miss:' . request()->ip();
+    if (RateLimiter::tooManyAttempts($missKey, 60)) {
+      return response()->json(['error' => 'Too many requests'], 429)
+        ->header('Retry-After', RateLimiter::availableIn($missKey));
+    }
+
+    $notFound = response()->json(['error' => 'Not found'], 404);
+
+    $share = Share::where('long_id', $shareId)->with('files')->first();
+    if (!$share || $share->isGone()) {
+      RateLimiter::hit($missKey, 60);
+      return $notFound;
+    }
+
+    if ($share->isPastExpiry()
+      || ($share->download_limit != null && $share->download_count >= $share->download_limit)
+      || !$this->checkShareAccess($share)) {
+      return $notFound;
+    }
+
+    if ($share->password && !SharePasswords::checkThumbnailToken($share, (string) request()->query('t', ''))) {
+      return $notFound;
+    }
+
+    $file = $share->files->firstWhere('id', (int) $fileId);
+    if (!$file) {
+      return $notFound;
+    }
+
+    // The large size is close to the real thing for a photo, so a share with
+    // a download limit only gets the smaller ones.
+    $size = (string) request()->query('size', 'small');
+    if ($size === 'large' && $share->download_limit != null) {
+      $size = 'medium';
+    }
+
+    $thumbPath = $thumbnails->shareFileThumbnail($share, $file, $size);
+    if (!$thumbPath) {
+      return $notFound;
+    }
+
+    $response = $thumbnails->fileResponseWithCaching($thumbPath, 'image/webp');
+    // Only the open, public ones may sit in shared caches.
+    if ($share->password || !$share->public) {
+      $response->headers->set('Cache-Control', 'private, max-age=3600');
+    }
+
+    return $response;
   }
 
   /**
@@ -347,10 +364,6 @@ class SharesController extends Controller
       return response()->json(['error' => 'Share expired'], 410);
     }
 
-    if ($share->download_limit != null && $share->download_count >= $share->download_limit) {
-      return response()->json(['error' => 'Download limit reached'], 410);
-    }
-
     if (!$this->checkShareAccess($share)) {
       return response()->json(['error' => 'Access denied'], 403);
     }
@@ -358,49 +371,6 @@ class SharesController extends Controller
     // Decode the filepath (it may be URL encoded)
     $filepath = urldecode($filepath);
 
-    // For single file shares, check if the requested file matches
-    if ($share->file_count == 1) {
-      $file = $share->files[0];
-      $expectedPath = $file->full_path ? $file->full_path . '/' . $file->display_name : $file->display_name;
-      
-      if ($filepath === $expectedPath || $filepath === $file->display_name) {
-        $sharePath = realpath(storage_path('app/shares/' . $share->path));
-        $filePath = $sharePath . '/' . ($file->full_path ? $file->full_path . '/' : '') . $file->name;
-        $resolvedFilePath = realpath($filePath);
-
-        // Boundary check: ensure the resolved file path stays within the share directory
-        if ($sharePath === false || $resolvedFilePath === false ||
-            strpos($resolvedFilePath, $sharePath . DIRECTORY_SEPARATOR) !== 0 &&
-            $resolvedFilePath !== $sharePath) {
-          return response()->json(['error' => 'File not found'], 404);
-        }
-
-        if (file_exists($resolvedFilePath)) {
-          if (!$this->createDownloadRecord($share)) {
-            return response()->json(['error' => 'Download limit reached'], 410);
-          }
-          return response()->download(
-            $resolvedFilePath,
-            $this->sanitizeDownloadFilename($file->display_name)
-          );
-        }
-      }
-      return response()->json(['error' => 'File not found'], 404);
-    }
-
-    // For multi-file shares, we need to extract from the zip
-    if ($share->status !== 'ready') {
-      return response()->json(['error' => 'Share is not ready'], 400);
-    }
-
-    $sharePath = storage_path('app/shares/' . $share->path);
-    $zipPath = $sharePath . '.zip';
-
-    if (!file_exists($zipPath)) {
-      return response()->json(['error' => 'Archive not found'], 404);
-    }
-
-    // Find the file in the share's file list to validate it exists
     $foundFile = null;
     foreach ($share->files as $file) {
       $expectedPath = $file->full_path ? $file->full_path . '/' . $file->display_name : $file->display_name;
@@ -411,65 +381,20 @@ class SharesController extends Controller
     }
 
     if (!$foundFile) {
-      return response()->json(['error' => 'File not found in share'], 404);
+      return response()->json(['error' => 'File not found'], 404);
     }
 
-    // Build the path as it exists in the zip (using sanitized name)
-    $zipFilePath = $foundFile->full_path ? $foundFile->full_path . '/' . $foundFile->name : $foundFile->name;
+    $response = $this->sendShareFiles(request(), $share, collect([$foundFile]));
 
-    // Open the zip and stream the file
-    $zip = new \ZipArchive();
-    if ($zip->open($zipPath) !== true) {
-      return response()->json(['error' => 'Failed to open archive'], 500);
-    }
-
-    // Try to find the file in the zip
-    $fileIndex = $zip->locateName($zipFilePath);
-    if ($fileIndex === false) {
-      // Try without the path prefix (zip might have different structure)
-      $fileIndex = $zip->locateName($foundFile->name);
-    }
-
-    if ($fileIndex === false) {
-      $zip->close();
-      return response()->json(['error' => 'File not found in archive'], 404);
-    }
-
-    // Get file stats
-    $stat = $zip->statIndex($fileIndex);
-    $fileSize = $stat['size'];
-
-    // Get the stream
-    $stream = $zip->getStream($zip->getNameIndex($fileIndex));
-    if (!$stream) {
-      $zip->close();
-      return response()->json(['error' => 'Failed to read file from archive'], 500);
-    }
-
-    if (!$this->createDownloadRecord($share)) {
-      fclose($stream);
-      $zip->close();
+    if ($response === 'limit') {
       return response()->json(['error' => 'Download limit reached'], 410);
     }
 
-    // Determine content type
-    $mimeType = $foundFile->type ?? 'application/octet-stream';
+    if ($response === 'missing') {
+      return response()->json(['error' => 'File not found'], 404);
+    }
 
-    // Stream the response with larger buffer for better throughput
-    // 64KB buffer size optimizes for tunnel/proxy scenarios
-    return response()->stream(function () use ($stream, $zip) {
-      while (!feof($stream)) {
-        echo fread($stream, 65536);
-        flush();
-      }
-      fclose($stream);
-      $zip->close();
-    }, 200, [
-      'Content-Type' => $mimeType,
-      'Content-Disposition' => 'attachment; filename="' . $this->sanitizeDownloadFilename($foundFile->display_name) . '"',
-      'Content-Length' => $fileSize,
-      'X-Accel-Buffering' => 'no', // Disable proxy buffering for streaming
-    ]);
+    return $response;
   }
 
   public function myShares(Request $request)
@@ -1047,6 +972,10 @@ class SharesController extends Controller
       $this->sendShareDownloadedEmail($share);
     }
 
+    // The email only goes out for the first download. Notification channels
+    // hear about every one that is counted.
+    \App\Services\Notifications\NotificationEvents::shareDownloaded($share);
+
     return $download;
   }
 
@@ -1088,15 +1017,13 @@ class SharesController extends Controller
       return response()->json(['status' => 'error', 'message' => 'Validation failed', 'data' => ['errors' => $validator->errors()]], 422);
     }
 
-    // A zipped multi-file share keeps only its zip on disk, and the clone's
-    // zip would be identical, so hard-link it and skip the loose files. Any
-    // other share is cloned file by file from its folder.
+    // The clone hard-links the share's loose files. A share from before
+    // zips were written on download may still be packed in one, so unpack
+    // that first.
     $originalFiles = $share->files()->get();
-    $sourceZip     = storage_path('app/shares/' . trim((string) $share->path, '/') . '.zip');
-    $linkZip       = $originalFiles->count() > 1 && is_file($sourceZip) && !is_link($sourceZip);
 
-    if (!$linkZip && !$share->restoreFolderFromZip()) {
-      return response()->json(['status' => 'error', 'message' => 'Some of this share\'s files are missing on disk'], 409);
+    if (!$share->unpackZip()) {
+      return response()->json(['status' => 'error', 'message' => 'This share\'s files could not be unpacked'], 409);
     }
 
     $name      = $request->input('name') ?: $share->name;
@@ -1111,7 +1038,7 @@ class SharesController extends Controller
       'long_id'        => $longId,
       'size'           => 0,
       'file_count'     => 0,
-      'status'         => 'pending',
+      'status'         => 'ready',
       'expires_at'     => $share->expires_at,
       'require_email'  => $share->require_email,
       'download_limit' => $share->download_limit,
@@ -1119,17 +1046,7 @@ class SharesController extends Controller
     ]);
 
     $cloneDir = storage_path('app/shares/' . $clonePath);
-
-    if ($linkZip) {
-      if (!is_dir(dirname($cloneDir))) {
-        mkdir(dirname($cloneDir), 0750, true);
-      }
-      // Fall back to a copy when the filesystem can't link.
-      if (!@link($sourceZip, $cloneDir . '.zip') && !copy($sourceZip, $cloneDir . '.zip')) {
-        $clone->delete();
-        return response()->json(['status' => 'error', 'message' => 'Could not copy the share\'s files'], 500);
-      }
-    } elseif (!is_dir($cloneDir)) {
+    if (!is_dir($cloneDir)) {
       mkdir($cloneDir, 0750, true);
     }
 
@@ -1137,12 +1054,6 @@ class SharesController extends Controller
     $totalSize     = 0;
 
     foreach ($originalFiles as $file) {
-      if ($linkZip) {
-        $this->cloneFileRow($file, $clone);
-        $totalSize += $file->size;
-        continue;
-      }
-
       // Same lookup the download uses: the file must exist and resolve inside
       // the original share's folder.
       $sourcePath = PathGuard::singleShareFile($sourceDir, $file->full_path, $file->name);
@@ -1172,15 +1083,12 @@ class SharesController extends Controller
 
     $clone->size       = $totalSize;
     $clone->file_count = $originalFiles->count();
-    if ($linkZip) {
-      $clone->status = 'ready';
-    }
     $clone->save();
 
-    if (!$linkZip) {
-      CreateShareZip::dispatch($clone);
-    }
+    ComputeFileChecksums::dispatch($clone->id);
     RecalculatePhysicalStorage::dispatch();
+
+    \App\Services\Notifications\NotificationEvents::shareCreated($clone);
 
     return response()->json([
       'status' => 'success',
@@ -1199,6 +1107,7 @@ class SharesController extends Controller
       'share_id'      => $clone->id,
       'temp_path'     => null,
       'storage_id'    => $file->storage_id,
+      'crc32'         => $file->crc32,
     ]);
   }
 }

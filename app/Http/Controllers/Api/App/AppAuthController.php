@@ -475,6 +475,10 @@ class AppAuthController extends Controller
                     'email_unconfirmed' => false,
                 ])->save();
 
+                // A reset is what someone does when the account may not be
+                // theirs alone any more, so API tokens go with the sessions.
+                $user->tokens()->delete();
+
                 event(new PasswordReset($user));
             }
         );
@@ -1288,6 +1292,7 @@ class AppAuthController extends Controller
             'active' => true,
             'must_change_password' => false,
             'is_guest' => false,
+            'password_set' => false,
         ]);
 
         // Only take over invites sent to this address if the provider says
