@@ -121,6 +121,8 @@ class ApiTokensTest extends TestCase
         if (!isset($fields['file']) && !isset($fields['files']) && !isset($fields['upload_ids'])) {
             $fields['file'] = UploadedFile::fake()->createWithContent('build.txt', 'the build output');
         }
+        // Every share needs a password that meets the share password rules
+        $fields += ['password' => 'Share-Pass-2026'];
 
         return $this->post('/api/v1/shares', $fields, $this->bearer($token));
     }
@@ -632,7 +634,7 @@ class ApiTokensTest extends TestCase
             ->assertJsonPath('data.share.id', $share->id)
             ->assertJsonPath('data.share.long_id', $share->long_id)
             ->assertJsonPath('data.share.name', 'Nightly build')
-            ->assertJsonPath('data.share.password_protected', false)
+            ->assertJsonPath('data.share.password_protected', true)
             ->assertJsonPath('data.share.download_limit', 5)
             ->assertJsonPath('data.share.file_count', 1)
             ->assertJsonPath('data.share.files.0.name', 'build output.txt')
@@ -647,9 +649,10 @@ class ApiTokensTest extends TestCase
         $this->assertSame(0, UploadSession::count());
         Queue::assertPushed(ComputeFileChecksums::class);
 
-        // The link works for someone who isn't signed in.
-        $this->fresh()->getJson('/api/shares/' . $share->long_id)->assertOk()->assertJsonPath('data.share.name', 'Nightly build');
-        $download = $this->fresh()->get('/api/shares/' . $share->long_id . '/download')->assertOk();
+        // The link works for someone who isn't signed in and has the password.
+        $this->fresh()->getJson('/api/shares/' . $share->long_id, ['X-Share-Password' => 'Share-Pass-2026'])
+            ->assertOk()->assertJsonPath('data.share.name', 'Nightly build');
+        $download = $this->fresh()->post('/api/shares/' . $share->long_id . '/download', ['password' => 'Share-Pass-2026'])->assertOk();
         $this->assertSame('the build output', $download->streamedContent());
 
         // And the owner sees it through the API.
@@ -760,19 +763,29 @@ class ApiTokensTest extends TestCase
         $this->assertSame(0, UploadSession::count());
     }
 
+    public function test_a_share_without_a_password_is_refused(): void
+    {
+        $token = $this->token($this->user());
+        $file = UploadedFile::fake()->createWithContent('build.txt', 'the build output');
+
+        $this->post('/api/v1/shares', ['file' => $file], $this->bearer($token))->assertStatus(422);
+        $this->post('/api/v1/shares', ['file' => $file, 'password' => 'short'], $this->bearer($token))->assertStatus(422);
+        $this->assertSame(0, Share::count());
+    }
+
     public function test_a_password_protects_the_share(): void
     {
-        $response = $this->upload($this->token($this->user()), ['password' => 'open sesame'])->assertStatus(201);
+        $response = $this->upload($this->token($this->user()), ['password' => 'Open-Sesame-42'])->assertStatus(201);
         $response->assertJsonPath('data.share.password_protected', true);
-        $this->assertStringNotContainsString('open sesame', $response->getContent());
+        $this->assertStringNotContainsString('Open-Sesame-42', $response->getContent());
 
         $share = Share::sole();
-        $this->assertNotSame('open sesame', $share->password);
+        $this->assertNotSame('Open-Sesame-42', $share->password);
 
         // Without the password the share page gets nothing but "locked".
         $this->fresh()->getJson('/api/shares/' . $share->long_id)->assertOk()->assertJsonPath('data.share.locked', true);
         $this->fresh()->getJson('/api/shares/' . $share->long_id, ['X-Share-Password' => 'wrong'])->assertStatus(401);
-        $this->fresh()->getJson('/api/shares/' . $share->long_id, ['X-Share-Password' => 'open sesame'])
+        $this->fresh()->getJson('/api/shares/' . $share->long_id, ['X-Share-Password' => 'Open-Sesame-42'])
             ->assertOk()->assertJsonPath('data.share.files.0.name', 'build.txt');
         $this->assertNotSame(200, $this->fresh()->get('/api/shares/' . $share->long_id . '/download')->getStatusCode());
     }

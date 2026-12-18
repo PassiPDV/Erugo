@@ -179,6 +179,8 @@ class NotificationEventsTest extends TestCase
             'uploadIds' => [$uploadId],
             'name' => $name,
             'expiry_date' => Carbon::now()->addDays(3)->toIso8601String(),
+            'password' => 'Share-Pass-2026',
+            'password_confirm' => 'Share-Pass-2026',
         ], $this->bearer($user));
     }
 
@@ -187,6 +189,7 @@ class NotificationEventsTest extends TestCase
         return $this->postJson('/api/app/v1/uploads/create-share', [
             'upload_ids' => [$this->upload($user)],
             'name' => $name,
+            'password' => 'Share-Pass-2026',
         ], $this->bearer($user));
     }
 
