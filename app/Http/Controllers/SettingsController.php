@@ -53,6 +53,10 @@ class SettingsController extends Controller
     /** Whole-number settings and the range each may take. */
     private const NUMBER_SETTINGS = [
         'share_password_min_length' => [4, 128],
+        'share_password_max_attempts' => [1, 1000],
+        'share_password_lockout_minutes' => [1, 1440],
+        'share_password_max_attempts_total' => [0, 100000],
+        'share_password_total_window_minutes' => [1, 1440],
     ];
 
     public function write(Request $request)
@@ -213,6 +217,14 @@ class SettingsController extends Controller
 
         // Clear settings cache after successful save
         app(SettingsService::class)->clearCache();
+
+        // The "untrusted proxy" warning is remembered for a day and would
+        // otherwise stay after the admin trusts the proxy. Drop it when the
+        // list is saved: if the proxy still isn't covered, its next request
+        // records the warning again.
+        if (array_key_exists('trusted_proxies', $changes)) {
+            Cache::forget(TrustProxies::MISCONFIGURATION_CACHE_KEY);
+        }
 
         return response()->json([
             'status' => 'success',

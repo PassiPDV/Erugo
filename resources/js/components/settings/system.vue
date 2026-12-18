@@ -3,7 +3,7 @@ import { ref, onMounted, defineExpose, computed, watch } from 'vue'
 import {
   Settings,
   AppWindow, Languages, Network, CalendarClock, CloudUpload, Link2, RefreshCw,
-  Mail, Server, KeyRound, LogIn, UserPlus, ShieldCheck,
+  Mail, Server, KeyRound, LogIn, UserPlus, ShieldCheck, ShieldAlert,
   Share2,
   Send,
   AtSign,
@@ -25,7 +25,7 @@ import {
 
 import { useToast } from 'vue-toastification'
 import { mapSettings } from '../../utils'
-import { updateList } from '../../lib/settingsList'
+import { updateList, listItems } from '../../lib/settingsList'
 import { languages, formatLocale } from '../../lib/languages'
 import { notifySettingsChanged } from '../../composables/useSetting'
 import { useConfirmDialog } from '../../composables/useConfirmDialog'
@@ -64,6 +64,10 @@ const settings = ref({
   share_password_require_lowercase: true,
   share_password_require_number: true,
   share_password_require_symbol: false,
+  share_password_max_attempts: 10,
+  share_password_lockout_minutes: 1,
+  share_password_max_attempts_total: 100,
+  share_password_total_window_minutes: 10,
   detect_browser_language: true,
   share_url_pattern: '******',
   emails_share_downloaded_enabled: '',
@@ -449,6 +453,12 @@ const loadProxyStatus = async () => {
   }
 }
 
+// The detected proxy is already in the list but not saved yet
+const proxyPendingSave = computed(() => {
+  const peer = proxyStatus.value?.observed_peer
+  return !!peer && listItems(settings.value.trusted_proxies).includes(peer)
+})
+
 const trustDetectedProxy = () => {
   const peer = proxyStatus.value?.observed_peer
   if (!peer) {
@@ -526,6 +536,8 @@ const saveSettings = async () => {
     toast.success(t.value('settings.settingsSavedSuccessfully'))
     await loadSettings()
     await loadLicenceStatus()
+    // The proxy warning is checked again once the trusted proxies are saved
+    await loadProxyStatus()
     
     // Notify other components that settings have changed
     notifySettingsChanged()
@@ -591,7 +603,10 @@ const toggleClearSecret = (key) => {
               spellcheck="false"
             >
               <template #below v-if="proxyStatus?.untrusted_forwarded_headers">
-                <div class="proxy-warning" role="status">
+                <p v-if="proxyPendingSave" class="proxy-pending" role="status">
+                  {{ $t('settings.system.trusted_proxies_save_hint', { peer: proxyStatus.observed_peer }) }}
+                </p>
+                <div v-else class="proxy-warning" role="status">
                   <AlertTriangle aria-hidden="true" />
                   <div>
                     <p>{{ $t('settings.system.trusted_proxies_untrusted_warning', { peer: proxyStatus.observed_peer }) }}</p>
@@ -648,6 +663,27 @@ const toggleClearSecret = (key) => {
             <SettingsField id="share_password_require_lowercase" :label="label('share_password_require_lowercase')" type="checkbox" v-model="settings.share_password_require_lowercase" />
             <SettingsField id="share_password_require_number" :label="label('share_password_require_number')" type="checkbox" v-model="settings.share_password_require_number" />
             <SettingsField id="share_password_require_symbol" :label="label('share_password_require_symbol')" type="checkbox" v-model="settings.share_password_require_symbol" />
+          </SettingsGroup>
+
+          <SettingsGroup id="share_password_lockout" :icon="ShieldAlert" :title="label('share_password_lockout')" :help="label('share_password_lockout_description')">
+            <div class="field-columns paired">
+              <SettingsField
+                id="share_password_max_attempts" :label="label('share_password_max_attempts')" type="number"
+                v-model.number="settings.share_password_max_attempts" min="1" max="1000" placeholder="10"
+              />
+              <SettingsField
+                id="share_password_lockout_minutes" :label="label('share_password_lockout_minutes')" type="number"
+                v-model.number="settings.share_password_lockout_minutes" min="1" max="1440" placeholder="1"
+              />
+              <SettingsField
+                id="share_password_max_attempts_total" :label="label('share_password_max_attempts_total')" type="number"
+                v-model.number="settings.share_password_max_attempts_total" min="0" max="100000" placeholder="100"
+              />
+              <SettingsField
+                id="share_password_total_window_minutes" :label="label('share_password_total_window_minutes')" type="number"
+                v-model.number="settings.share_password_total_window_minutes" min="1" max="1440" placeholder="10"
+              />
+            </div>
           </SettingsGroup>
 
           <SettingsGroup id="share_url_generation" :icon="Link2" :title="label('share_url_generation')" field-help>
@@ -947,6 +983,12 @@ const toggleClearSecret = (key) => {
 </template>
 
 <style scoped lang="scss">
+.proxy-pending {
+  margin: 8px 0 0;
+  font-size: 13px;
+  opacity: 0.8;
+}
+
 .proxy-warning {
   display: flex;
   gap: 8px;

@@ -27,7 +27,13 @@ if (! function_exists('getSettings')) {
             ->orWhere('key', 'passkey_login_enabled')
             ->orWhere('key', 'login_page_mode')
             // Shown in the uploader so people see the rules as they type
-            ->orWhere('key', 'like', 'share_password_%')
+            ->orWhereIn('key', [
+                'share_password_min_length',
+                'share_password_require_uppercase',
+                'share_password_require_lowercase',
+                'share_password_require_number',
+                'share_password_require_symbol',
+            ])
             ->orWhere('key', 'detect_browser_language')
             ->get();
 

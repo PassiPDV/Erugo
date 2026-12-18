@@ -32,6 +32,7 @@ import { useTranslate } from '@tolgee/vue'
 import { useToast } from 'vue-toastification'
 import { store, emitter } from '../store'
 import DirectoryItem from './directory-item.vue'
+import { lastSharePassword, copyText } from '../lib/lastSharePassword'
 import SlideUpSheet from './SlideUpSheet.vue'
 import ExpiryPicker from './ExpiryPicker.vue'
 import { expiryDateFrom, maxExpiryDays } from '../lib/expiry'
@@ -552,6 +553,9 @@ const doTusUpload = async (uploadId) => {
         } else {
           // Clear the interrupted upload state on successful completion
           clearUploadState()
+          // Show the password once more after the upload (share panel or the
+          // guest thank-you page): it is stored hashed and can't be shown later
+          lastSharePassword.value = sharePassword.value
           if (store.isGuest()) {
             thankGuestForUpload()
           } else {
@@ -619,6 +623,22 @@ const showSharePanel = (url) => {
   sharePanelVisible.value = true
   shareUrl.value = url
 }
+
+// The share panel shows the password of the share just created, once
+const showPanelPassword = ref(false)
+const panelPasswordCopied = ref(false)
+const copyPanelPassword = async () => {
+  if (await copyText(lastSharePassword.value)) {
+    panelPasswordCopied.value = true
+    setTimeout(() => (panelPasswordCopied.value = false), 1200)
+  }
+}
+watch(sharePanelVisible, (visible) => {
+  if (!visible) {
+    showPanelPassword.value = false
+    lastSharePassword.value = ''
+  }
+})
 
 const showCopySuccess = ref(false)
 
@@ -1035,6 +1055,28 @@ const fileTree = computed(() => filesByDirectory(uploadBasket.value))
           <Copy v-else />
         </button>
       </div>
+      <template v-if="lastSharePassword">
+        <div class="sharePanel-title sharePanel-password-title">{{ $t('uploader.share_password_title') }}</div>
+        <div class="sharePanel-url sharePanel-password">
+          <span class="password-value">{{ showPanelPassword ? lastSharePassword : '••••••••••••' }}</span>
+          <span class="sharePanel-password-buttons">
+            <button
+              class="sharePanel-copy-button icon-only"
+              :title="showPanelPassword ? $t('uploader.hide_password') : $t('uploader.show_password')"
+              :aria-label="showPanelPassword ? $t('uploader.hide_password') : $t('uploader.show_password')"
+              @click="showPanelPassword = !showPanelPassword"
+            >
+              <EyeOff v-if="showPanelPassword" />
+              <Eye v-else />
+            </button>
+            <button class="sharePanel-copy-button icon-only" :title="$t('uploader.copy_password')" :aria-label="$t('uploader.copy_password')" @click="copyPanelPassword">
+              <Check v-if="panelPasswordCopied" />
+              <Copy v-else />
+            </button>
+          </span>
+        </div>
+        <p class="sharePanel-hint">{{ $t('uploader.share_password_hint') }}</p>
+      </template>
     </div>
   </div>
 
@@ -1225,6 +1267,24 @@ const fileTree = computed(() => filesByDirectory(uploadBasket.value))
     gap: 8px;
     overflow-wrap: anywhere;
     button { flex: none; }
+  }
+
+  .sharePanel-password-title { margin-top: 14px; }
+
+  .sharePanel-password {
+    .password-value {
+      flex: 1;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      letter-spacing: 0.04em;
+    }
+    .sharePanel-password-buttons { display: inline-flex; gap: 4px; flex: none; }
+  }
+
+  .sharePanel-hint {
+    margin: 8px 0 0;
+    font-size: 13px;
+    opacity: 0.8;
+    text-align: left;
   }
 }
 

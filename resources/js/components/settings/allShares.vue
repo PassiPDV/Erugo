@@ -9,6 +9,7 @@ import { useConfirmDialog } from '../../composables/useConfirmDialog'
 import ShareList from '../ShareList.vue'
 import SettingsLoading from './SettingsLoading.vue'
 import PendingShares from './PendingShares.vue'
+import PasswordLockouts from './PasswordLockouts.vue'
 
 const { t } = useTranslate()
 const toast = useToast()
@@ -58,6 +59,7 @@ defineExpose({ setUserFilter, loadShares })
 <template>
   <div class="all-shares">
     <SettingsLoading :ready="loaded" :loading="loading" variant="table">
+      <PasswordLockouts />
       <ShareList
         v-model:show-deleted="showDeleted"
         v-model:owner="owner"

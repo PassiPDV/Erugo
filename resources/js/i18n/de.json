@@ -448,7 +448,9 @@
   "full_name": "Vollständiger Name",
   "guest": {
     "upload_success": "Upload erfolgreich!",
-    "upload_success_message": "Die Person, die diese Dateien angefordert hat, erhält eine E-Mail mit einem Download-Link."
+    "upload_success_message": "Die Person, die diese Dateien angefordert hat, erhält eine E-Mail mit einem Download-Link.",
+    "password_title": "Passwort für diese Dateien",
+    "password_hint": "Geben Sie dieses Passwort der Person, die Sie um die Dateien gebeten hat. Sie braucht es zum Herunterladen. Nach dem Verlassen dieser Seite kann es nicht mehr angezeigt werden."
   },
   "invite": {
     "labels": {
@@ -898,7 +900,16 @@
       "bulk_requested": "{count, plural, one {# Freigabe} other {# Freigaben}} zur Löschung vorgemerkt",
       "bulk_deleted": "{count, plural, one {# Freigabe} other {# Freigaben}} gelöscht ({size})",
       "bulk_failed": "{count, plural, one {# Freigabe konnte} other {# Freigaben konnten}} nicht gelöscht werden",
-      "bulk_error": "Die Freigaben konnten nicht gelöscht werden"
+      "bulk_error": "Die Freigaben konnten nicht gelöscht werden",
+      "lockouts_title": "Gesperrte Passworteingaben",
+      "lockouts_hint": "Zu viele falsche Passwörter. IP-Adressen werden nicht gespeichert.",
+      "lockout_scope_visitor": "Ein Besucher",
+      "lockout_scope_share": "Alle Besucher",
+      "lockout_attempts": "{count, plural, one {# Fehlversuch} other {# Fehlversuche}}",
+      "lockout_until": "gesperrt bis {time}",
+      "lockout_lift": "Sperre aufheben",
+      "lockout_lifted": "Sperre aufgehoben",
+      "lockout_lift_failed": "Die Sperre konnte nicht aufgehoben werden"
     },
     "branding": {
       "background_images": "Hintergrundbilder",
@@ -1608,7 +1619,15 @@
       "share_password_require_uppercase": "Großbuchstabe erforderlich",
       "share_password_require_lowercase": "Kleinbuchstabe erforderlich",
       "share_password_require_number": "Zahl erforderlich",
-      "share_password_require_symbol": "Sonderzeichen erforderlich"
+      "share_password_require_symbol": "Sonderzeichen erforderlich",
+      "trusted_proxies_save_hint": "{peer} wird vertraut, sobald Sie die Einstellungen speichern.",
+      "share_password_lockout": "Schutz vor Passwort-Raten",
+      "share_password_max_attempts": "Erlaubte Fehlversuche pro Besucher",
+      "share_password_lockout_minutes": "Sperrdauer für den Besucher (Minuten)",
+      "share_password_max_attempts_total": "Erlaubte Fehlversuche pro Freigabe, alle Besucher zusammen (0 = aus)",
+      "share_password_total_window_minutes": "Zeitraum und Sperrdauer für die Freigabe (Minuten)",
+      "share_password_lockout_invalid": "Bitte prüfen Sie die Werte beim Schutz vor Passwort-Raten.",
+      "share_password_lockout_description": "Wer so oft innerhalb der Sperrdauer ein falsches Freigabe-Passwort eingibt, kann es bei dieser Freigabe erst nach Ablauf der Sperre erneut versuchen, auch mit dem richtigen Passwort. Geben alle Besucher einer Freigabe zusammen im Zeitraum zu oft ein falsches Passwort ein, wird die Freigabe für diese Zeit für alle gesperrt. Das bremst Raten von vielen Adressen gleichzeitig. Laufende Sperren stehen unter „Alle Freigaben“ und lassen sich dort aufheben. IP-Adressen werden nicht gespeichert."
     },
     "system_auth_provider_info_link": "Über {name}",
     "table": {
@@ -2008,7 +2027,9 @@
       "too_many_attempts": "Zu viele falsche Passwörter. Bitte versuchen Sie es später erneut.",
       "password_required": "Sie müssen das Passwort eingeben, um diese Freigabe herunterzuladen.",
       "password_required_short": "Passwort eingeben",
-      "unlock": "Entsperren"
+      "unlock": "Entsperren",
+      "too_many_attempts_short": "Zu viele falsche Passwörter. Bitte warten Sie einen Moment und versuchen Sie es erneut.",
+      "too_many_attempts_wait": "Zu viele falsche Passwörter. Sie können es in {time} erneut versuchen."
     },
     "download_limit_reached": "Downloadlimit erreicht",
     "download_limit_reached.message": "Das Downloadlimit dieser Freigabe ist erreicht. Bitten Sie die Person, die die Freigabe erstellt hat, das Limit zu erhöhen.",
@@ -2082,7 +2103,6 @@
       "title": "Unterbrochener Upload",
       "total_size": "Gesamtgröße"
     },
-    "password_cancel": "Abbrechen",
     "password_confirmation_required": "Passwortbestätigung erforderlich",
     "password_mandatory": "Jede Freigabe benötigt ein Passwort. Bitte legen Sie vor dem Hochladen eines fest.",
     "password_mismatch": "Passwörter stimmen nicht überein",
@@ -2113,7 +2133,11 @@
       "lowercase": "Ein Kleinbuchstabe",
       "number": "Eine Zahl",
       "symbol": "Ein Sonderzeichen"
-    }
+    },
+    "copy_link": "Link kopieren",
+    "password_copied": "Passwort kopiert",
+    "share_password_title": "Passwort",
+    "share_password_hint": "Senden Sie das Passwort getrennt vom Link, zum Beispiel per Telefon oder SMS. Nach dem Schließen dieses Fensters kann es nicht mehr angezeigt werden."
   },
   "uploading": {
     "files": "{value, plural, one {# Datei wird hochgeladen} other {# Dateien werden hochgeladen}}"

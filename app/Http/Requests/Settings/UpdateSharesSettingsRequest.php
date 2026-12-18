@@ -32,6 +32,10 @@ class UpdateSharesSettingsRequest extends FormRequest
             'share_password_require_lowercase' => 'sometimes|boolean',
             'share_password_require_number' => 'sometimes|boolean',
             'share_password_require_symbol' => 'sometimes|boolean',
+            'share_password_max_attempts' => 'sometimes|integer|min:1|max:1000',
+            'share_password_lockout_minutes' => 'sometimes|integer|min:1|max:1440',
+            'share_password_max_attempts_total' => 'sometimes|integer|min:0|max:100000',
+            'share_password_total_window_minutes' => 'sometimes|integer|min:1|max:1440',
         ];
     }
 

@@ -448,7 +448,9 @@
   "full_name": "Volledige naam",
   "guest": {
     "upload_success": "Uploaden gelukt!",
-    "upload_success_message": "De persoon die deze bestanden heeft aangevraagd, ontvangt een e-mail met een downloadlink."
+    "upload_success_message": "De persoon die deze bestanden heeft aangevraagd, ontvangt een e-mail met een downloadlink.",
+    "password_title": "Wachtwoord voor deze bestanden",
+    "password_hint": "Geef dit wachtwoord aan de persoon die je om de bestanden heeft gevraagd: die heeft het nodig om ze te downloaden. Na het verlaten van deze pagina kan het niet meer worden getoond."
   },
   "invite": {
     "labels": {
@@ -898,7 +900,16 @@
       "bulk_requested": "{count, plural, one {# deling} other {# delingen}} gemarkeerd voor verwijdering",
       "bulk_deleted": "{count, plural, one {# deling} other {# delingen}} verwijderd ({size})",
       "bulk_failed": "{count, plural, one {# deling kon} other {# delingen konden}} niet worden verwijderd",
-      "bulk_error": "De delingen konden niet worden verwijderd"
+      "bulk_error": "De delingen konden niet worden verwijderd",
+      "lockouts_title": "Geblokkeerde wachtwoordinvoer",
+      "lockouts_hint": "Te veel foute wachtwoorden. Er worden geen IP-adressen opgeslagen.",
+      "lockout_scope_visitor": "Eén bezoeker",
+      "lockout_scope_share": "Alle bezoekers",
+      "lockout_attempts": "{count, plural, one {# foute poging} other {# foute pogingen}}",
+      "lockout_until": "geblokkeerd tot {time}",
+      "lockout_lift": "Blokkade opheffen",
+      "lockout_lifted": "Blokkade opgeheven",
+      "lockout_lift_failed": "De blokkade kon niet worden opgeheven"
     },
     "branding": {
       "background_images": "Achtergrondafbeeldingen",
@@ -1608,7 +1619,15 @@
       "share_password_require_uppercase": "Hoofdletter verplicht",
       "share_password_require_lowercase": "Kleine letter verplicht",
       "share_password_require_number": "Cijfer verplicht",
-      "share_password_require_symbol": "Speciaal teken verplicht"
+      "share_password_require_symbol": "Speciaal teken verplicht",
+      "trusted_proxies_save_hint": "{peer} wordt vertrouwd zodra je de instellingen opslaat.",
+      "share_password_lockout": "Bescherming tegen het raden van wachtwoorden",
+      "share_password_max_attempts": "Toegestane foute pogingen per bezoeker",
+      "share_password_lockout_minutes": "Blokkeerduur voor de bezoeker (minuten)",
+      "share_password_max_attempts_total": "Toegestane foute pogingen per deling, alle bezoekers samen (0 = uit)",
+      "share_password_total_window_minutes": "Periode en blokkeerduur voor de deling (minuten)",
+      "share_password_lockout_invalid": "Controleer de waarden voor de bescherming tegen het raden van wachtwoorden.",
+      "share_password_lockout_description": "Een bezoeker die binnen de blokkeerduur zo vaak een fout wachtwoord invoert, kan het bij die deling pas opnieuw proberen als de blokkade voorbij is, zelfs met het juiste wachtwoord. Als alle bezoekers van een deling samen binnen de periode te vaak een fout wachtwoord invoeren, wordt de deling voor die tijd voor iedereen geblokkeerd. Dat remt raden vanaf veel adressen tegelijk. Lopende blokkades staan onder Alle delingen en kunnen daar worden opgeheven. Er worden geen IP-adressen opgeslagen."
     },
     "system_auth_provider_info_link": "Over {name}",
     "table": {
@@ -2008,7 +2027,9 @@
       "too_many_attempts": "Te veel verkeerde wachtwoorden. Probeer het later opnieuw.",
       "password_required": "Voer het wachtwoord in om de bestanden te downloaden.",
       "password_required_short": "Wachtwoord invoeren",
-      "unlock": "Ontgrendelen"
+      "unlock": "Ontgrendelen",
+      "too_many_attempts_short": "Te veel onjuiste wachtwoorden. Wacht even en probeer het opnieuw.",
+      "too_many_attempts_wait": "Te veel foute wachtwoorden. Je kunt het over {time} opnieuw proberen."
     },
     "download_limit_reached": "Downloadlimiet bereikt",
     "download_limit_reached.message": "De downloadlimiet voor deze deellink is bereikt. Vraag degene die de link heeft gemaakt om de limiet te verhogen.",
@@ -2082,7 +2103,6 @@
       "title": "Onderbroken upload",
       "total_size": "Totale grootte"
     },
-    "password_cancel": "Annuleren",
     "password_confirmation_required": "Wachtwoordbevestiging vereist",
     "password_mandatory": "Elke share heeft een wachtwoord nodig. Stel er een in voordat je uploadt.",
     "password_mismatch": "Wachtwoorden komen niet overeen",
@@ -2113,7 +2133,11 @@
       "lowercase": "Een kleine letter",
       "number": "Een cijfer",
       "symbol": "Een speciaal teken"
-    }
+    },
+    "copy_link": "Link kopiëren",
+    "password_copied": "Wachtwoord gekopieerd",
+    "share_password_title": "Wachtwoord",
+    "share_password_hint": "Stuur het wachtwoord apart van de link, bijvoorbeeld telefonisch of per sms. Na het sluiten van dit venster kan het niet meer worden getoond."
   },
   "uploading": {
     "files": "{value, plural, one {# bestand wordt geüpload} other {# bestanden worden geüpload}}"

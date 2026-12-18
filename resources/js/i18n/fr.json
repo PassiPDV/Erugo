@@ -448,7 +448,9 @@
   "full_name": "Nom complet",
   "guest": {
     "upload_success": "Envoi réussi !",
-    "upload_success_message": "La personne qui a demandé ces fichiers recevra un e-mail avec un lien de téléchargement."
+    "upload_success_message": "La personne qui a demandé ces fichiers recevra un e-mail avec un lien de téléchargement.",
+    "password_title": "Mot de passe de ces fichiers",
+    "password_hint": "Transmettez ce mot de passe à la personne qui vous a demandé les fichiers : elle en a besoin pour les télécharger. Il ne pourra plus être affiché une fois cette page quittée."
   },
   "invite": {
     "labels": {
@@ -748,7 +750,16 @@
       "bulk_requested": "{count, plural, one {# partage marqué} other {# partages marqués}} pour suppression",
       "bulk_deleted": "{count, plural, one {# partage supprimé} other {# partages supprimés}} ({size})",
       "bulk_failed": "{count, plural, one {# partage n’a pas pu être supprimé} other {# partages n’ont pas pu être supprimés}}",
-      "bulk_error": "Les partages n’ont pas pu être supprimés"
+      "bulk_error": "Les partages n’ont pas pu être supprimés",
+      "lockouts_title": "Saisies de mot de passe bloquées",
+      "lockouts_hint": "Trop de mots de passe erronés. Aucune adresse IP n’est enregistrée.",
+      "lockout_scope_visitor": "Un visiteur",
+      "lockout_scope_share": "Tous les visiteurs",
+      "lockout_attempts": "{count, plural, one {# tentative erronée} other {# tentatives erronées}}",
+      "lockout_until": "bloqué jusqu’à {time}",
+      "lockout_lift": "Lever le blocage",
+      "lockout_lifted": "Blocage levé",
+      "lockout_lift_failed": "Le blocage n’a pas pu être levé"
     },
     "branding": {
       "background_images": "Images d’arrière-plan",
@@ -1414,7 +1425,15 @@
       "share_password_require_uppercase": "Exiger une majuscule",
       "share_password_require_lowercase": "Exiger une minuscule",
       "share_password_require_number": "Exiger un chiffre",
-      "share_password_require_symbol": "Exiger un caractère spécial"
+      "share_password_require_symbol": "Exiger un caractère spécial",
+      "trusted_proxies_save_hint": "{peer} sera approuvé dès que vous enregistrerez les paramètres.",
+      "share_password_lockout": "Protection contre la devinette de mots de passe",
+      "share_password_max_attempts": "Tentatives erronées autorisées par visiteur",
+      "share_password_lockout_minutes": "Durée du blocage du visiteur (minutes)",
+      "share_password_max_attempts_total": "Tentatives erronées autorisées par partage, tous visiteurs confondus (0 = désactivé)",
+      "share_password_total_window_minutes": "Période et durée du blocage du partage (minutes)",
+      "share_password_lockout_invalid": "Veuillez vérifier les valeurs de la protection contre la devinette de mots de passe.",
+      "share_password_lockout_description": "Un visiteur qui saisit ce nombre de mots de passe erronés pendant la durée du blocage ne peut plus réessayer sur ce partage avant la fin du blocage, même avec le bon mot de passe. Si l’ensemble des visiteurs d’un partage se trompent trop souvent pendant la période, le partage est bloqué pour tous pendant ce temps, ce qui freine les tentatives depuis de nombreuses adresses. Les blocages en cours figurent sous Tous les partages, où ils peuvent être levés. Aucune adresse IP n’est enregistrée."
     },
     "system_auth_provider_info_link": "À propos de {name}",
     "table": {
@@ -1855,7 +1874,9 @@
       "too_many_attempts": "Trop de mots de passe incorrects. Veuillez réessayer plus tard.",
       "password_required": "Saisissez le mot de passe pour télécharger ce partage.",
       "password_required_short": "Entrez le mot de passe",
-      "unlock": "Déverrouiller"
+      "unlock": "Déverrouiller",
+      "too_many_attempts_short": "Trop de mots de passe incorrects. Veuillez patienter un instant puis réessayer.",
+      "too_many_attempts_wait": "Trop de mots de passe erronés. Vous pourrez réessayer dans {time}."
     },
     "download_limit_reached": "Limite de téléchargement atteinte",
     "download_limit_reached.message": "Ce partage a atteint sa limite de téléchargements. Demandez à son propriétaire d’augmenter la limite.",
@@ -1932,7 +1953,6 @@
       "title": "Envoi interrompu",
       "total_size": "Taille totale"
     },
-    "password_cancel": "Annuler",
     "password_confirmation_required": "Confirmation du mot de passe requise",
     "password_mandatory": "Chaque partage nécessite un mot de passe. Veuillez en définir un avant l'envoi.",
     "password_mismatch": "Les mots de passe ne correspondent pas",
@@ -1963,7 +1983,11 @@
       "lowercase": "Une minuscule",
       "number": "Un chiffre",
       "symbol": "Un caractère spécial"
-    }
+    },
+    "copy_link": "Copier le lien",
+    "password_copied": "Mot de passe copié",
+    "share_password_title": "Mot de passe",
+    "share_password_hint": "Envoyez le mot de passe séparément du lien, par exemple par téléphone ou SMS. Il ne pourra plus être affiché une fois cette fenêtre fermée."
   },
   "uploading": {
     "files": "{value, plural, one {Envoi de # fichier} other {Envoi de # fichiers}}"
