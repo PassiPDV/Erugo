@@ -422,7 +422,7 @@ const sortLabel = (key) => t.value('settings.allShares.sort.' + key)
           :aria-label="$t('settings.allShares.sort_by')"
           @change="setSortKey($event.target.value)"
         >
-          <option v-for="key in SHARE_SORTS" :key="key" :value="key">{{ $t('settings.allShares.sort_by') }}: {{ sortLabel(key) }}</option>
+          <option v-for="key in SHARE_SORTS" :key="key" :value="key">{{ sortLabel(key) }}</option>
         </select>
         <button
           type="button"
@@ -434,20 +434,10 @@ const sortLabel = (key) => t.value('settings.allShares.sort.' + key)
           <ArrowUp v-if="sort.dir === 'asc'" aria-hidden="true" />
           <ArrowDown v-else aria-hidden="true" />
         </button>
-        <button
-          type="button"
-          class="storage-toggle"
-          :aria-expanded="showStorageByUser"
-          :title="$t('settings.allShares.storage_by_user')"
-          @click="showStorageByUser = !showStorageByUser"
-        >
-          <HardDrive aria-hidden="true" />
-          <span>{{ $t('settings.allShares.storage_by_user') }}</span>
-        </button>
       </div>
     </ListToolbar>
 
-    <div v-if="allUsers && showStorageByUser && storageByUser.length" class="storage-by-user">
+    <div v-if="allUsers && showStorageByUser && storageByUser.length" id="storage-by-user" class="storage-by-user">
       <p class="storage-hint">{{ $t('settings.allShares.storage_by_user_hint') }}</p>
       <button v-for="entry in storageByUser" :key="entry.key" type="button" class="storage-row" @click="showUserShares(entry)">
         <span class="storage-user">
@@ -521,6 +511,17 @@ const sortLabel = (key) => t.value('settings.allShares.sort.' + key)
         {{ $t('settings.myShares.count', { count: visibleShares.length }) }}
         <template v-if="visibleShares.length"> · {{ niceFileSize(totalSize) }}</template>
       </span>
+      <button
+        v-if="allUsers && storageByUser.length"
+        type="button"
+        class="sp-link-button storage-toggle"
+        aria-controls="storage-by-user"
+        :aria-expanded="showStorageByUser"
+        @click="showStorageByUser = !showStorageByUser"
+      >
+        <HardDrive aria-hidden="true" />
+        {{ $t('settings.allShares.storage_by_user') }}
+      </button>
       <label class="sp-check">
         <input
           type="checkbox"
@@ -595,13 +596,13 @@ const sortLabel = (key) => t.value('settings.allShares.sort.' + key)
   display: flex;
   align-items: center;
   gap: 6px;
-  flex: 1 1 260px;
+  flex: 1 1 300px;
   min-width: 0;
 
   .sp-select {
     flex: 1 1 auto;
-    min-width: 0;
-    max-width: 240px;
+    min-width: 170px;
+    max-width: 280px;
     border-radius: 9px;
     border-color: var(--sp-card-line);
   }
@@ -623,12 +624,21 @@ const sortLabel = (key) => t.value('settings.allShares.sort.' + key)
 
     svg { width: 16px; height: 16px; margin: 0; }
     &:hover { background: var(--sp-card-hover); }
-    &[aria-expanded='true'] { color: var(--sp-accent); border-color: var(--sp-accent-line); background: var(--sp-accent-soft); }
   }
 }
 
-@container (max-width: 640px) {
-  .storage-toggle span { display: none; }
+// Opens the storage overview from the footer, next to the totals
+.storage-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-right: auto;
+  font-size: 13px;
+  font-weight: 500;
+  text-decoration: none;
+
+  svg { width: 15px; height: 15px; margin: 0; }
+  &:hover, &[aria-expanded='true'] { text-decoration: underline; text-underline-offset: 3px; }
 }
 
 .storage-by-user {
@@ -643,7 +653,9 @@ const sortLabel = (key) => t.value('settings.allShares.sort.' + key)
 
 .storage-row {
   display: grid;
-  grid-template-columns: minmax(0, 1.2fr) minmax(60px, 1fr) auto auto;
+  width: 100%;
+  box-sizing: border-box;
+  grid-template-columns: minmax(120px, 240px) minmax(60px, 1fr) auto auto;
   align-items: center;
   gap: 12px;
   margin: 0;
