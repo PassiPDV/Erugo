@@ -40,3 +40,30 @@ export function matchingShareRows(shares, search, includeOwner = false) {
   }
   return rows
 }
+
+// All Shares sorting. Names start A-Z; sizes, counts and dates start with
+// the biggest or newest, expiry with the soonest.
+export const SHARE_SORTS = ['created', 'size', 'downloads', 'expires', 'name', 'owner']
+export const defaultSortDirection = (key) => (['name', 'owner', 'expires'].includes(key) ? 'asc' : 'desc')
+
+const timeOf = (value) => {
+  const ms = value ? new Date(value).getTime() : NaN
+  return Number.isNaN(ms) ? null : ms
+}
+const lower = (value) => (value || '').toString().toLocaleLowerCase()
+
+const compareRows = {
+  created: (a, b) => (timeOf(a.share.created_at) || 0) - (timeOf(b.share.created_at) || 0),
+  // Shares that never expire count as the latest expiry
+  expires: (a, b) => (timeOf(a.share.expires_at) ?? Infinity) - (timeOf(b.share.expires_at) ?? Infinity) || 0,
+  size: (a, b) => a.size - b.size,
+  downloads: (a, b) => (Number(a.share.download_count) || 0) - (Number(b.share.download_count) || 0),
+  name: (a, b) => lower(shareTitle(a.share)).localeCompare(lower(shareTitle(b.share))),
+  owner: (a, b) => lower(a.share.user_name || a.share.user_email).localeCompare(lower(b.share.user_name || b.share.user_email))
+}
+
+export function sortShareRows(rows, sort) {
+  const compare = compareRows[sort?.key] || compareRows.created
+  const direction = sort?.dir === 'asc' ? 1 : -1
+  return [...rows].sort((a, b) => direction * compare(a, b) || b.share.id - a.share.id)
+}

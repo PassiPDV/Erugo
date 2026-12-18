@@ -28,9 +28,12 @@ const props = defineProps({
   match: { type: String, default: '' },
   widget: Boolean,
   showOwner: Boolean,
-  menuItems: { type: Array, required: true }
+  menuItems: { type: Array, required: true },
+  // All Shares: a checkbox to pick the share for deleting several at once
+  selectable: Boolean,
+  selected: Boolean
 })
-defineEmits(['copy', 'extend', 'limit'])
+defineEmits(['copy', 'extend', 'limit', 'update:selected'])
 
 const expanded = ref(false)
 const detailsId = useId()
@@ -60,8 +63,16 @@ const cover = computed(() => {
 </script>
 
 <template>
-  <li class="share-row" :class="{ expanded, widget, 'with-owner': showOwner }">
+  <li class="share-row" :class="{ expanded, widget, 'with-owner': showOwner, selectable, selected }">
     <div class="summary">
+      <input
+        v-if="selectable"
+        type="checkbox"
+        class="select-box"
+        :checked="selected"
+        :aria-label="$t('settings.allShares.select_share', { name: title })"
+        @change="$emit('update:selected', $event.target.checked)"
+      />
       <button
         type="button"
         class="identity"
@@ -245,6 +256,25 @@ const cover = computed(() => {
   gap: 16px;
   padding: 23px var(--list-gutter);
 }
+
+// All Shares: the selection checkbox sits in the row's left gutter
+.selectable .summary {
+  position: relative;
+  padding-left: calc(var(--list-gutter) + 30px);
+}
+
+.select-box {
+  position: absolute;
+  left: var(--list-gutter);
+  top: 37px;
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--sp-accent);
+  cursor: pointer;
+}
+
+.selected { background: color-mix(in srgb, var(--sp-accent) 6%, transparent); }
 
 .identity, .limit-button {
   padding: 0;
