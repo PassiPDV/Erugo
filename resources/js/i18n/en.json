@@ -1732,7 +1732,15 @@
       "sign_out_confirm": "Sign {name} out on every device? Uploads in progress stop, and they have to sign in again.",
       "signed_out_success": "{name} has been signed out.",
       "sign_out_failed": "Couldn't sign the user out.",
-      "cannot_sign_out_yourself": "Use the normal sign-out to end your own session."
+      "cannot_sign_out_yourself": "Use the normal sign-out to end your own session.",
+      "sort_by": "Sort users",
+      "sort": {
+        "online": "Online first",
+        "activity": "Last active",
+        "name": "Name (A–Z)",
+        "email": "Email (A–Z)",
+        "created": "Newest first"
+      }
     },
     "nav": {
       "settings": "Settings",

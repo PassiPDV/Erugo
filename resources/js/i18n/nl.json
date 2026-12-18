@@ -1732,7 +1732,15 @@
       "sign_out_confirm": "{name} op alle apparaten afmelden? Lopende uploads stoppen en opnieuw aanmelden is nodig.",
       "signed_out_success": "{name} is afgemeld.",
       "sign_out_failed": "Kon de gebruiker niet afmelden.",
-      "cannot_sign_out_yourself": "Gebruik de gewone afmeldknop om je eigen sessie te beëindigen."
+      "cannot_sign_out_yourself": "Gebruik de gewone afmeldknop om je eigen sessie te beëindigen.",
+      "sort_by": "Gebruikers sorteren",
+      "sort": {
+        "online": "Online eerst",
+        "activity": "Laatst actief",
+        "name": "Naam (A–Z)",
+        "email": "E-mail (A–Z)",
+        "created": "Nieuwste eerst"
+      }
     },
     "nav": {
       "settings": "Instellingen",
