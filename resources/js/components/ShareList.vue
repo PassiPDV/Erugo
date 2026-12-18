@@ -4,7 +4,8 @@ import { useSetting } from '../composables/useSetting'
 import {
   expireShare,
   requestShareDeletion,
-  purgeShare
+  purgeShare,
+  bulkDeleteShares
 } from '../api'
 import {
   SquareArrowOutUpRight,
@@ -18,11 +19,15 @@ import {
   FilePlus2,
   Copy,
   Link2,
-  Search
+  Search,
+  ArrowUp,
+  ArrowDown,
+  HardDrive,
+  X
 } from 'lucide-vue-next'
 import { useToast } from 'vue-toastification'
 import { niceFileSize } from '../utils'
-import { matchingShareRows, shareLabel } from '../lib/shareList'
+import { matchingShareRows, shareLabel, sortShareRows, SHARE_SORTS, defaultSortDirection } from '../lib/shareList'
 import ListToolbar from './ListToolbar.vue'
 import ShareRow from './ShareRow.vue'
 import DownloadLimitSheet from './DownloadLimitSheet.vue'
@@ -85,9 +90,129 @@ const filters = computed(() => {
   return Object.entries(labels).map(([key, label]) => ({ key, label, count: counts[key] }))
 })
 
-const visibleShares = computed(() =>
-  matchingShares.value.filter((row) => statusFilter.value === 'all' || row.status === statusFilter.value)
-)
+// All Shares: sorting, remembered in this browser. Largest first finds what
+// takes up the most space.
+const SORT_STORAGE_KEY = 'erugo_all_shares_sort'
+const readSort = () => {
+  try {
+    const saved = JSON.parse(localStorage.getItem(SORT_STORAGE_KEY) || 'null')
+    if (saved && SHARE_SORTS.includes(saved.key) && ['asc', 'desc'].includes(saved.dir)) return saved
+  } catch {
+    // storage unavailable or unreadable: use the default
+  }
+  return { key: 'created', dir: 'desc' }
+}
+const sort = ref(readSort())
+const saveSort = () => {
+  try {
+    localStorage.setItem(SORT_STORAGE_KEY, JSON.stringify(sort.value))
+  } catch {
+    // not remembered, that's fine
+  }
+}
+const setSortKey = (key) => {
+  sort.value = { key, dir: defaultSortDirection(key) }
+  saveSort()
+}
+const toggleSortDirection = () => {
+  sort.value = { ...sort.value, dir: sort.value.dir === 'asc' ? 'desc' : 'asc' }
+  saveSort()
+}
+
+const visibleShares = computed(() => {
+  const rows = matchingShares.value.filter((row) => statusFilter.value === 'all' || row.status === statusFilter.value)
+  return allUsers.value ? sortShareRows(rows, sort.value) : rows
+})
+
+// All Shares: storage per user, biggest first (deleted shares hold no files)
+const showStorageByUser = ref(false)
+const storageByUser = computed(() => {
+  const perUser = new Map()
+  for (const row of matchShareSizes.value) {
+    const share = row.share
+    if (share.deleted) continue
+    const key = share.user_email || share.user_name || '?'
+    const entry = perUser.get(key) || { key, name: share.user_name, email: share.user_email, count: 0, size: 0 }
+    entry.count += 1
+    entry.size += row.size
+    perUser.set(key, entry)
+  }
+  return [...perUser.values()].sort((a, b) => b.size - a.size)
+})
+const matchShareSizes = computed(() => matchingShareRows(listedShares.value, '', allUsers.value))
+const largestUserSize = computed(() => Math.max(1, ...storageByUser.value.map((entry) => entry.size)))
+const showUserShares = (entry) => {
+  const user = (props.users || []).find((candidate) => candidate.email && candidate.email === entry.email)
+  if (user) {
+    owner.value = user.id
+    search.value = ''
+  } else {
+    search.value = entry.email || entry.name || ''
+  }
+  statusFilter.value = 'all'
+  setSortKey('size')
+  showStorageByUser.value = false
+}
+
+// All Shares: select several shares and delete them in one go
+const selectedIds = ref(new Set())
+const selectableRows = computed(() => visibleShares.value.filter((row) => !row.share.deleted))
+const selectedRows = computed(() => selectableRows.value.filter((row) => selectedIds.value.has(row.share.id)))
+const selectedSize = computed(() => selectedRows.value.reduce((total, row) => total + row.size, 0))
+const allSelected = computed(() => selectableRows.value.length > 0 && selectedRows.value.length === selectableRows.value.length)
+const toggleSelected = (share, on) => {
+  const next = new Set(selectedIds.value)
+  on ? next.add(share.id) : next.delete(share.id)
+  selectedIds.value = next
+}
+const toggleAll = (on) => {
+  selectedIds.value = on ? new Set(selectableRows.value.map((row) => row.share.id)) : new Set()
+}
+const clearSelection = () => {
+  selectedIds.value = new Set()
+}
+// Shares that drop out of the list (filtered, deleted) are no longer selected
+watch(selectableRows, (rows) => {
+  const shown = new Set(rows.map((row) => row.share.id))
+  if ([...selectedIds.value].some((id) => !shown.has(id))) {
+    selectedIds.value = new Set([...selectedIds.value].filter((id) => shown.has(id)))
+  }
+})
+
+const bulkWorking = ref(false)
+const bulkDelete = async (mode) => {
+  const rows = selectedRows.value
+  if (!rows.length || bulkWorking.value) return
+  const count = rows.length
+  const size = niceFileSize(selectedSize.value)
+  const confirmation = await confirmDialog.show({
+    title: t.value(mode === 'immediate' ? 'settings.allShares.bulk_delete_now' : 'settings.allShares.bulk_request'),
+    message: t.value(mode === 'immediate' ? 'settings.allShares.bulk_delete_prompt' : 'settings.allShares.bulk_request_confirm', { count, size }),
+    okText: t.value(mode === 'immediate' ? 'settings.allShares.bulk_delete_now' : 'settings.allShares.bulk_request'),
+    cancelText: t.value('settings.cancel'),
+    requiredText: mode === 'immediate' ? 'DELETE' : undefined
+  })
+  if (!confirmation) return
+  bulkWorking.value = true
+  try {
+    const result = await bulkDeleteShares(rows.map((row) => row.share.id), mode, mode === 'immediate' ? 'DELETE' : null)
+    if (mode === 'immediate') {
+      toast.success(t.value('settings.allShares.bulk_deleted', { count: result.deleted.length, size: niceFileSize(result.freed_bytes) }))
+    } else {
+      toast.success(t.value('settings.allShares.bulk_requested', { count: result.requested.length }))
+    }
+    if (result.failed?.length) {
+      toast.error(t.value('settings.allShares.bulk_failed', { count: result.failed.length }))
+    }
+    clearSelection()
+    emit('refresh')
+  } catch (error) {
+    console.error(error)
+    toast.error(t.value('settings.allShares.bulk_error'))
+  } finally {
+    bulkWorking.value = false
+  }
+}
 
 const totalSize = computed(() => visibleShares.value.reduce((total, row) => total + row.size, 0))
 
@@ -246,6 +371,8 @@ const clearFilters = () => {
   statusFilter.value = 'all'
   if (allUsers.value) owner.value = null
 }
+
+const sortLabel = (key) => t.value('settings.allShares.sort.' + key)
 </script>
 
 <template>
@@ -288,7 +415,57 @@ const clearFilters = () => {
           {{ user.name }} ({{ user.email }})
         </option>
       </select>
+      <div v-if="allUsers" class="sort-control">
+        <select
+          :value="sort.key"
+          class="sp-select"
+          :aria-label="$t('settings.allShares.sort_by')"
+          @change="setSortKey($event.target.value)"
+        >
+          <option v-for="key in SHARE_SORTS" :key="key" :value="key">{{ $t('settings.allShares.sort_by') }}: {{ sortLabel(key) }}</option>
+        </select>
+        <button
+          type="button"
+          class="sort-direction"
+          :title="$t(sort.dir === 'asc' ? 'settings.allShares.sort_ascending' : 'settings.allShares.sort_descending')"
+          :aria-label="$t(sort.dir === 'asc' ? 'settings.allShares.sort_ascending' : 'settings.allShares.sort_descending')"
+          @click="toggleSortDirection"
+        >
+          <ArrowUp v-if="sort.dir === 'asc'" aria-hidden="true" />
+          <ArrowDown v-else aria-hidden="true" />
+        </button>
+        <button
+          type="button"
+          class="storage-toggle"
+          :aria-expanded="showStorageByUser"
+          :title="$t('settings.allShares.storage_by_user')"
+          @click="showStorageByUser = !showStorageByUser"
+        >
+          <HardDrive aria-hidden="true" />
+          <span>{{ $t('settings.allShares.storage_by_user') }}</span>
+        </button>
+      </div>
     </ListToolbar>
+
+    <div v-if="allUsers && showStorageByUser && storageByUser.length" class="storage-by-user">
+      <p class="storage-hint">{{ $t('settings.allShares.storage_by_user_hint') }}</p>
+      <button v-for="entry in storageByUser" :key="entry.key" type="button" class="storage-row" @click="showUserShares(entry)">
+        <span class="storage-user">
+          <strong>{{ entry.name || entry.email }}</strong>
+          <small v-if="entry.name && entry.email">{{ entry.email }}</small>
+        </span>
+        <span class="storage-bar" aria-hidden="true"><span :style="{ width: `${Math.max(2, (entry.size / largestUserSize) * 100)}%` }"></span></span>
+        <span class="storage-size">{{ niceFileSize(entry.size) }}</span>
+        <span class="storage-count">{{ $t('settings.allShares.share_count', { count: entry.count }) }}</span>
+      </button>
+    </div>
+
+    <div v-if="allUsers && selectableRows.length" class="select-all">
+      <label>
+        <input type="checkbox" :checked="allSelected" :indeterminate="selectedRows.length > 0 && !allSelected" @change="toggleAll($event.target.checked)" />
+        {{ $t('settings.allShares.select_all') }}
+      </label>
+    </div>
 
     <p v-if="widget && loading" role="status" class="sp-empty">{{ $t('upload_layout.side_shares.loading') }}</p>
     <div v-else-if="failed" class="sp-empty">
@@ -306,6 +483,9 @@ const clearFilters = () => {
         :widget="widget"
         :show-owner="allUsers"
         :menu-items="rowMenuItems(share, status)"
+        :selectable="allUsers && !share.deleted"
+        :selected="selectedIds.has(share.id)"
+        @update:selected="toggleSelected(share, $event)"
         @copy="copyShareLink(share)"
         @extend="handleExtendShareClick(share)"
         @limit="limitTarget = share"
@@ -319,6 +499,21 @@ const clearFilters = () => {
     <div v-else class="sp-empty">
       <Rocket />
       <p>{{ $t(allUsers ? 'settings.allShares.noShares' : widget ? 'upload_layout.side_shares.none' : 'settings.noShares') }}</p>
+    </div>
+
+    <div v-if="allUsers && selectedRows.length" class="bulk-bar" role="region" :aria-label="$t('settings.allShares.selected', { count: selectedRows.length, size: niceFileSize(selectedSize) })">
+      <strong>{{ $t('settings.allShares.selected', { count: selectedRows.length, size: niceFileSize(selectedSize) }) }}</strong>
+      <div class="bulk-actions" :inert="bulkWorking">
+        <button type="button" class="secondary" @click="bulkDelete('request')">
+          <Trash2 aria-hidden="true" />{{ $t('settings.allShares.bulk_request') }}
+        </button>
+        <button type="button" class="danger" @click="bulkDelete('immediate')">
+          <OctagonX aria-hidden="true" />{{ $t('settings.allShares.bulk_delete_now') }}
+        </button>
+        <button type="button" class="icon-only secondary" :title="$t('settings.allShares.clear_selection')" :aria-label="$t('settings.allShares.clear_selection')" @click="clearSelection">
+          <X aria-hidden="true" />
+        </button>
+      </div>
     </div>
 
     <div v-if="!widget" class="sp-card-footer">
@@ -393,6 +588,149 @@ const clearFilters = () => {
   margin: 0;
   padding: 0;
   list-style: none;
+}
+
+// All Shares: sorting, storage per user and bulk deletion
+.sort-control {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: 1 1 260px;
+  min-width: 0;
+
+  .sp-select {
+    flex: 1 1 auto;
+    min-width: 0;
+    max-width: 240px;
+    border-radius: 9px;
+    border-color: var(--sp-card-line);
+  }
+
+  button {
+    margin: 0;
+    height: 38px;
+    width: auto;
+    min-width: 38px;
+    padding: 0 10px;
+    gap: 6px;
+    flex: none;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--sp-card-text);
+    background: transparent;
+    border: 1px solid var(--sp-card-line);
+
+    svg { width: 16px; height: 16px; margin: 0; }
+    &:hover { background: var(--sp-card-hover); }
+    &[aria-expanded='true'] { color: var(--sp-accent); border-color: var(--sp-accent-line); background: var(--sp-accent-soft); }
+  }
+}
+
+@container (max-width: 640px) {
+  .storage-toggle span { display: none; }
+}
+
+.storage-by-user {
+  display: grid;
+  gap: 2px;
+  padding: 12px var(--list-gutter) 16px;
+  border-bottom: 1px solid var(--sp-card-line);
+  background: color-mix(in srgb, var(--sp-card-text) 3%, transparent);
+
+  .storage-hint { margin: 0 0 6px; font-size: 13px; opacity: 0.75; }
+}
+
+.storage-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(60px, 1fr) auto auto;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+  padding: 8px 10px;
+  height: auto;
+  border-radius: 8px;
+  text-align: left;
+  font-size: 13px;
+  color: inherit;
+  background: none;
+
+  &:hover, &:focus-visible { background: var(--sp-card-hover); }
+
+  .storage-user {
+    display: grid;
+    min-width: 0;
+    strong, small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    small { opacity: 0.7; }
+  }
+
+  .storage-bar {
+    height: 8px;
+    border-radius: 4px;
+    background: color-mix(in srgb, var(--sp-card-text) 10%, transparent);
+    overflow: hidden;
+
+    span { display: block; height: 100%; border-radius: inherit; background: var(--sp-accent); }
+  }
+
+  .storage-size { font-weight: 600; font-variant-numeric: tabular-nums; }
+  .storage-count { opacity: 0.7; }
+}
+
+@container (max-width: 560px) {
+  .storage-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    .storage-bar { grid-column: 1 / -1; grid-row: 2; }
+    .storage-count { display: none; }
+  }
+}
+
+.select-all {
+  padding: 10px var(--list-gutter);
+  border-bottom: 1px solid var(--sp-card-line);
+  font-size: 13px;
+
+  label { display: inline-flex; align-items: center; gap: 12px; cursor: pointer; }
+  input { width: 18px; height: 18px; margin: 0; accent-color: var(--sp-accent); cursor: pointer; }
+}
+
+.bulk-bar {
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  padding: 12px var(--list-gutter);
+  border-top: 1px solid var(--sp-accent-line);
+  background: color-mix(in srgb, var(--sp-accent) 8%, var(--panel-section-background-color, #fff));
+  font-size: 14px;
+
+  .bulk-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    &[inert] { opacity: 0.6; }
+  }
+
+  button {
+    margin: 0;
+    min-height: 36px;
+    height: auto;
+    width: auto;
+    padding: 6px 12px;
+    gap: 7px;
+    border-radius: 9px;
+    font-size: 14px;
+    font-weight: 500;
+
+    svg { width: 16px; height: 16px; margin: 0; }
+    &.icon-only { padding: 6px; width: 36px; }
+    &.danger { background: var(--color-danger); color: #fff; }
+  }
 }
 
 // The widget uses the uploader's theme and only the rows scroll.
