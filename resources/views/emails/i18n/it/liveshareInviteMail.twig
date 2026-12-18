@@ -1,0 +1,15 @@
+{% extends 'emails/layout' %}
+
+{% block header %}Sei stato invitato a una condivisione live
+{% endblock %}
+
+{% block content %}
+<h2>Ciao,</h2>
+
+<p>{{ inviterName }} ti ha invitato a partecipare alla condivisione live <strong>{{ liveshareName }}</strong> come <strong>{% if role == 'manager' %}gestore{% elseif role == 'collaborator' %}collaboratore{% elseif role == 'viewer' %}visualizzatore{% else %}{{ role }}{% endif %}</strong>.</p>
+
+<p>Fai clic sul pulsante qui sotto per accettare l'invito.</p>
+{% endblock %}
+
+{% block action_url %}{{ inviteUrl }}{% endblock %}
+{% block action_text %}Accetta invito{% endblock %}

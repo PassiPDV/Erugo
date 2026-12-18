@@ -2,6 +2,7 @@
 
 namespace App\Mail;
 
+use App\Support\MailText;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Mail\Mailable;
@@ -32,7 +33,7 @@ class accountCreatedMail extends Mailable
     public function envelope(): Envelope
     {
         return new Envelope(
-            subject: Setting::where('key', 'email_subject_accountCreatedMail.twig')->first()->value,
+            subject: MailText::subject('accountCreatedMail.twig'),
         );
     }
 
@@ -42,7 +43,7 @@ class accountCreatedMail extends Mailable
     public function content(): Content
     {
         return new Content(
-            view: 'emails.accountCreatedMail',
+            view: MailText::view('accountCreatedMail'),
         );
     }
 

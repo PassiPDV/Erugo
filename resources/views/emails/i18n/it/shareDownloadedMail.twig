@@ -1,0 +1,15 @@
+{% extends 'emails/layout' %}
+
+{% block header %}Condivisione scaricata
+{% endblock %}
+
+{% block content %}
+<h2>Ciao {{ share.user.name }},</h2>
+<p>La tua condivisione "{{ share.name }}" è stata scaricata.</p>
+<p>
+	<small>Ti avvisiamo solo al primo download di una condivisione.</small>
+</p>
+{% endblock %}
+
+{% block action_url %}{{ settings.application_url }}/shares/{{ share.long_id }}{% endblock %}
+{% block action_text %}Visualizza condivisione{% endblock %}

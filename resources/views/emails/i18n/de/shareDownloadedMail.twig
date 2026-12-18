@@ -1,0 +1,15 @@
+{% extends 'emails/layout' %}
+
+{% block header %}Freigabe heruntergeladen
+{% endblock %}
+
+{% block content %}
+<h2>Hallo {{ share.user.name }},</h2>
+<p>Ihre Freigabe „{{ share.name }}“ wurde heruntergeladen.</p>
+<p>
+	<small>Diese Benachrichtigung erhalten Sie nur beim ersten Download einer Freigabe.</small>
+</p>
+{% endblock %}
+
+{% block action_url %}{{ settings.application_url }}/shares/{{ share.long_id }}{% endblock %}
+{% block action_text %}Freigabe ansehen{% endblock %}

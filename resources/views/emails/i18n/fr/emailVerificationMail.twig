@@ -1,0 +1,25 @@
+{% extends 'emails/layout' %}
+
+{% block header %}Vérifiez votre adresse e-mail
+{% endblock %}
+
+{% block content %}
+<h2>Bonjour {{ user.name }},</h2>
+
+<p>Merci d'avoir créé un compte sur {{ settings.application_name }}.</p>
+<p>Saisissez le code de vérification suivant pour activer votre compte :</p>
+
+<div style="text-align: center; margin: 30px 0;">
+	<div style="display: inline-block; background-color: #f3f4f6; padding: 20px 40px; border-radius: 8px; font-size: 32px; font-weight: bold; letter-spacing: 8px; font-family: monospace;">
+		{{ code }}
+	</div>
+</div>
+
+<p style="text-align: center; color: #6b7280; font-size: 14px;">
+	Ce code expire dans 15 minutes.
+</p>
+
+<p>
+	<small>Vous n'avez pas créé de compte ? Vous pouvez ignorer cet e-mail.</small>
+</p>
+{% endblock %}

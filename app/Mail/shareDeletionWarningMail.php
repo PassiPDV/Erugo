@@ -2,6 +2,7 @@
 
 namespace App\Mail;
 
+use App\Support\MailText;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Mail\Mailable;
@@ -34,7 +35,7 @@ class shareDeletionWarningMail extends Mailable
     public function envelope(): Envelope
     {
         return new Envelope(
-            subject: Setting::where('key', 'email_subject_shareDeletionWarningMail.twig')->first()->value,
+            subject: MailText::subject('shareDeletionWarningMail.twig'),
         );
     }
 
@@ -44,7 +45,7 @@ class shareDeletionWarningMail extends Mailable
     public function content(): Content
     {
         return new Content(
-            view: 'emails.shareDeletionWarningMail',
+            view: MailText::view('shareDeletionWarningMail'),
         );
     }
 

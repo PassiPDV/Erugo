@@ -59,6 +59,12 @@ const settings = ref({
   upload_parallel_connections: '4',
   clean_files_after_days: '',
   share_url_mode: 'haiku',
+  share_password_min_length: 10,
+  share_password_require_uppercase: true,
+  share_password_require_lowercase: true,
+  share_password_require_number: true,
+  share_password_require_symbol: false,
+  detect_browser_language: true,
   share_url_pattern: '******',
   emails_share_downloaded_enabled: '',
   smtp_host: '',
@@ -572,6 +578,7 @@ const toggleClearSecret = (key) => {
               </option>
             </SettingsField>
             <SettingsField v-bind="field('show_language_selector')" type="checkbox" v-model="settings.show_language_selector" />
+            <SettingsField v-bind="field('detect_browser_language')" type="checkbox" v-model="settings.detect_browser_language" />
           </SettingsGroup>
 
           <SettingsGroup :icon="Network" :title="label('groups.network')" field-help>
@@ -630,6 +637,17 @@ const toggleClearSecret = (key) => {
               :help="label('allow_file_replacement_description')" v-model="settings.allow_file_replacement" true-value="1" false-value="0"
             />
             <SettingsField anchor="reverse_shares" v-bind="field('allow_reverse_shares')" type="checkbox" v-model="settings.allow_reverse_shares" />
+          </SettingsGroup>
+
+          <SettingsGroup id="share_password_rules" :icon="KeyRound" :title="label('share_password_rules')" :help="label('share_password_rules_description')">
+            <SettingsField
+              id="share_password_min_length" :label="label('share_password_min_length')" type="number" v-model.number="settings.share_password_min_length"
+              min="4" max="128" placeholder="10" unit="4–128"
+            />
+            <SettingsField id="share_password_require_uppercase" :label="label('share_password_require_uppercase')" type="checkbox" v-model="settings.share_password_require_uppercase" />
+            <SettingsField id="share_password_require_lowercase" :label="label('share_password_require_lowercase')" type="checkbox" v-model="settings.share_password_require_lowercase" />
+            <SettingsField id="share_password_require_number" :label="label('share_password_require_number')" type="checkbox" v-model="settings.share_password_require_number" />
+            <SettingsField id="share_password_require_symbol" :label="label('share_password_require_symbol')" type="checkbox" v-model="settings.share_password_require_symbol" />
           </SettingsGroup>
 
           <SettingsGroup id="share_url_generation" :icon="Link2" :title="label('share_url_generation')" field-help>

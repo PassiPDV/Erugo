@@ -1563,7 +1563,17 @@
       "login_page_mode_providers_only": "Alleen authenticatieproviders en passkeys",
       "login_page_mode_providers_first": "Authenticatieproviders en passkeys, met een knop \"Inloggen met e-mail\"",
       "login_page_mode_help": "Als zowel externe providers als inloggen met een passkey zijn uitgeschakeld, is het e-mailformulier altijd zichtbaar. Voeg ?login=email toe aan het adres om het formulier te tonen, ongeacht deze instelling.",
-      "login_page_description": "Als iedereen via een provider zoals Microsoft of Google inlogt, kun je het formulier voor e-mail en wachtwoord verbergen of achter een knop zetten. Dit geldt ook voor de knop ‘Account aanmaken’. Alleen de weergave verandert. Wie een wachtwoord heeft, kan daarmee blijven inloggen. Ook de mobiele app gebruikt nog steeds een wachtwoord."
+      "login_page_description": "Als iedereen via een provider zoals Microsoft of Google inlogt, kun je het formulier voor e-mail en wachtwoord verbergen of achter een knop zetten. Dit geldt ook voor de knop ‘Account aanmaken’. Alleen de weergave verandert. Wie een wachtwoord heeft, kan daarmee blijven inloggen. Ook de mobiele app gebruikt nog steeds een wachtwoord.",
+      "detect_browser_language": "Browsertaal automatisch herkennen",
+      "detect_browser_language_description": "Toont Erugo in de browsertaal van de bezoeker als die beschikbaar is. Een taal die in de taalkeuze is gekozen gaat altijd voor; anders wordt de standaardtaal gebruikt.",
+      "share_password_rules": "Regels voor sharewachtwoorden",
+      "share_password_rules_description": "Elke share heeft een wachtwoord nodig. Deze regels gelden voor nieuwe shares, ook voor uploads via bestandsverzoeken en de app. Bestaande shares houden hun wachtwoord.",
+      "share_password_min_length": "Minimale lengte",
+      "share_password_min_length_invalid": "De minimale lengte moet tussen 4 en 128 liggen.",
+      "share_password_require_uppercase": "Hoofdletter verplicht",
+      "share_password_require_lowercase": "Kleine letter verplicht",
+      "share_password_require_number": "Cijfer verplicht",
+      "share_password_require_symbol": "Speciaal teken verplicht"
     },
     "system_auth_provider_info_link": "Over {name}",
     "table": {
@@ -1708,7 +1718,21 @@
       "revoke_api_tokens_success": "API-tokens ingetrokken voor {name}",
       "revoke_api_tokens_failed": "API-tokens konden niet worden ingetrokken",
       "two_factor_not_set_up": "Geen 2FA",
-      "two_factor_not_set_up_help": "Tweestapsverificatie is verplicht voor dit account maar nog niet ingesteld. Bij de volgende aanmelding wordt erom gevraagd."
+      "two_factor_not_set_up_help": "Tweestapsverificatie is verplicht voor dit account maar nog niet ingesteld. Bij de volgende aanmelding wordt erom gevraagd.",
+      "online": "Online",
+      "offline": "Offline",
+      "last_active": "Laatst actief",
+      "last_login": "Laatst ingelogd",
+      "never": "nooit",
+      "online_count": "{online} van {total} gebruikers online",
+      "online_explanation": "(actief in de afgelopen {minutes} minuten)",
+      "refresh": "Vernieuwen",
+      "sign_out": "Afmelden",
+      "sign_out_confirm_title": "Gebruiker afmelden",
+      "sign_out_confirm": "{name} op alle apparaten afmelden? Lopende uploads stoppen en opnieuw aanmelden is nodig.",
+      "signed_out_success": "{name} is afgemeld.",
+      "sign_out_failed": "Kon de gebruiker niet afmelden.",
+      "cannot_sign_out_yourself": "Gebruik de gewone afmeldknop om je eigen sessie te beëindigen."
     },
     "nav": {
       "settings": "Instellingen",
@@ -2036,7 +2060,16 @@
     "pause": "Upload pauzeren",
     "resume": "Upload hervatten",
     "size_exceeded": "De bestanden van deze deellink zijn samen groter dan de limiet van {limit}.",
-    "upload_failed": "Uploaden mislukt. {reason}"
+    "upload_failed": "Uploaden mislukt. {reason}",
+    "password_rules_title": "Wachtwoordregels",
+    "password_rules_not_met": "Het wachtwoord voldoet nog niet aan alle regels.",
+    "password_rule": {
+      "min_length": "Minstens {value} tekens",
+      "uppercase": "Een hoofdletter",
+      "lowercase": "Een kleine letter",
+      "number": "Een cijfer",
+      "symbol": "Een speciaal teken"
+    }
   },
   "uploading": {
     "files": "{value, plural, one {# bestand wordt geüpload} other {# bestanden worden geüpload}}"

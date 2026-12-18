@@ -22,7 +22,8 @@ import {
   EyeOff,
   Dices
 } from 'lucide-vue-next'
-import { generatePassword, niceFileSize, niceTime, simpleUUID } from '../utils'
+import { niceFileSize, niceTime, simpleUUID } from '../utils'
+import { getSharePasswordPolicy, checkSharePassword, generateSharePassword as generatePolicyPassword } from '../lib/sharePasswordPolicy'
 import { getHealth, getMyProfile, uploadFilesInChunks, uploadFilesToShare, logout } from '../api'
 import Recipient from './recipient.vue'
 import { uploadController } from '../store'
@@ -692,11 +693,22 @@ const openPasswordForm = () => {
   showPasswordForm.value = true
 }
 
+// The rules the admin set for share passwords (the server checks them too)
+const sharePasswordPolicy = getSharePasswordPolicy()
+const passwordRuleChecks = computed(() => checkSharePassword(shareFormPassword.value, sharePasswordPolicy))
+const passwordRuleLabel = (code) => {
+  if (code === 'min_length') {
+    return t.value('uploader.password_rule.min_length', { value: sharePasswordPolicy.minLength })
+  }
+  return t.value('uploader.password_rule.' + code)
+}
+
 const passwordProtected = computed(() => {
   return (
     sharePassword.value.length > 0 &&
     sharePasswordConfirm.value.length > 0 &&
-    sharePassword.value === sharePasswordConfirm.value
+    sharePassword.value === sharePasswordConfirm.value &&
+    checkSharePassword(sharePassword.value, sharePasswordPolicy).every((check) => check.ok)
   )
 })
 
@@ -706,6 +718,12 @@ const setPassword = () => {
 
   if (shareFormPassword.value.length === 0) {
     passwordFormErrors.value.password = t.value('uploader.password_required')
+    passwordInput.value.focus()
+    return
+  }
+
+  if (!passwordRuleChecks.value.every((check) => check.ok)) {
+    passwordFormErrors.value.password = t.value('uploader.password_rules_not_met')
     passwordInput.value.focus()
     return
   }
@@ -733,7 +751,8 @@ const setPassword = () => {
 }
 
 const generateSharePassword = () => {
-  const password = generatePassword()
+  // Long and random, and always within the admin's rules
+  const password = generatePolicyPassword(sharePasswordPolicy)
   shareFormPassword.value = password
   shareFormPasswordConfirm.value = password
   showPasswordCopySuccess.value = false
@@ -1068,6 +1087,17 @@ const fileTree = computed(() => filesByDirectory(uploadBasket.value))
         <span v-if="passwordFormErrors.password" class="field-error" id="share-password-error" role="alert">
           {{ passwordFormErrors.password }}
         </span>
+        <div class="password-rules" id="share-password-rules">
+          <div class="password-rules-title">{{ $t('uploader.password_rules_title') }}</div>
+          <ul>
+            <li v-for="check in passwordRuleChecks" :key="check.code" :class="{ ok: check.ok }">
+              <Check v-if="check.ok" aria-hidden="true" />
+              <X v-else aria-hidden="true" />
+              {{ passwordRuleLabel(check.code) }}
+              <span class="visually-hidden">{{ check.ok ? '✓' : '✗' }}</span>
+            </li>
+          </ul>
+        </div>
       </div>
       <div>
         <label for="edit_share_password_confirm">{{ $t('settings.share.password_confirm') }}</label>
@@ -1237,6 +1267,42 @@ const fileTree = computed(() => filesByDirectory(uploadBasket.value))
     &:disabled { opacity: 0.45; }
     &:hover, &:focus-visible { background: color-mix(in srgb, currentColor 9%, transparent); }
     &.remove-password { color: var(--color-danger); }
+  }
+
+  // Share password rules, ticked off as the password is typed
+  .password-rules {
+    margin-top: 8px;
+    font-size: 13px;
+
+    .password-rules-title { font-weight: 600; margin-bottom: 4px; }
+
+    ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+      gap: 2px 12px;
+    }
+
+    li {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      opacity: 0.7;
+
+      svg { flex: none; width: 14px; height: 14px; }
+      &.ok { opacity: 1; color: var(--color-success, #22a35a); }
+    }
+
+    .visually-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
   }
 
   .password-input-group .password-input-actions button {

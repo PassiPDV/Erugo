@@ -1,0 +1,20 @@
+{% extends 'emails/layout' %}
+
+{% block header %}Ihre Freigabe wird bald gelöscht
+{% endblock %}
+
+{% block content %}
+<h2>Hallo {{ share.user.first_name }},</h2>
+<p>Ihre Freigabe ({{ share.name }} / {{ share.long_id }}) wird {{ deletes_in }} gelöscht.</p>
+
+{% if share.download_count > 0 %}
+	<p>Die Freigabe wurde {{ share.download_count }}-mal heruntergeladen.</p>
+{% else %}
+	<p>Die Freigabe wurde nicht heruntergeladen.</p>
+{% endif %}
+
+<p>Unter „Meine Freigaben“ können Sie die Freigabe reaktivieren und so die Löschung verhindern.</p>
+{% endblock %}
+
+{% block action_url %}{{ settings.application_url }}{% endblock %}
+{% block action_text %}{{ settings.application_name }} öffnen{% endblock %}

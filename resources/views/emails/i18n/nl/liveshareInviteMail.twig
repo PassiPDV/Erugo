@@ -1,0 +1,15 @@
+{% extends 'emails/layout' %}
+
+{% block header %}Je bent uitgenodigd voor een liveshare
+{% endblock %}
+
+{% block content %}
+<h2>Hallo,</h2>
+
+<p>{{ inviterName }} heeft je uitgenodigd voor de liveshare <strong>{{ liveshareName }}</strong> als <strong>{% if role == 'manager' %}beheerder{% elseif role == 'collaborator' %}medewerker{% elseif role == 'viewer' %}kijker{% else %}{{ role }}{% endif %}</strong>.</p>
+
+<p>Klik op de knop hieronder om de uitnodiging te accepteren.</p>
+{% endblock %}
+
+{% block action_url %}{{ inviteUrl }}{% endblock %}
+{% block action_text %}Uitnodiging accepteren{% endblock %}

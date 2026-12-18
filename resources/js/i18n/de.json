@@ -1563,7 +1563,17 @@
       "login_page_mode_providers_only": "Nur Anmeldeanbieter und Passkeys",
       "login_page_mode_providers_first": "Anmeldeanbieter und Passkeys, mit einer Schaltfläche „Mit E-Mail anmelden“",
       "login_page_mode_help": "Ist kein Anmeldeanbieter und keine Passkey-Anmeldung aktiv, wird das E-Mail-Formular immer angezeigt. Mit ?login=email in der Adresse erscheint das E-Mail-Formular unabhängig von dieser Einstellung.",
-      "login_page_description": "Wenn sich alle über einen Anbieter wie Microsoft oder Google anmelden, können Sie das Formular für E-Mail und Passwort ausblenden oder erst nach einem Klick anzeigen. Das gilt auch für die Schaltfläche „Konto erstellen“. Diese Einstellung ändert nur die Anmeldeseite. Wer ein Passwort hat, kann es weiterhin verwenden. Auch die mobile App nutzt weiterhin die Anmeldung mit Passwort."
+      "login_page_description": "Wenn sich alle über einen Anbieter wie Microsoft oder Google anmelden, können Sie das Formular für E-Mail und Passwort ausblenden oder erst nach einem Klick anzeigen. Das gilt auch für die Schaltfläche „Konto erstellen“. Diese Einstellung ändert nur die Anmeldeseite. Wer ein Passwort hat, kann es weiterhin verwenden. Auch die mobile App nutzt weiterhin die Anmeldung mit Passwort.",
+      "detect_browser_language": "Browsersprache automatisch erkennen",
+      "detect_browser_language_description": "Zeigt Erugo in der Sprache des Browsers an, sofern verfügbar. Eine in der Sprachauswahl gewählte Sprache hat immer Vorrang; sonst gilt die Standardsprache.",
+      "share_password_rules": "Regeln für Freigabe-Passwörter",
+      "share_password_rules_description": "Jede Freigabe braucht ein Passwort. Diese Regeln gelten für neue Freigaben, auch für Uploads über Anfrage-Links und die App. Bestehende Freigaben behalten ihr Passwort.",
+      "share_password_min_length": "Mindestlänge",
+      "share_password_min_length_invalid": "Die Mindestlänge für Passwörter muss zwischen 4 und 128 liegen.",
+      "share_password_require_uppercase": "Großbuchstabe erforderlich",
+      "share_password_require_lowercase": "Kleinbuchstabe erforderlich",
+      "share_password_require_number": "Zahl erforderlich",
+      "share_password_require_symbol": "Sonderzeichen erforderlich"
     },
     "system_auth_provider_info_link": "Über {name}",
     "table": {
@@ -1708,7 +1718,21 @@
       "revoke_api_tokens_success": "API-Tokens für {name} widerrufen",
       "revoke_api_tokens_failed": "API-Tokens konnten nicht widerrufen werden",
       "two_factor_not_set_up": "Keine 2FA",
-      "two_factor_not_set_up_help": "Zwei-Faktor-Authentifizierung ist für dieses Konto verpflichtend, aber noch nicht eingerichtet. Die Person wird bei der nächsten Anmeldung dazu aufgefordert."
+      "two_factor_not_set_up_help": "Zwei-Faktor-Authentifizierung ist für dieses Konto verpflichtend, aber noch nicht eingerichtet. Die Person wird bei der nächsten Anmeldung dazu aufgefordert.",
+      "online": "Online",
+      "offline": "Offline",
+      "last_active": "Zuletzt aktiv",
+      "last_login": "Letzte Anmeldung",
+      "never": "noch nie",
+      "online_count": "{online} von {total} Benutzern online",
+      "online_explanation": "(aktiv in den letzten {minutes} Minuten)",
+      "refresh": "Aktualisieren",
+      "sign_out": "Abmelden",
+      "sign_out_confirm_title": "Benutzer abmelden",
+      "sign_out_confirm": "{name} auf allen Geräten abmelden? Laufende Uploads brechen ab, und eine erneute Anmeldung ist nötig.",
+      "signed_out_success": "{name} wurde abgemeldet.",
+      "sign_out_failed": "Der Benutzer konnte nicht abgemeldet werden.",
+      "cannot_sign_out_yourself": "Ihre eigene Sitzung beenden Sie über die normale Abmeldung."
     },
     "nav": {
       "settings": "Einstellungen",
@@ -2036,7 +2060,16 @@
     "pause": "Upload pausieren",
     "resume": "Upload fortsetzen",
     "size_exceeded": "Diese Freigabe überschreitet die Größenbeschränkung von {limit}.",
-    "upload_failed": "Upload fehlgeschlagen. {reason}"
+    "upload_failed": "Upload fehlgeschlagen. {reason}",
+    "password_rules_title": "Passwortregeln",
+    "password_rules_not_met": "Das Passwort erfüllt noch nicht alle Regeln.",
+    "password_rule": {
+      "min_length": "Mindestens {value} Zeichen",
+      "uppercase": "Ein Großbuchstabe",
+      "lowercase": "Ein Kleinbuchstabe",
+      "number": "Eine Zahl",
+      "symbol": "Ein Sonderzeichen"
+    }
   },
   "uploading": {
     "files": "{value, plural, one {# Datei wird hochgeladen} other {# Dateien werden hochgeladen}}"

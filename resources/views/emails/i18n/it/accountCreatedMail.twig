@@ -1,0 +1,14 @@
+{% extends 'emails/layout' %}
+
+{% block header %}Account creato! Imposta la tua password
+{% endblock %}
+
+{% block content %}
+<h2>Ciao {{ user.name }},</h2>
+
+<p>Abbiamo creato un account per te su {{ settings.application_name }}.</p>
+<p>Imposta la tua password per iniziare.</p>
+{% endblock %}
+
+{% block action_url %}{{ settings.application_url }}/reset-password/{{ token }}{% endblock %}
+{% block action_text %}Imposta password{% endblock %}

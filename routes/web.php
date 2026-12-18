@@ -26,6 +26,9 @@ if (! function_exists('getSettings')) {
             ->orWhere('key', 'default_expiry_time')
             ->orWhere('key', 'passkey_login_enabled')
             ->orWhere('key', 'login_page_mode')
+            // Shown in the uploader so people see the rules as they type
+            ->orWhere('key', 'like', 'share_password_%')
+            ->orWhere('key', 'detect_browser_language')
             ->get();
 
         $settings = $settings->map(function ($setting) use ($settingsService) {

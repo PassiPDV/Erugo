@@ -175,6 +175,8 @@ class User extends Authenticatable implements JWTSubject
         'totp_secret',
         'totp_last_timestep',
         'two_factor_recovery_codes',
+        // Internal to the online status and admin sign-out
+        'last_logout_at',
     ];
 
     /**
@@ -196,6 +198,8 @@ class User extends Authenticatable implements JWTSubject
             'totp_last_timestep' => 'integer',
             'two_factor_recovery_codes' => 'encrypted',
             'upload_show_my_shares' => 'boolean',
+            'last_activity_at' => 'datetime',
+            'last_logout_at' => 'datetime',
         ];
     }
 

@@ -143,6 +143,9 @@ Route::group([], function ($router) {
 
         //turn off every second factor of a user who lost their device
         Route::delete('/{id}/two-factor', [TwoFactorController::class, 'adminReset'])->whereNumber('id')->name('users.resetTwoFactor');
+
+        //sign a user out on every device
+        Route::post('/{id}/sign-out', [UsersController::class, 'signOut'])->name('users.signOut');
     });
 
 

@@ -1,0 +1,25 @@
+{% extends 'emails/layout' %}
+
+{% block header %}Bevestig je e-mailadres
+{% endblock %}
+
+{% block content %}
+<h2>Hallo {{ user.name }},</h2>
+
+<p>Bedankt voor het aanmaken van een account op {{ settings.application_name }}.</p>
+<p>Voer de volgende verificatiecode in om je account te activeren:</p>
+
+<div style="text-align: center; margin: 30px 0;">
+	<div style="display: inline-block; background-color: #f3f4f6; padding: 20px 40px; border-radius: 8px; font-size: 32px; font-weight: bold; letter-spacing: 8px; font-family: monospace;">
+		{{ code }}
+	</div>
+</div>
+
+<p style="text-align: center; color: #6b7280; font-size: 14px;">
+	Deze code verloopt over 15 minuten.
+</p>
+
+<p>
+	<small>Heb je geen account aangemaakt? Dan kun je deze e-mail negeren.</small>
+</p>
+{% endblock %}

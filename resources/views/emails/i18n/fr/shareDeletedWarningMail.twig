@@ -1,0 +1,21 @@
+{% extends 'emails/layout' %}
+
+{% block header %}Votre partage a été supprimé
+{% endblock %}
+
+{% block content %}
+<h2>Bonjour {{ share.user.first_name }},</h2>
+
+<p>Votre partage « {{ share.name }} » ({{ share.long_id }}) a été supprimé.</p>
+
+{% if share.download_count > 0 %}
+	<p>Le partage a été téléchargé {{ share.download_count }} fois.</p>
+{% else %}
+	<p>Le partage n'a pas été téléchargé.</p>
+{% endif %}
+
+<p>Ce partage ne peut plus être restauré.</p>
+{% endblock %}
+
+{% block action_url %}{{ settings.application_url }}{% endblock %}
+{% block action_text %}Ouvrir {{ settings.application_name }}{% endblock %}

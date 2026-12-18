@@ -1,0 +1,20 @@
+{% extends 'emails/layout' %}
+
+{% block header %}Je share is verlopen
+{% endblock %}
+
+{% block content %}
+<h2>Hallo {{ share.user.first_name }},</h2>
+<p>Je share ({{ share.name }} / {{ share.long_id }}) is verlopen.</p>
+
+{% if share.download_count > 0 %}
+	<p>De share is {{ share.download_count }} keer gedownload.</p>
+{% else %}
+	<p>De share is niet gedownload.</p>
+{% endif %}
+
+<p>Je kunt de share opnieuw activeren onder "Mijn shares".</p>
+{% endblock %}
+
+{% block action_url %}{{ settings.application_url }}{% endblock %}
+{% block action_text %}{{ settings.application_name }} openen{% endblock %}
