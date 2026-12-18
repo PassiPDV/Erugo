@@ -448,7 +448,9 @@
   "full_name": "Full Name",
   "guest": {
     "upload_success": "Upload Successful!",
-    "upload_success_message": "The person who requested these files will receive an email with a download link."
+    "upload_success_message": "The person who requested these files will receive an email with a download link.",
+    "password_title": "Password for these files",
+    "password_hint": "Give this password to the person who asked you for the files: they need it to download them. It can’t be shown again once you leave this page."
   },
   "invite": {
     "labels": {
@@ -898,7 +900,16 @@
       "bulk_requested": "{count, plural, one {# share} other {# shares}} marked for deletion",
       "bulk_deleted": "{count, plural, one {# share} other {# shares}} deleted ({size})",
       "bulk_failed": "{count, plural, one {# share} other {# shares}} could not be deleted",
-      "bulk_error": "The shares could not be deleted"
+      "bulk_error": "The shares could not be deleted",
+      "lockouts_title": "Locked password entry",
+      "lockouts_hint": "Too many wrong passwords. No IP addresses are stored.",
+      "lockout_scope_visitor": "One visitor",
+      "lockout_scope_share": "All visitors",
+      "lockout_attempts": "{count, plural, one {# wrong password} other {# wrong passwords}}",
+      "lockout_until": "locked until {time}",
+      "lockout_lift": "Lift lockout",
+      "lockout_lifted": "Lockout lifted",
+      "lockout_lift_failed": "The lockout could not be lifted"
     },
     "branding": {
       "background_images": "Background images",
@@ -1608,7 +1619,15 @@
       "share_password_require_uppercase": "Require an uppercase letter",
       "share_password_require_lowercase": "Require a lowercase letter",
       "share_password_require_number": "Require a number",
-      "share_password_require_symbol": "Require a special character"
+      "share_password_require_symbol": "Require a special character",
+      "trusted_proxies_save_hint": "{peer} will be trusted once you save the settings.",
+      "share_password_lockout": "Protection against password guessing",
+      "share_password_max_attempts": "Wrong passwords allowed per visitor",
+      "share_password_lockout_minutes": "Lockout for the visitor (minutes)",
+      "share_password_max_attempts_total": "Wrong passwords allowed per share, all visitors together (0 = off)",
+      "share_password_total_window_minutes": "Time window and lockout for the share (minutes)",
+      "share_password_lockout_invalid": "Please check the values for protection against password guessing.",
+      "share_password_lockout_description": "A visitor who enters the wrong share password this many times within the lockout time can’t try again on that share until the lockout ends, not even with the right password. If all visitors of one share together get it wrong too often within the time window, the share is locked for everyone for that time, which slows guessing from many addresses at once. Running lockouts are listed under All shares, where they can be lifted. No IP addresses are stored."
     },
     "system_auth_provider_info_link": "About {name}",
     "table": {
@@ -2008,7 +2027,9 @@
       "too_many_attempts": "Too many wrong passwords. Please try again later.",
       "password_required": "You must enter the password to download this share.",
       "password_required_short": "Enter password",
-      "unlock": "Unlock"
+      "unlock": "Unlock",
+      "too_many_attempts_short": "Too many wrong passwords. Please wait a moment and try again.",
+      "too_many_attempts_wait": "Too many wrong passwords. You can try again in {time}."
     },
     "download_limit_reached": "Download Limit Reached",
     "download_limit_reached.message": "The share you are trying to download has reached its download limit. Please ask the share creator to increase the download limit.",
@@ -2082,7 +2103,6 @@
       "title": "Interrupted upload",
       "total_size": "Total size"
     },
-    "password_cancel": "Cancel",
     "password_confirmation_required": "Password confirmation required",
     "password_mandatory": "Every share needs a password. Please set one before uploading.",
     "password_mismatch": "Passwords don't match",
@@ -2113,7 +2133,11 @@
       "lowercase": "A lowercase letter",
       "number": "A number",
       "symbol": "A special character"
-    }
+    },
+    "copy_link": "Copy link",
+    "password_copied": "Password copied",
+    "share_password_title": "Password",
+    "share_password_hint": "Send the password separately from the link, for example by phone or text message. It can’t be shown again once you close this window."
   },
   "uploading": {
     "files": "{value, plural, one {Uploading # file} other {Uploading # files}}"

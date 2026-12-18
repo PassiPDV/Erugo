@@ -448,7 +448,9 @@
   "full_name": "Nome completo",
   "guest": {
     "upload_success": "Arquivos enviados com sucesso!",
-    "upload_success_message": "Quem solicitou os arquivos receberá um e-mail com um link para baixá-los."
+    "upload_success_message": "Quem solicitou os arquivos receberá um e-mail com um link para baixá-los.",
+    "password_title": "Senha destes arquivos",
+    "password_hint": "Passe esta senha para a pessoa que pediu os arquivos: ela precisa dela para baixá-los. Depois de sair desta página, ela não poderá ser mostrada novamente."
   },
   "invite": {
     "labels": {
@@ -898,7 +900,16 @@
       "bulk_requested": "{count, plural, one {# compartilhamento marcado} other {# compartilhamentos marcados}} para exclusão",
       "bulk_deleted": "{count, plural, one {# compartilhamento excluído} other {# compartilhamentos excluídos}} ({size})",
       "bulk_failed": "{count, plural, one {# compartilhamento não pôde ser excluído} other {# compartilhamentos não puderam ser excluídos}}",
-      "bulk_error": "Não foi possível excluir os compartilhamentos"
+      "bulk_error": "Não foi possível excluir os compartilhamentos",
+      "lockouts_title": "Digitação de senha bloqueada",
+      "lockouts_hint": "Muitas senhas erradas. Nenhum endereço IP é armazenado.",
+      "lockout_scope_visitor": "Um visitante",
+      "lockout_scope_share": "Todos os visitantes",
+      "lockout_attempts": "{count, plural, one {# tentativa errada} other {# tentativas erradas}}",
+      "lockout_until": "bloqueado até {time}",
+      "lockout_lift": "Remover bloqueio",
+      "lockout_lifted": "Bloqueio removido",
+      "lockout_lift_failed": "Não foi possível remover o bloqueio"
     },
     "branding": {
       "background_images": "Imagens de fundo",
@@ -1608,7 +1619,15 @@
       "share_password_require_uppercase": "Exigir uma letra maiúscula",
       "share_password_require_lowercase": "Exigir uma letra minúscula",
       "share_password_require_number": "Exigir um número",
-      "share_password_require_symbol": "Exigir um caractere especial"
+      "share_password_require_symbol": "Exigir um caractere especial",
+      "trusted_proxies_save_hint": "{peer} será considerado confiável assim que você salvar as configurações.",
+      "share_password_lockout": "Proteção contra adivinhação de senhas",
+      "share_password_max_attempts": "Tentativas erradas permitidas por visitante",
+      "share_password_lockout_minutes": "Duração do bloqueio do visitante (minutos)",
+      "share_password_max_attempts_total": "Tentativas erradas permitidas por compartilhamento, todos os visitantes juntos (0 = desligado)",
+      "share_password_total_window_minutes": "Período e duração do bloqueio do compartilhamento (minutos)",
+      "share_password_lockout_invalid": "Verifique os valores da proteção contra adivinhação de senhas.",
+      "share_password_lockout_description": "Um visitante que digitar a senha errada esse número de vezes durante o bloqueio só poderá tentar de novo nesse compartilhamento quando o bloqueio acabar, mesmo com a senha certa. Se todos os visitantes de um compartilhamento errarem vezes demais no período, ele fica bloqueado para todos durante esse tempo, o que freia tentativas a partir de muitos endereços. Os bloqueios ativos aparecem em Todos os compartilhamentos, onde podem ser removidos. Nenhum endereço IP é armazenado."
     },
     "system_auth_provider_info_link": "Sobre {name}",
     "table": {
@@ -2008,7 +2027,9 @@
       "too_many_attempts": "Muitas tentativas com senhas incorretas. Tente novamente mais tarde.",
       "password_required": "É necessário digitar a senha para baixar este compartilhamento.",
       "password_required_short": "Digite a senha",
-      "unlock": "Desbloquear"
+      "unlock": "Desbloquear",
+      "too_many_attempts_short": "Muitas senhas erradas. Aguarde um momento e tente novamente.",
+      "too_many_attempts_wait": "Muitas senhas erradas. Você poderá tentar novamente em {time}."
     },
     "download_limit_reached": "Limite de downloads atingido",
     "download_limit_reached.message": "Este compartilhamento atingiu o limite de downloads. Peça a quem criou o compartilhamento para aumentar o limite.",
@@ -2111,7 +2132,12 @@
       "lowercase": "Uma letra minúscula",
       "number": "Um número",
       "symbol": "Um caractere especial"
-    }
+    },
+    "copy_link": "Copiar link",
+    "password_copied": "Senha copiada",
+    "share_password_title": "Senha",
+    "share_password_hint": "Envie a senha separadamente do link, por exemplo por telefone ou SMS. Depois de fechar esta janela, ela não poderá ser mostrada novamente.",
+    "password_mandatory": "Todo compartilhamento precisa de uma senha. Defina uma antes de enviar."
   },
   "uploading": {
     "files": "{value, plural, one {Enviando # arquivo} other {Enviando # arquivos}}"

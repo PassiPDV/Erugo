@@ -1250,6 +1250,31 @@ export const deleteShareImmediately = async (id, confirmation) => {
   return data.data.share
 }
 
+// Running lockouts after too many wrong share passwords (admin)
+export const getPasswordLockouts = async () => {
+  const response = await fetchWithAuth(`${apiUrl}/api/shares/password-lockouts`, {
+    method: 'GET',
+    headers: { ...addJsonHeader() }
+  })
+  const data = await response.json()
+  if (!response.ok) {
+    throw new Error(data.message)
+  }
+  return data.data
+}
+
+export const liftPasswordLockout = async (id) => {
+  const response = await fetchWithAuth(`${apiUrl}/api/shares/password-lockouts/${id}`, {
+    method: 'DELETE',
+    headers: { ...addJsonHeader() }
+  })
+  const data = await response.json()
+  if (!response.ok) {
+    throw new Error(data.message)
+  }
+  return data
+}
+
 // Delete several shares at once (admin). mode: 'request' (reversible) or
 // 'immediate' (removes the files now, needs confirmation 'DELETE')
 export const bulkDeleteShares = async (ids, mode, confirmation = null) => {
@@ -1322,7 +1347,11 @@ export const getShare = async (id, password = null) => {
   })
   const data = await response.json()
   if (!response.ok) {
-    throw new Error(data.message)
+    const error = new Error(data.message)
+    error.status = response.status
+    // seconds to wait after too many wrong passwords
+    error.retryAfter = Number(response.headers.get('Retry-After')) || data.data?.retry_after || null
+    throw error
   }
   return data.data.share
 }
