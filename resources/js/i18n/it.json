@@ -1538,7 +1538,15 @@
       "sign_out_confirm": "Disconnettere {name} da tutti i dispositivi? I caricamenti in corso si interrompono e servirà un nuovo accesso.",
       "signed_out_success": "{name} è stato disconnesso.",
       "sign_out_failed": "Impossibile disconnettere l'utente.",
-      "cannot_sign_out_yourself": "Per chiudere la tua sessione usa il normale pulsante di uscita."
+      "cannot_sign_out_yourself": "Per chiudere la tua sessione usa il normale pulsante di uscita.",
+      "sort_by": "Ordina utenti",
+      "sort": {
+        "online": "Prima gli utenti online",
+        "activity": "Ultima attività",
+        "name": "Nome (A–Z)",
+        "email": "Email (A–Z)",
+        "created": "Più recenti prima"
+      }
     },
     "nav": {
       "settings": "Impostazioni",

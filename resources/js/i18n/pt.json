@@ -1732,7 +1732,15 @@
       "sign_out_confirm": "Terminar a sessão de {name} em todos os dispositivos? Os envios em curso param e será preciso iniciar sessão novamente.",
       "signed_out_success": "A sessão de {name} foi terminada.",
       "sign_out_failed": "Não foi possível terminar a sessão do utilizador.",
-      "cannot_sign_out_yourself": "Use a opção normal de terminar sessão para a sua própria sessão."
+      "cannot_sign_out_yourself": "Use a opção normal de terminar sessão para a sua própria sessão.",
+      "sort_by": "Ordenar utilizadores",
+      "sort": {
+        "online": "Online primeiro",
+        "activity": "Última atividade",
+        "name": "Nome (A–Z)",
+        "email": "E-mail (A–Z)",
+        "created": "Mais recentes primeiro"
+      }
     },
     "nav": {
       "settings": "Definições",

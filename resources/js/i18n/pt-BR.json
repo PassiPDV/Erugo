@@ -1732,7 +1732,15 @@
       "sign_out_confirm": "Desconectar {name} de todos os dispositivos? Os envios em andamento param e será preciso entrar novamente.",
       "signed_out_success": "{name} foi desconectado.",
       "sign_out_failed": "Não foi possível desconectar o usuário.",
-      "cannot_sign_out_yourself": "Use a opção normal de sair para encerrar sua própria sessão."
+      "cannot_sign_out_yourself": "Use a opção normal de sair para encerrar sua própria sessão.",
+      "sort_by": "Ordenar usuários",
+      "sort": {
+        "online": "Online primeiro",
+        "activity": "Última atividade",
+        "name": "Nome (A–Z)",
+        "email": "E-mail (A–Z)",
+        "created": "Mais recentes primeiro"
+      }
     },
     "nav": {
       "settings": "Configurações",

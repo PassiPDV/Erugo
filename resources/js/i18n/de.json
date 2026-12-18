@@ -1120,7 +1120,7 @@
     "help_unavailable": "Dokumentation konnte nicht geladen werden.",
     "share": {
       "password": "Freigabepasswort",
-      "password_confirm": "Freigabepasswort bestätigen",
+      "password_confirm": "Freigabe-Passwort bestätigen",
       "password_protect_description": "Empfänger benötigen dieses Passwort zum Herunterladen der Freigabe. Bewahren Sie es sicher auf. Erugo kann es später nicht wiederherstellen.",
       "remove_password": "Passwort entfernen"
     },
@@ -1732,7 +1732,15 @@
       "sign_out_confirm": "{name} auf allen Geräten abmelden? Laufende Uploads brechen ab, und eine erneute Anmeldung ist nötig.",
       "signed_out_success": "{name} wurde abgemeldet.",
       "sign_out_failed": "Der Benutzer konnte nicht abgemeldet werden.",
-      "cannot_sign_out_yourself": "Ihre eigene Sitzung beenden Sie über die normale Abmeldung."
+      "cannot_sign_out_yourself": "Ihre eigene Sitzung beenden Sie über die normale Abmeldung.",
+      "sort_by": "Benutzer sortieren",
+      "sort": {
+        "online": "Online zuerst",
+        "activity": "Zuletzt aktiv",
+        "name": "Name (A–Z)",
+        "email": "E-Mail (A–Z)",
+        "created": "Neueste zuerst"
+      }
     },
     "nav": {
       "settings": "Einstellungen",

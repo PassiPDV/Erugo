@@ -1538,7 +1538,15 @@
       "sign_out_confirm": "Déconnecter {name} sur tous ses appareils ? Les envois en cours s'arrêtent et une nouvelle connexion sera nécessaire.",
       "signed_out_success": "{name} a été déconnecté(e).",
       "sign_out_failed": "Impossible de déconnecter l'utilisateur.",
-      "cannot_sign_out_yourself": "Utilisez la déconnexion habituelle pour fermer votre propre session."
+      "cannot_sign_out_yourself": "Utilisez la déconnexion habituelle pour fermer votre propre session.",
+      "sort_by": "Trier les utilisateurs",
+      "sort": {
+        "online": "En ligne d’abord",
+        "activity": "Dernière activité",
+        "name": "Nom (A–Z)",
+        "email": "E-mail (A–Z)",
+        "created": "Plus récents d’abord"
+      }
     },
     "nav": {
       "settings": "Paramètres",

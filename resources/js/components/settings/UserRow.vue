@@ -2,17 +2,17 @@
 import { formatLocale } from '../../lib/languages'
 import { computed, ref, useId } from 'vue'
 import {
-  BadgeCheck, ChevronDown, FolderOpen, KeyRound, MailCheck, ShieldAlert, ShieldCheck,
+  BadgeCheck, ChevronDown, FolderOpen, KeyRound, LogOut, MailCheck, ShieldAlert, ShieldCheck,
   ShieldOff, Trash2, UserPen, UserRound, TriangleAlert
 } from 'lucide-vue-next'
 import { useTranslate } from '@tolgee/vue'
 import { useToast } from 'vue-toastification'
 import {
-  activateUser, deleteUser, forceResetPassword, resendActivation, resetUserTwoFactor, revokeUserApiTokens
+  activateUser, deleteUser, forceResetPassword, resendActivation, resetUserTwoFactor, revokeUserApiTokens, signOutUser
 } from '../../api'
 import { store } from '../../store'
 import { niceFileSize } from '../../utils'
-import { userRole } from '../../lib/userList'
+import { userRole, relativeTime } from '../../lib/userList'
 import { useConfirmDialog } from '../../composables/useConfirmDialog'
 import { useSettingsNavigation } from '../../composables/useSettingsNavigation'
 import { niceShortDate } from '../liveshare/fileHelpers'
@@ -35,6 +35,12 @@ const initials = computed(() => (props.user.name || props.user.email || '?')
   .trim().split(/\s+/).slice(0, 2).map(part => Array.from(part)[0]).join('').toUpperCase())
 
 const label = (key, args) => t.value(`settings.users.${key}`, args)
+
+// Online now, or when they were last seen
+const lastActive = computed(() => relativeTime(props.user.last_activity_at, formatLocale.value) || label('never'))
+const lastActiveExact = computed(() => props.user.last_activity_at
+  ? new Date(props.user.last_activity_at).toLocaleString(formatLocale.value, { dateStyle: 'medium', timeStyle: 'short' })
+  : label('never'))
 
 // Confirm against the account that was selected, even if the list refreshes.
 const perform = async ({ title, message, submit, success, failure, requiredText }) => {
@@ -84,6 +90,13 @@ const menuItems = computed(() => {
       action: () => perform({
         title: 'resend_activation', message: 'confirm_resend', submit: resendActivation,
         success: 'resend_activation_success', failure: 'resend_activation_failed'
+      })
+    },
+    !self.value && user.active && {
+      key: 'sign-out', label: label('sign_out'), icon: LogOut,
+      action: () => perform({
+        title: 'sign_out', message: 'sign_out_confirm', submit: signOutUser,
+        success: 'signed_out_success', failure: 'sign_out_failed'
       })
     },
     !self.value && {
@@ -146,6 +159,10 @@ const menuItems = computed(() => {
           {{ user.active ? label('active') : label('not_activated') }}
         </span>
         <span class="date">{{ label('created') }} {{ niceShortDate(user.created_at) }}</span>
+        <span class="presence" :class="{ online: user.is_online }" :title="lastActiveExact">
+          <span class="online-dot" aria-hidden="true"></span>
+          {{ user.is_online ? label('online') : label('last_active') + ' ' + lastActive }}
+        </span>
       </div>
 
       <div class="access">
@@ -223,6 +240,10 @@ const menuItems = computed(() => {
                 </dd>
               </div>
               <div><dt>{{ $t('settings.title.api_tokens') }}</dt><dd>{{ user.api_tokens_count }}</dd></div>
+              <div>
+                <dt>{{ label('last_active') }}</dt>
+                <dd :title="lastActiveExact">{{ user.is_online ? label('online') : lastActive }}</dd>
+              </div>
             </dl>
           </section>
         </div>
@@ -334,6 +355,29 @@ const menuItems = computed(() => {
   }
 
   &.active { color: color-mix(in srgb, var(--color-success) 78%, var(--sp-card-text)); }
+}
+
+.presence {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--muted);
+  font-weight: 400;
+  font-size: 13px;
+
+  .online-dot {
+    width: 7px;
+    height: 7px;
+    flex: none;
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--sp-card-text) 35%, transparent);
+  }
+
+  &.online {
+    color: color-mix(in srgb, var(--color-success) 78%, var(--sp-card-text));
+    font-weight: 500;
+    .online-dot { background: currentColor; }
+  }
 }
 
 .role {

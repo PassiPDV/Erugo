@@ -1,12 +1,12 @@
 <script setup>
-import { ref, computed, onMounted } from 'vue'
+import { ref, computed, onMounted, onUnmounted } from 'vue'
 import { ArrowUpRight, Users as UsersIcon } from 'lucide-vue-next'
 import { useTranslate } from '@tolgee/vue'
 import { useToast } from 'vue-toastification'
 import { getUsers } from '../../api'
 import { useSetting } from '../../composables/useSetting'
 import { useSettingsNavigation } from '../../composables/useSettingsNavigation'
-import { matchingUsers, normalizeUser } from '../../lib/userList'
+import { matchingUsers, normalizeUser, sortUsers, USER_SORTS, DEFAULT_USER_SORT } from '../../lib/userList'
 import ListToolbar from '../ListToolbar.vue'
 import SettingsLoading from './SettingsLoading.vue'
 import UserRow from './UserRow.vue'
@@ -28,19 +28,25 @@ const role = ref('all')
 const status = ref('all')
 const editor = ref(null)
 
+// How long after their last request someone still counts as online
+const onlineMinutes = ref(5)
+
 let lastRequest = 0
-const loadUsers = async () => {
+// quiet: the minutely refresh of who is online, without spinner or error toast
+const loadUsers = async ({ quiet = false } = {}) => {
   const request = ++lastRequest
-  loading.value = true
+  if (!quiet) loading.value = true
   try {
     const data = await getUsers({ includeShareStats: true })
     if (request !== lastRequest) return
     users.value = data.users.map(normalizeUser)
+    if (data.online_minutes) onlineMinutes.value = Number(data.online_minutes)
     failed.value = false
   } catch (error) {
     if (request !== lastRequest) return
-    failed.value = true
     console.error(error)
+    if (quiet) return
+    failed.value = true
     toast.error(t.value('settings.load_failed'))
   } finally {
     if (request === lastRequest) {
@@ -50,22 +56,57 @@ const loadUsers = async () => {
   }
 }
 
-onMounted(loadUsers)
+// Who is online changes all the time: refresh the list every minute
+let refreshTimer = null
+onMounted(() => {
+  loadUsers()
+  refreshTimer = setInterval(() => {
+    if (!editor.value && document.visibilityState === 'visible') loadUsers({ quiet: true })
+  }, 60 * 1000)
+})
+onUnmounted(() => clearInterval(refreshTimer))
+
+// The chosen order is remembered in this browser
+const SORT_STORAGE_KEY = 'erugo_users_sort'
+const readSort = () => {
+  try {
+    const saved = localStorage.getItem(SORT_STORAGE_KEY)
+    if (USER_SORTS.includes(saved)) return saved
+  } catch {
+    // storage unavailable: use the default
+  }
+  return DEFAULT_USER_SORT
+}
+const sort = ref(readSort())
+const changeSort = () => {
+  try {
+    localStorage.setItem(SORT_STORAGE_KEY, sort.value)
+  } catch {
+    // not remembered, that's fine
+  }
+}
+const onlineCount = computed(() => users.value.filter(user => user.is_online).length)
 
 const matches = computed(() => matchingUsers(users.value, role.value, search.value))
 const filters = computed(() => {
   const total = matches.value.length
   const active = matches.value.filter(user => user.active).length
+  const online = matches.value.filter(user => user.is_online).length
   return [
     { key: 'all', label: t.value('settings.users.filter_all'), count: total },
+    { key: 'online', label: t.value('settings.users.online'), count: online },
     { key: 'active', label: t.value('settings.stats.users.active'), count: active },
     { key: 'inactive', label: t.value('settings.users.filter_not_activated'), count: total - active }
   ]
 })
-const visibleUsers = computed(() => status.value === 'all'
-  ? matches.value
-  : matches.value.filter(user => user.active === (status.value === 'active'))
-)
+const visibleUsers = computed(() => {
+  const list = status.value === 'all'
+    ? matches.value
+    : status.value === 'online'
+      ? matches.value.filter(user => user.is_online)
+      : matches.value.filter(user => user.active === (status.value === 'active'))
+  return sortUsers(list, sort.value)
+})
 const hasGuests = computed(() => users.value.some(user => user.is_guest))
 
 const clearFilters = () => {
@@ -96,6 +137,9 @@ defineExpose({ addUser: () => { editor.value = {} } })
           <option value="restricted">{{ $t('settings.users.restricted') }}</option>
           <option v-if="hasGuests || role === 'guest'" value="guest">{{ $t('settings.users.guest') }}</option>
         </select>
+        <select v-model="sort" class="sp-select" :aria-label="$t('settings.users.sort_by')" @change="changeSort">
+          <option v-for="key in USER_SORTS" :key="key" :value="key">{{ $t('settings.users.sort.' + key) }}</option>
+        </select>
       </ListToolbar>
       <div v-if="failed" class="sp-empty">
         <p>{{ $t('settings.load_failed') }}</p>
@@ -118,6 +162,11 @@ defineExpose({ addUser: () => { editor.value = {} } })
       </div>
       <div class="sp-card-footer">
         <span role="status">{{ $t('settings.users.count', { count: visibleUsers.length }) }}</span>
+        <span class="online-summary" :title="$t('settings.users.online_explanation', { minutes: onlineMinutes })">
+          <span class="online-dot" :class="{ online: onlineCount > 0 }" aria-hidden="true"></span>
+          {{ $t('settings.users.online_count', { online: onlineCount, total: users.length }) }}
+          <span class="online-explanation">{{ $t('settings.users.online_explanation', { minutes: onlineMinutes }) }}</span>
+        </span>
         <div v-if="!loadingRegistration" class="registration">
           <span>{{ $t(selfRegistrationEnabled ? 'settings.users.self_registration_on' : 'settings.users.self_registration_off') }}</span>
           <button type="button" class="sp-link-button" @click="navigateTo('system.auth.self_registration')">
@@ -153,6 +202,26 @@ defineExpose({ addUser: () => { editor.value = {} } })
     padding: 15px var(--list-gutter);
     font-size: 13px;
   }
+
+  .online-summary {
+    display: inline-flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 4px 6px;
+  }
+
+  .online-explanation { opacity: 0.7; }
+
+  .online-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--sp-card-text) 35%, transparent);
+
+    &.online { background: var(--color-success); }
+  }
+
+  .registration { margin-left: auto; }
 
   .sp-link-button {
     text-decoration: none;
