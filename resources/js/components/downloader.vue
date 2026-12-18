@@ -1423,7 +1423,7 @@ onUnmounted(() => window.removeEventListener('keydown', onKeydown))
 // like the lockout countdown, stay readable
 .password-input-container .input-container .error-message {
   position: static;
-  margin-top: 8px;
+  margin: 8px 0 6px;
   text-align: center;
   line-height: 1.4;
 }

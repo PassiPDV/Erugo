@@ -56,6 +56,8 @@ select:disabled {
   label { min-width: 0; }
   input:not([type='checkbox']), textarea {
     display: block;
+    // width: 100% plus padding would push the field past the sheet's edge
+    box-sizing: border-box;
     margin: 6px 0 0;
     padding-inline: 14px;
     font-size: 16px;

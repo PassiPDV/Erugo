@@ -161,7 +161,7 @@ const menuItems = computed(() => {
         <span class="date">{{ label('created') }} {{ niceShortDate(user.created_at) }}</span>
         <span class="presence" :class="{ online: user.is_online }" :title="lastActiveExact">
           <span class="online-dot" aria-hidden="true"></span>
-          {{ user.is_online ? label('online') : label('last_active') + ' ' + lastActive }}
+          {{ user.is_online ? label('online') : label('last_active') + ': ' + lastActive }}
         </span>
       </div>
 
