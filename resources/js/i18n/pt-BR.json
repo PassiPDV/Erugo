@@ -1563,7 +1563,17 @@
       "login_page_mode_providers_only": "Apenas provedores de autenticação e chaves de acesso",
       "login_page_mode_providers_first": "Provedores de autenticação e chaves de acesso, com o botão “Entrar com e-mail”",
       "login_page_mode_help": "Se nenhum provedor de autenticação ou login com chave de acesso estiver ativado, o formulário de e-mail sempre será exibido. Adicione ?login=email ao endereço para abrir o formulário de e-mail independentemente desta configuração.",
-      "login_page_description": "Se todos entrarem por um provedor de autenticação como a Microsoft ou o Google, você pode ocultar o formulário de e-mail e senha ou exibi-lo ao clicar em um botão. O mesmo vale para o botão “Criar conta”. Isso só altera a página. Quem tiver uma senha ainda poderá usá-la para entrar, e o aplicativo móvel continuará usando a senha."
+      "login_page_description": "Se todos entrarem por um provedor de autenticação como a Microsoft ou o Google, você pode ocultar o formulário de e-mail e senha ou exibi-lo ao clicar em um botão. O mesmo vale para o botão “Criar conta”. Isso só altera a página. Quem tiver uma senha ainda poderá usá-la para entrar, e o aplicativo móvel continuará usando a senha.",
+      "detect_browser_language": "Detectar o idioma do navegador",
+      "detect_browser_language_description": "Mostra o Erugo no idioma do navegador do visitante, quando disponível. Um idioma escolhido no seletor sempre tem prioridade; caso contrário, é usado o idioma padrão.",
+      "share_password_rules": "Regras das senhas de compartilhamento",
+      "share_password_rules_description": "Todo compartilhamento precisa de uma senha. Estas regras valem para novos compartilhamentos, inclusive envios por solicitações de arquivos e pelo aplicativo. Compartilhamentos existentes mantêm a senha.",
+      "share_password_min_length": "Tamanho mínimo",
+      "share_password_min_length_invalid": "O tamanho mínimo deve estar entre 4 e 128.",
+      "share_password_require_uppercase": "Exigir uma letra maiúscula",
+      "share_password_require_lowercase": "Exigir uma letra minúscula",
+      "share_password_require_number": "Exigir um número",
+      "share_password_require_symbol": "Exigir um caractere especial"
     },
     "system_auth_provider_info_link": "Sobre {name}",
     "table": {
@@ -1708,7 +1718,21 @@
       "revoke_api_tokens_success": "Tokens de API revogados para {name}",
       "revoke_api_tokens_failed": "Falha ao revogar os tokens de API",
       "two_factor_not_set_up": "Sem autenticação de dois fatores",
-      "two_factor_not_set_up_help": "Esta conta exige autenticação de dois fatores. Será necessário configurá-la no próximo login."
+      "two_factor_not_set_up_help": "Esta conta exige autenticação de dois fatores. Será necessário configurá-la no próximo login.",
+      "online": "Online",
+      "offline": "Offline",
+      "last_active": "Última atividade",
+      "last_login": "Último login",
+      "never": "nunca",
+      "online_count": "{online} de {total} usuários online",
+      "online_explanation": "(ativos nos últimos {minutes} minutos)",
+      "refresh": "Atualizar",
+      "sign_out": "Desconectar",
+      "sign_out_confirm_title": "Desconectar usuário",
+      "sign_out_confirm": "Desconectar {name} de todos os dispositivos? Os envios em andamento param e será preciso entrar novamente.",
+      "signed_out_success": "{name} foi desconectado.",
+      "sign_out_failed": "Não foi possível desconectar o usuário.",
+      "cannot_sign_out_yourself": "Use a opção normal de sair para encerrar sua própria sessão."
     },
     "nav": {
       "settings": "Configurações",
@@ -2034,7 +2058,16 @@
     "pause": "Pausar upload",
     "resume": "Retomar upload",
     "size_exceeded": "Este compartilhamento excede o limite de {limit}.",
-    "upload_failed": "Falha no upload. {reason}"
+    "upload_failed": "Falha no upload. {reason}",
+    "password_rules_title": "Regras da senha",
+    "password_rules_not_met": "A senha ainda não atende a todas as regras.",
+    "password_rule": {
+      "min_length": "Pelo menos {value} caracteres",
+      "uppercase": "Uma letra maiúscula",
+      "lowercase": "Uma letra minúscula",
+      "number": "Um número",
+      "symbol": "Um caractere especial"
+    }
   },
   "uploading": {
     "files": "{value, plural, one {Enviando # arquivo} other {Enviando # arquivos}}"

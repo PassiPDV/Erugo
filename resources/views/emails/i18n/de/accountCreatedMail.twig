@@ -1,0 +1,14 @@
+{% extends 'emails/layout' %}
+
+{% block header %}Konto erstellt! Legen Sie Ihr Passwort fest
+{% endblock %}
+
+{% block content %}
+<h2>Hallo {{ user.name }},</h2>
+
+<p>Wir haben für Sie ein Konto bei {{ settings.application_name }} angelegt.</p>
+<p>Bitte legen Sie Ihr Passwort fest, um loszulegen.</p>
+{% endblock %}
+
+{% block action_url %}{{ settings.application_url }}/reset-password/{{ token }}{% endblock %}
+{% block action_text %}Passwort festlegen{% endblock %}

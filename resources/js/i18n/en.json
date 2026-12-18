@@ -1563,7 +1563,17 @@
       "login_page_mode_providers_only": "Only auth providers and passkeys",
       "login_page_mode_providers_first": "Auth providers and passkeys, with a \"Sign in with email\" button",
       "login_page_mode_help": "With no auth provider or passkey sign-in turned on, the email form is always shown. Add ?login=email to the address to get the email form whatever this is set to.",
-      "login_page_description": "If everyone signs in through an auth provider such as Microsoft or Google, you can hide the email and password form or put it behind a button. The \"Create account\" button goes with it. This only changes the page: anyone with a password can still sign in with it, and the mobile app still signs in with a password."
+      "login_page_description": "If everyone signs in through an auth provider such as Microsoft or Google, you can hide the email and password form or put it behind a button. The \"Create account\" button goes with it. This only changes the page: anyone with a password can still sign in with it, and the mobile app still signs in with a password.",
+      "detect_browser_language": "Detect browser language",
+      "detect_browser_language_description": "Show Erugo in the visitor's browser language when it's available. A language picked in the language selector always wins; otherwise the default language is used.",
+      "share_password_rules": "Share password rules",
+      "share_password_rules_description": "Every share needs a password. These rules apply to new shares, including uploads through reverse share requests and the app. Existing shares keep their password.",
+      "share_password_min_length": "Minimum length",
+      "share_password_min_length_invalid": "The minimum password length must be between 4 and 128.",
+      "share_password_require_uppercase": "Require an uppercase letter",
+      "share_password_require_lowercase": "Require a lowercase letter",
+      "share_password_require_number": "Require a number",
+      "share_password_require_symbol": "Require a special character"
     },
     "system_auth_provider_info_link": "About {name}",
     "table": {
@@ -1708,7 +1718,21 @@
       "revoke_api_tokens_success": "API tokens revoked for {name}",
       "revoke_api_tokens_failed": "Failed to revoke API tokens",
       "two_factor_not_set_up": "No 2FA",
-      "two_factor_not_set_up_help": "Two-factor authentication is required for this account but hasn't been set up. They'll be asked to at their next sign-in."
+      "two_factor_not_set_up_help": "Two-factor authentication is required for this account but hasn't been set up. They'll be asked to at their next sign-in.",
+      "online": "Online",
+      "offline": "Offline",
+      "last_active": "Last active",
+      "last_login": "Last sign-in",
+      "never": "never",
+      "online_count": "{online} of {total} users online",
+      "online_explanation": "(active in the last {minutes} minutes)",
+      "refresh": "Refresh",
+      "sign_out": "Sign out",
+      "sign_out_confirm_title": "Sign out user",
+      "sign_out_confirm": "Sign {name} out on every device? Uploads in progress stop, and they have to sign in again.",
+      "signed_out_success": "{name} has been signed out.",
+      "sign_out_failed": "Couldn't sign the user out.",
+      "cannot_sign_out_yourself": "Use the normal sign-out to end your own session."
     },
     "nav": {
       "settings": "Settings",
@@ -2036,7 +2060,16 @@
     "pause": "Pause upload",
     "resume": "Resume upload",
     "size_exceeded": "This share exceeds the {limit} size limit.",
-    "upload_failed": "Upload failed. {reason}"
+    "upload_failed": "Upload failed. {reason}",
+    "password_rules_title": "Password rules",
+    "password_rules_not_met": "The password doesn't meet all the rules yet.",
+    "password_rule": {
+      "min_length": "At least {value} characters",
+      "uppercase": "An uppercase letter",
+      "lowercase": "A lowercase letter",
+      "number": "A number",
+      "symbol": "A special character"
+    }
   },
   "uploading": {
     "files": "{value, plural, one {Uploading # file} other {Uploading # files}}"

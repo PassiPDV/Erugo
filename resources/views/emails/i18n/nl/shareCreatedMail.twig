@@ -1,0 +1,14 @@
+{% extends 'emails/layout' %}
+
+{% block header %}Er staan bestanden voor je klaar
+{% endblock %}
+
+{% block content %}
+<h2>Hallo {{ recipient_name }},</h2>
+
+<p>{{ sender_name }} heeft {{ share.file_count }} {{ share.file_count == 1 ? 'bestand' : 'bestanden' }} met je gedeeld.</p>
+<p>Klik op de knop hieronder om je bestanden te openen.</p>
+{% endblock %}
+
+{% block action_url %}{{ settings.application_url }}/shares/{{ share.long_id }}{% endblock %}
+{% block action_text %}Bestanden downloaden{% endblock %}

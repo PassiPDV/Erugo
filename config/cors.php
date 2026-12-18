@@ -13,7 +13,9 @@ return [
         'Content-Type',
         'X-Requested-With',
         'Authorization',
-        'X-XSRF-TOKEN'
+        'X-XSRF-TOKEN',
+        // The language the web app is shown in, for emails (App\Support\MailLocale)
+        'X-Erugo-Locale',
     ],
 
     'exposed_headers' => [],

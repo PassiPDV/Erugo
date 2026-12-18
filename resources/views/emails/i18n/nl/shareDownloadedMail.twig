@@ -1,0 +1,15 @@
+{% extends 'emails/layout' %}
+
+{% block header %}Share gedownload
+{% endblock %}
+
+{% block content %}
+<h2>Hallo {{ share.user.name }},</h2>
+<p>Je share "{{ share.name }}" is gedownload.</p>
+<p>
+	<small>We sturen dit bericht alleen bij de eerste download van een share.</small>
+</p>
+{% endblock %}
+
+{% block action_url %}{{ settings.application_url }}/shares/{{ share.long_id }}{% endblock %}
+{% block action_text %}Share bekijken{% endblock %}

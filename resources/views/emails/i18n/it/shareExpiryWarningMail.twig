@@ -1,0 +1,13 @@
+{% extends 'emails/layout' %}
+
+{% block header %}La tua condivisione scadrà a breve
+{% endblock %}
+
+{% block content %}
+<h2>Ciao {{ share.user.first_name }},</h2>
+<p>La tua condivisione ({{ share.name }} / {{ share.long_id }}) scadrà {{ share_expires_in }}.</p>
+<p>Puoi prolungare la scadenza in "Le mie condivisioni".</p>
+{% endblock %}
+
+{% block action_url %}{{ settings.application_url }}{% endblock %}
+{% block action_text %}Apri {{ settings.application_name }}{% endblock %}

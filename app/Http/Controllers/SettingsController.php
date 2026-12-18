@@ -42,6 +42,17 @@ class SettingsController extends Controller
         ApiTokens::SETTING_ENABLED,
         NotificationChannel::SETTING_USER_ENABLED,
         NotificationChannel::SETTING_ALLOW_PRIVATE,
+        // Share password rules and browser language detection
+        'share_password_require_uppercase',
+        'share_password_require_lowercase',
+        'share_password_require_number',
+        'share_password_require_symbol',
+        'detect_browser_language',
+    ];
+
+    /** Whole-number settings and the range each may take. */
+    private const NUMBER_SETTINGS = [
+        'share_password_min_length' => [4, 128],
     ];
 
     public function write(Request $request)
@@ -92,6 +103,21 @@ class SettingsController extends Controller
         foreach (self::ON_OFF_SETTINGS as $key) {
             if (array_key_exists($key, $changes) && !in_array($changes[$key], ['true', 'false'], true)) {
                 $message = $key . ' must be true or false';
+                return response()->json([
+                    'status' => 'error',
+                    'message' => $message,
+                    'errors' => [['key' => $key, 'error' => $message]],
+                ], 422);
+            }
+        }
+
+        foreach (self::NUMBER_SETTINGS as $key => [$min, $max]) {
+            if (!array_key_exists($key, $changes)) {
+                continue;
+            }
+            $number = filter_var($changes[$key], FILTER_VALIDATE_INT);
+            if ($number === false || $number < $min || $number > $max) {
+                $message = "{$key} must be a whole number from {$min} to {$max}";
                 return response()->json([
                     'status' => 'error',
                     'message' => $message,

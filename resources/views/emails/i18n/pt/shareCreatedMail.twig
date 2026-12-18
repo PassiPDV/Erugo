@@ -1,0 +1,14 @@
+{% extends 'emails/layout' %}
+
+{% block header %}Tem ficheiros para transferir
+{% endblock %}
+
+{% block content %}
+<h2>Olá {{ recipient_name }},</h2>
+
+<p>{{ sender_name }} partilhou {{ share.file_count }} {{ share.file_count == 1 ? 'ficheiro' : 'ficheiros' }} consigo.</p>
+<p>Clique no botão abaixo para aceder aos ficheiros.</p>
+{% endblock %}
+
+{% block action_url %}{{ settings.application_url }}/shares/{{ share.long_id }}{% endblock %}
+{% block action_text %}Transferir ficheiros{% endblock %}

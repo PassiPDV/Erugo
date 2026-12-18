@@ -19,6 +19,7 @@ use App\Models\ReverseShareInvite;
 use Illuminate\Support\Facades\Hash;
 use App\Mail\accountCreatedMail;
 use App\Jobs\sendEmail;
+use App\Support\UserActivity;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 
@@ -251,6 +252,8 @@ class UsersController extends Controller
         // The admin policy requires it for this user.
         $user->setAttribute('two_factor_required', $twoFactor->isRequiredFor($user));
         $user->makeHidden(['passkeys_exists', 'totp_enabled_at']);
+        // Online: a request in the last few minutes and no sign-out since
+        $user->setAttribute('is_online', UserActivity::isOnline($user));
       });
 
     // User pickers only need names. The directory gets a single grouped
@@ -263,7 +266,37 @@ class UsersController extends Controller
       'status' => 'success',
       'message' => 'Users fetched successfully',
       'data' => [
-        'users' => $users
+        'users' => $users,
+        'online_minutes' => UserActivity::ONLINE_MINUTES,
+      ]
+    ]);
+  }
+
+  // sign a user out on every device [admin]
+  public function signOut($id)
+  {
+    $user = User::find($id);
+
+    if (!$user) {
+      return response()->json(['status' => 'error', 'message' => 'User not found'], 404);
+    }
+
+    // Signing yourself out from here would end the admin's own session
+    // mid-click; the normal logout button is the way for that.
+    if ((int) $user->id === (int) Auth::id()) {
+      return response()->json(['status' => 'error', 'message' => 'You cannot sign yourself out here'], 422);
+    }
+
+    UserActivity::signOutEverywhere($user);
+
+    return response()->json([
+      'status' => 'success',
+      'message' => 'User signed out',
+      'data' => [
+        'user' => [
+          'id' => $user->id,
+          'is_online' => false,
+        ]
       ]
     ]);
   }

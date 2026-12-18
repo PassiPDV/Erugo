@@ -1,0 +1,20 @@
+{% extends 'emails/layout' %}
+
+{% block header %}La tua condivisione è scaduta
+{% endblock %}
+
+{% block content %}
+<h2>Ciao {{ share.user.first_name }},</h2>
+<p>La tua condivisione ({{ share.name }} / {{ share.long_id }}) è scaduta.</p>
+
+{% if share.download_count > 0 %}
+	<p>La condivisione è stata scaricata {{ share.download_count }} {{ share.download_count == 1 ? 'volta' : 'volte' }}.</p>
+{% else %}
+	<p>La condivisione non è stata scaricata.</p>
+{% endif %}
+
+<p>Puoi riattivarla in "Le mie condivisioni".</p>
+{% endblock %}
+
+{% block action_url %}{{ settings.application_url }}{% endblock %}
+{% block action_text %}Apri {{ settings.application_name }}{% endblock %}

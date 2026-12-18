@@ -1369,7 +1369,17 @@
         "hex8": "Hexadécimal (8 caractères)",
         "custom": "Personnalisé"
       },
-      "file_replacement": "Remplacement de fichiers"
+      "file_replacement": "Remplacement de fichiers",
+      "detect_browser_language": "Détecter la langue du navigateur",
+      "detect_browser_language_description": "Affiche Erugo dans la langue du navigateur du visiteur lorsqu'elle est disponible. Une langue choisie dans le sélecteur reste prioritaire ; sinon, la langue par défaut est utilisée.",
+      "share_password_rules": "Règles des mots de passe de partage",
+      "share_password_rules_description": "Chaque partage nécessite un mot de passe. Ces règles s'appliquent aux nouveaux partages, y compris les envois via les demandes de fichiers et l'application. Les partages existants gardent leur mot de passe.",
+      "share_password_min_length": "Longueur minimale",
+      "share_password_min_length_invalid": "La longueur minimale doit être comprise entre 4 et 128.",
+      "share_password_require_uppercase": "Exiger une majuscule",
+      "share_password_require_lowercase": "Exiger une minuscule",
+      "share_password_require_number": "Exiger un chiffre",
+      "share_password_require_symbol": "Exiger un caractère spécial"
     },
     "system_auth_provider_info_link": "À propos de {name}",
     "table": {
@@ -1514,7 +1524,21 @@
       "revoke_api_tokens_success": "Jetons d'API révoqués pour {name}",
       "revoke_api_tokens_failed": "Échec de la révocation des jetons d'API",
       "two_factor_not_set_up": "Pas de 2FA",
-      "two_factor_not_set_up_help": "L'authentification à deux facteurs est obligatoire pour ce compte mais n'a pas été configurée. La configuration sera demandée à la prochaine connexion."
+      "two_factor_not_set_up_help": "L'authentification à deux facteurs est obligatoire pour ce compte mais n'a pas été configurée. La configuration sera demandée à la prochaine connexion.",
+      "online": "En ligne",
+      "offline": "Hors ligne",
+      "last_active": "Dernière activité",
+      "last_login": "Dernière connexion",
+      "never": "jamais",
+      "online_count": "{online} utilisateurs sur {total} en ligne",
+      "online_explanation": "(actifs au cours des {minutes} dernières minutes)",
+      "refresh": "Actualiser",
+      "sign_out": "Déconnecter",
+      "sign_out_confirm_title": "Déconnecter l'utilisateur",
+      "sign_out_confirm": "Déconnecter {name} sur tous ses appareils ? Les envois en cours s'arrêtent et une nouvelle connexion sera nécessaire.",
+      "signed_out_success": "{name} a été déconnecté(e).",
+      "sign_out_failed": "Impossible de déconnecter l'utilisateur.",
+      "cannot_sign_out_yourself": "Utilisez la déconnexion habituelle pour fermer votre propre session."
     },
     "nav": {
       "settings": "Paramètres",
@@ -1886,7 +1910,16 @@
     "pause": "Suspendre l’envoi",
     "resume": "Reprendre l’envoi",
     "size_exceeded": "Ce partage dépasse la limite de {limit}.",
-    "upload_failed": "Échec de l’envoi. {reason}"
+    "upload_failed": "Échec de l’envoi. {reason}",
+    "password_rules_title": "Règles du mot de passe",
+    "password_rules_not_met": "Le mot de passe ne respecte pas encore toutes les règles.",
+    "password_rule": {
+      "min_length": "Au moins {value} caractères",
+      "uppercase": "Une majuscule",
+      "lowercase": "Une minuscule",
+      "number": "Un chiffre",
+      "symbol": "Un caractère spécial"
+    }
   },
   "uploading": {
     "files": "{value, plural, one {Envoi de # fichier} other {Envoi de # fichiers}}"

@@ -17,6 +17,7 @@ class UpdateGeneralSettingsRequest extends FormRequest
             'application_url' => 'sometimes|url|max:255',
             'default_language' => 'sometimes|string|in:en,de,fr,it,nl,pt,pt-BR',
             'show_language_selector' => 'sometimes|boolean',
+            'detect_browser_language' => 'sometimes|boolean',
         ];
     }
 

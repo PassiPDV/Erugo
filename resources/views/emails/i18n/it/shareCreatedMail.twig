@@ -1,0 +1,14 @@
+{% extends 'emails/layout' %}
+
+{% block header %}Hai dei file da scaricare
+{% endblock %}
+
+{% block content %}
+<h2>Ciao {{ recipient_name }},</h2>
+
+<p>{{ sender_name }} ha condiviso con te {{ share.file_count }} {{ share.file_count == 1 ? 'file' : 'file' }}.</p>
+<p>Fai clic sul pulsante qui sotto per accedere ai file.</p>
+{% endblock %}
+
+{% block action_url %}{{ settings.application_url }}/shares/{{ share.long_id }}{% endblock %}
+{% block action_text %}Scarica i file{% endblock %}

@@ -1563,7 +1563,17 @@
       "login_page_mode_providers_only": "Apenas fornecedores de autenticação e chaves de acesso",
       "login_page_mode_providers_first": "Fornecedores de autenticação e chaves de acesso, com o botão «Iniciar sessão com e-mail»",
       "login_page_mode_help": "Se não tiver ativado nenhum fornecedor de autenticação nem o início de sessão com chave de acesso, o formulário de e-mail é sempre apresentado. Acrescente ?login=email ao endereço para abrir o formulário de e-mail independentemente desta definição.",
-      "login_page_description": "Se todos iniciarem sessão através de um fornecedor de autenticação como a Microsoft ou a Google, pode ocultar o formulário de e-mail e palavra-passe ou mostrá-lo apenas ao clicar num botão. A mesma opção aplica-se ao botão «Criar conta». Só muda a apresentação da página. Quem tiver uma palavra-passe pode continuar a utilizá-la para iniciar sessão e a aplicação móvel continua a pedir uma palavra-passe."
+      "login_page_description": "Se todos iniciarem sessão através de um fornecedor de autenticação como a Microsoft ou a Google, pode ocultar o formulário de e-mail e palavra-passe ou mostrá-lo apenas ao clicar num botão. A mesma opção aplica-se ao botão «Criar conta». Só muda a apresentação da página. Quem tiver uma palavra-passe pode continuar a utilizá-la para iniciar sessão e a aplicação móvel continua a pedir uma palavra-passe.",
+      "detect_browser_language": "Detetar o idioma do navegador",
+      "detect_browser_language_description": "Mostra o Erugo no idioma do navegador do visitante, quando disponível. Um idioma escolhido no seletor tem sempre prioridade; caso contrário, é usado o idioma predefinido.",
+      "share_password_rules": "Regras das palavras-passe de partilha",
+      "share_password_rules_description": "Cada partilha precisa de uma palavra-passe. Estas regras aplicam-se a novas partilhas, incluindo envios através de pedidos de ficheiros e da aplicação. As partilhas existentes mantêm a sua palavra-passe.",
+      "share_password_min_length": "Comprimento mínimo",
+      "share_password_min_length_invalid": "O comprimento mínimo tem de estar entre 4 e 128.",
+      "share_password_require_uppercase": "Exigir uma letra maiúscula",
+      "share_password_require_lowercase": "Exigir uma letra minúscula",
+      "share_password_require_number": "Exigir um número",
+      "share_password_require_symbol": "Exigir um carácter especial"
     },
     "system_auth_provider_info_link": "Sobre {name}",
     "table": {
@@ -1708,7 +1718,21 @@
       "revoke_api_tokens_success": "Tokens de API revogados para {name}",
       "revoke_api_tokens_failed": "Falha ao revogar os tokens de API",
       "two_factor_not_set_up": "Sem autenticação de dois fatores",
-      "two_factor_not_set_up_help": "Esta conta exige autenticação de dois fatores. Será necessário configurá-la no próximo início de sessão."
+      "two_factor_not_set_up_help": "Esta conta exige autenticação de dois fatores. Será necessário configurá-la no próximo início de sessão.",
+      "online": "Online",
+      "offline": "Offline",
+      "last_active": "Última atividade",
+      "last_login": "Último início de sessão",
+      "never": "nunca",
+      "online_count": "{online} de {total} utilizadores online",
+      "online_explanation": "(ativos nos últimos {minutes} minutos)",
+      "refresh": "Atualizar",
+      "sign_out": "Terminar sessão",
+      "sign_out_confirm_title": "Terminar sessão do utilizador",
+      "sign_out_confirm": "Terminar a sessão de {name} em todos os dispositivos? Os envios em curso param e será preciso iniciar sessão novamente.",
+      "signed_out_success": "A sessão de {name} foi terminada.",
+      "sign_out_failed": "Não foi possível terminar a sessão do utilizador.",
+      "cannot_sign_out_yourself": "Use a opção normal de terminar sessão para a sua própria sessão."
     },
     "nav": {
       "settings": "Definições",
@@ -2036,7 +2060,16 @@
     "pause": "Colocar em pausa",
     "resume": "Retomar carregamento",
     "size_exceeded": "Esta partilha excede o limite de {limit}.",
-    "upload_failed": "Falha no carregamento. {reason}"
+    "upload_failed": "Falha no carregamento. {reason}",
+    "password_rules_title": "Regras da palavra-passe",
+    "password_rules_not_met": "A palavra-passe ainda não cumpre todas as regras.",
+    "password_rule": {
+      "min_length": "Pelo menos {value} caracteres",
+      "uppercase": "Uma letra maiúscula",
+      "lowercase": "Uma letra minúscula",
+      "number": "Um número",
+      "symbol": "Um carácter especial"
+    }
   },
   "uploading": {
     "files": "{value, plural, one {A carregar # ficheiro} other {A carregar # ficheiros}}"

@@ -10,6 +10,7 @@ import 'vue-toastification/dist/index.css'
 import { domData } from './domData'
 import { keepCheckboxOutlineVisible } from './lib/injectThemeVariables'
 import { languages, languageOptions, formatLocale, localeFor } from './lib/languages'
+import { detectInitialLanguage, installLocaleHeader } from './lib/locale'
 import english from './i18n/en.json'
 
 let clickOutsideEvent = null
@@ -120,7 +121,9 @@ for (const { code } of languages) {
 }
 
 const tolgee = Tolgee().use(DevTools()).use(FormatIcu()).init({
-  ...languageOptions(localStorage.getItem('language'), domData().default_language),
+  // A language the visitor picked, else the browser's (if the admin allows
+  // it), else the admin's default language
+  ...languageOptions(detectInitialLanguage(domData()), domData().default_language),
   staticData,
 
   // for development
@@ -134,6 +137,10 @@ const syncLanguage = (code) => {
 }
 syncLanguage(tolgee.getLanguage())
 tolgee.on('language', ({ value }) => syncLanguage(value))
+
+// Tell the server which language is in use, so emails people trigger go out
+// in that language (app/Support/MailLocale.php)
+installLocaleHeader(() => tolgee.getLanguage(), domData().api_url)
 
 // The server writes the active theme's colours into the page
 keepCheckboxOutlineVisible()

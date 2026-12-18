@@ -27,6 +27,11 @@ class UpdateSharesSettingsRequest extends FormRequest
             'default_upload_mode' => 'sometimes|in:chunked,direct',
             'allow_direct_uploads' => 'sometimes|boolean',
             'allow_chunked_uploads' => 'sometimes|boolean',
+            'share_password_min_length' => 'sometimes|integer|min:4|max:128',
+            'share_password_require_uppercase' => 'sometimes|boolean',
+            'share_password_require_lowercase' => 'sometimes|boolean',
+            'share_password_require_number' => 'sometimes|boolean',
+            'share_password_require_symbol' => 'sometimes|boolean',
         ];
     }
 
