@@ -2014,7 +2014,9 @@
       "title": "Interrupted upload",
       "total_size": "Total size"
     },
+    "password_cancel": "Cancel",
     "password_confirmation_required": "Password confirmation required",
+    "password_mandatory": "Every share needs a password. Please set one before uploading.",
     "password_mismatch": "Passwords don't match",
     "password_required": "Password is required to protect share",
     "show_password": "Show password",

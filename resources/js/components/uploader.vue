@@ -418,6 +418,14 @@ const uploadFiles = async () => {
     }))
     return
   }
+  // A password is mandatory for every new share: ask for it before anything is uploaded.
+  // Files added to an existing share keep that share's own password.
+  if (!addingToShare.value && !passwordProtected.value) {
+    uploadPendingPassword.value = true
+    openPasswordForm()
+    toast.error(t.value('uploader.password_mandatory'))
+    return
+  }
 
   const uploadId = simpleUUID()
   currentlyUploading.value = true
@@ -554,6 +562,7 @@ const doTusUpload = async (uploadId) => {
         uploadBasket.value = []
         shareName.value = ''
         shareDescription.value = ''
+        if (!addingToShare.value) removePassword()
       },
       reportError
     )
@@ -664,6 +673,11 @@ const toggleExpirySettings = () => {
 }
 
 const showPasswordForm = ref(false)
+// Set when "Upload" was clicked without a password; the upload starts once one is set
+const uploadPendingPassword = ref(false)
+watch(showPasswordForm, (open) => {
+  if (!open) uploadPendingPassword.value = false
+})
 const showFormPassword = ref(false)
 const showPasswordCopySuccess = ref(false)
 const passwordInput = ref(null)
@@ -710,7 +724,12 @@ const setPassword = () => {
 
   sharePassword.value = shareFormPassword.value
   sharePasswordConfirm.value = shareFormPasswordConfirm.value
+  const startAfter = uploadPendingPassword.value
   showPasswordForm.value = false
+  if (startAfter) {
+    uploadPendingPassword.value = false
+    uploadFiles()
+  }
 }
 
 const generateSharePassword = () => {
@@ -1008,6 +1027,7 @@ const fileTree = computed(() => filesByDirectory(uploadBasket.value))
   >
     <template #title><Lock aria-hidden="true" />{{ $t('settings.title.share.password_protect') }}</template>
     <form class="sheet-form" id="share-password-form" novalidate @submit.prevent="setPassword">
+      <p v-if="!passwordProtected" class="field-error" role="note">{{ $t('uploader.password_mandatory') }}</p>
       <div>
         <label for="edit_share_password">{{ $t('settings.share.password') }}</label>
         <div class="password-input-group">
@@ -1069,9 +1089,6 @@ const fileTree = computed(() => filesByDirectory(uploadBasket.value))
       <div class="password-tools">
         <button type="button" @click="generateSharePassword">
           <Dices aria-hidden="true" />{{ $t('uploader.generate_password') }}
-        </button>
-        <button v-if="passwordProtected" type="button" class="remove-password" @click="removePassword">
-          <LockOpen aria-hidden="true" />{{ $t('settings.share.remove_password') }}
         </button>
       </div>
     </form>

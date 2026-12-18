@@ -2014,7 +2014,9 @@
       "title": "Onderbroken upload",
       "total_size": "Totale grootte"
     },
+    "password_cancel": "Annuleren",
     "password_confirmation_required": "Wachtwoordbevestiging vereist",
+    "password_mandatory": "Elke share heeft een wachtwoord nodig. Stel er een in voordat je uploadt.",
     "password_mismatch": "Wachtwoorden komen niet overeen",
     "password_required": "Een wachtwoord is vereist om de deellink te beveiligen",
     "show_password": "Wachtwoord tonen",
