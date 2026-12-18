@@ -12,6 +12,7 @@ use App\Models\User;
 use App\Services\SettingsService;
 use App\Support\ApiTokens;
 use App\Support\ExpiresIn;
+use App\Support\SharePasswordPolicy;
 use App\Utils\FileHelper;
 use Carbon\Carbon;
 use Illuminate\Http\JsonResponse;
@@ -101,7 +102,8 @@ class SharesController extends Controller
             'description' => ['nullable', 'string', 'max:500'],
             'expires_in' => ['nullable', 'string', 'max:20'],
             'expires_at' => ['nullable', 'date'],
-            'password' => ['nullable', 'string', 'max:255'],
+            // Every share must be password protected, within the admin's rules
+            'password' => ['required', 'string', 'max:255', SharePasswordPolicy::current()->rule()],
             'download_limit' => ['nullable', 'integer', 'min:1', 'max:1000000'],
             'upload_ids' => ['nullable', 'array', 'max:' . self::MAX_FILES],
             // tusd's own IDs. Anything else can't be one of this user's uploads.

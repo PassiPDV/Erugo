@@ -125,6 +125,8 @@ class GuestShareRaceTest extends TestCase
             'uploadIds' => [$uploadId],
             'name' => 'From guest',
             'expiry_date' => Carbon::now()->addDays(3)->toIso8601String(),
+            'password' => 'Share-Pass-2026',
+            'password_confirm' => 'Share-Pass-2026',
         ], $this->bearer($guest));
     }
 
@@ -133,6 +135,7 @@ class GuestShareRaceTest extends TestCase
         return $this->postJson('/api/app/v1/uploads/create-share', [
             'upload_ids' => [$uploadId],
             'name' => 'From guest',
+            'password' => 'Share-Pass-2026',
         ], $this->bearer($guest));
     }
 

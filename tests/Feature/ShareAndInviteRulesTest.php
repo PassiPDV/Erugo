@@ -124,7 +124,7 @@ class ShareAndInviteRulesTest extends TestCase
     {
         $restricted = $this->user(['is_restricted' => true]);
 
-        $this->postJson('/api/app/v1/uploads/create-share', ['upload_ids' => ['abc']], $this->bearer($restricted))
+        $this->postJson('/api/app/v1/uploads/create-share', ['upload_ids' => ['abc'], 'password' => 'Share-Pass-2026'], $this->bearer($restricted))
             ->assertForbidden()
             ->assertJsonPath('code', 'USER_RESTRICTED');
     }
