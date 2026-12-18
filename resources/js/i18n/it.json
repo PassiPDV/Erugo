@@ -1864,7 +1864,9 @@
       "title": "Caricamento interrotto",
       "total_size": "Dimensione totale"
     },
+    "password_cancel": "Annulla",
     "password_confirmation_required": "È richiesta la conferma della password",
+    "password_mandatory": "Ogni condivisione richiede una password. Impostane una prima del caricamento.",
     "password_mismatch": "Le password non corrispondono",
     "password_required": "La password è necessaria per proteggere la condivisione",
     "show_password": "Mostra password",
